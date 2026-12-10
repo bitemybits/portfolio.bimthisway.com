@@ -4,8 +4,8 @@ const projects=[
 ['tulip','The Tulip','London, United Kingdom','BIM Coordinator','Foster + Partners','Schematic design','The Tulip was a proposal for a public viewing tower in the City of London. The design team needed to turn complex Rhino geometry into a coordinated set of planning drawings.','I managed the workflow from Rhino to Revit, trained the team and led production of the drawing package for the planning application.','Rhino · Revit · Planning drawings'],
 ['haymarket','Haymarket Edinburgh','Edinburgh, United Kingdom','BIM Coordinator','Foster + Partners','Schematic design','For this mixed-use development, the team needed to compare floor areas across design options and share model updates with consultants.','I set up the Revit files, defined how the team would manage design options and maintained the view templates. I guided the team, coordinated exchanges with consultants and wrote a Dynamo script to calculate and compare floor areas across building masses.','Revit · Dynamo · Design options'],
 ['tower','China Resources Land','China','Design Systems Coordinator','Foster + Partners','2018 – 2019','The design team needed to keep model information consistent across multiple Revit files as the design evolved.','I coordinated model exchanges and wrote Python and Dynamo scripts to update Revit data across models. I also automated recurring steps in the production of technical documentation.','Python · Dynamo · Revit'],
-['hospital','Kantonsspital Aarau','Aarau, Switzerland','BIM / Revit Specialist','Burckhardt+Partner AG','2019 – 2022','The hospital team needed consistent model parameters to extract quantities and review design information.','I managed Revit parameters, checked model quality and prepared quantity takeoffs. I used Dynamo to transfer and check data and trained designers in the Revit workflows behind those checks.','Revit · Dynamo · Quantity takeoffs'],
-['data','STACK GEN02 Data Centre','Geneva, Switzerland','BIM Coordinator','CSC Costruzioni SA · Webuild Group','2022','On a 20 MW data centre, designers, consultants and the construction team exchanged models as technical interfaces evolved.','I coordinated those exchanges, reviewed deliverables and managed revisions. I tracked interfaces between disciplines so the site team could follow changes through each submission.','Model exchange · Revision control'],
+['hospital','Kantonsspital Aarau','Aarau, Switzerland','BIM / Revit Specialist','Burckhardt+Partner AG','2019 – 2022','The hospital team needed consistent model parameters to extract quantities and review design information.','At Kantonsspital Aarau, I managed Revit parameters, checked model quality and prepared quantity takeoffs. I used Dynamo to transfer and check data and trained designers in the Revit workflows behind those checks.','Revit · Dynamo · Quantity takeoffs'],
+['data','STACK GEN02 Data Centre','Geneva, Switzerland','BIM Coordinator','CSC Costruzioni SA · Webuild Group','2022','On a 20 MW data centre, designers, consultants and the construction team exchanged models as technical interfaces evolved.','I coordinated model exchanges for STACK GEN02, reviewed deliverables and managed revisions. I tracked interfaces between disciplines so the site team could follow changes through each submission.','Model exchange · Revision control'],
 ['hagnau','Hagnau Ost','Muttenz, Switzerland','VDC Quality Assurance','Burckhardt+Partner AG','2019 – 2020','The Hagnau Ost and West masterplan places new buildings and public spaces on either side of the road near the River Birs. My work focused on Hagnau Ost.','I supported the team with modelling and drawing production for submission, helped colleagues use Dynamo for specific tasks and assisted with model quality checks.','VDC · Modelling · Dynamo'],
 ['lab','Laboratory planning','Switzerland','BIM Specialist','Laborplaner Tonelli AG','2022 – 2024','Laboratory planners needed to keep Revit parameters and schedules consistent as project information changed.','I built Dynamo scripts to extract and update model parameters and schedules. I standardised the data and documented the steps so designers could run the same process on subsequent revisions.','Dynamo · Revit schedules']
 ]
@@ -43,19 +43,23 @@ tulip:[['Glass walkway · DesignMag','https://www.designmag.cz/architektura/9279
 
 hagnau:[['Hagnau Ost + West · Burckhardt (page capture)','references/hagnau.webp']]
 }
+localize(projects,jobs,photos,galleries,resources)
+if(isCV){
+ const ranges=['08/2024 – 06/2025','12/2022 – 05/2024','06/2022 – 10/2022','08/2019 – 06/2022','03/2018 – 07/2019','05/2016 – 03/2018','2011 – 2016']
+ const roles=jobs.map((row,i)=>[ranges[i],...row.slice(1)])
+ roles.unshift(['2025 – '+t('present'),t('personal'),t('practice'),t('city'),t('recent')])
+ $('#geneva').textContent=label('Geneva')
+ $('#timeline').innerHTML=roles.map(([date,firm,role,city,description])=>`<section class="position"><div><h3>${firm}</h3><small>${date}</small></div><strong>${role}</strong> · ${city}<p>${description}</p></section>`).join('')
+}else{
 grid.innerHTML=photos.map(([file,category,summary,alt],i)=>{
 let [,name,place,,,date]=projects[i]
-return `<button class="card ${projects[i][0]}" onclick="showCase(${i})"><span class="art"><img src="img/${file}" alt="${alt}"></span><span class="desc"><small>${category} · ${place.split(',')[0]}</small><strong>${name}</strong><span class="teaser">${summary}</span><span class="meta"><span>${date}</span><span class="read">View project</span></span></span></button>`}).join('')
-const theme=$('#theme')
-function paint(){theme.setAttribute('aria-checked',document.documentElement.dataset.theme==='dark')}
-paint()
-theme.onclick=()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;paint();try{localStorage.setItem('bim-theme',next)}catch{}}
-function showCase(i){
+return `<button class="card ${projects[i][0]}" onclick="showCase(${i})"><span class="art"><img src="img/${file}" alt="${alt}"></span><span class="desc"><small>${category} · ${place.split(',')[0]}</small><strong>${name}</strong><span class="teaser">${summary}</span><span class="meta"><span>${date}</span><span class="read">${t('view')}</span></span></span></button>`}).join('')
+window.showCase=function(i){
 let [id,name,place,role,firm,date,context,work,tools]=projects[i]
 const pic=photos[i]
 const slides=pic?[[pic[0],pic[3],pic[4]],...(galleries[id]||[])]:[]
-const links=pic?[[pic[6]||'View image source',pic[5]],...(resources[id]||[])]:[]
-$('article').innerHTML=`${pic?`<figure class="${id}"><a class="large" href="img/${pic[0]}" target="_blank" rel="noopener" aria-label="Open full-size image in new tab"><img src="img/${pic[0]}" alt="${pic[3]}"></a><figcaption aria-live="polite"></figcaption>${slides.length>1?`<div class="thumbs" role="group" aria-label="Project images">${slides.map(([file,alt],j)=>`<button aria-label="Show image ${j+1}: ${alt}"><img alt="" src="img/${file}"></button>`).join('')}</div>`:''}</figure>`:''}<small>${place}</small><h2 id="caseTitle">${name}</h2><strong>${role}</strong><p>${firm} · ${date}</p><p>${context}</p><h3>My contribution</h3><p>${work}</p><small>${tools}</small>${links.length?`<section class="references"><h3>Project references</h3>${links.map(([label,url])=>`<a href="${url}" target="_blank" rel="noopener">${label}</a>`).join('')}</section>`:''}<button class="button" onclick="showCase(${(i+1)%projects.length})">Next project</button>`
+const links=pic?[[pic[6]||t('source'),pic[5]],...(resources[id]||[])]:[]
+$('article').innerHTML=`${pic?`<figure class="${id}"><a class="large" href="img/${pic[0]}" target="_blank" rel="noopener" aria-label="${t('full')}"><img src="img/${pic[0]}" alt="${pic[3]}"></a><figcaption aria-live="polite"></figcaption>${slides.length>1?`<div class="thumbs" role="group" aria-label="${t('images')}">${slides.map(([file,alt],j)=>`<button aria-label="${t('show')} ${j+1}: ${alt}"><img alt="" src="img/${file}"></button>`).join('')}</div>`:''}</figure>`:''}<small>${place}</small><h2 id="caseTitle">${name}</h2><strong>${role}</strong><p>${firm} · ${date}</p><p>${context}</p><h3>${t('contribution')}</h3><p>${work}</p><small>${tools}</small>${links.length?`<section class="references"><h3>${t('refs')}</h3>${links.map(([label,url])=>`<a href="${url}" target="_blank" rel="noopener">${label}</a>`).join('')}</section>`:''}<button class="button" onclick="showCase(${(i+1)%projects.length})">${t('next')}</button>`
 let current=0
 const thumbs=modal.querySelectorAll('.thumbs button')
 function select(n){
@@ -86,3 +90,5 @@ $(s).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===btn
 if(s==='.controls')$('.drawing').classList.toggle('assembled',!!i)
 else grid.classList.toggle('list',!!i)
 })
+
+}

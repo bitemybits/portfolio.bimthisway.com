@@ -25,3 +25,57 @@ figure figcaption{padding:10px 6% 5px;font-size:.87rem}
 .references{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}.references a{display:block;text-decoration:underline;text-underline-offset:3px;padding:5px 0;width:fit-content}.references a:hover{color:#121310;background:var(--lime)}
 @media(max-width:600px){figure .large img{height:58vw}figure .thumbs img{height:39px}}
 .projects .hospital .art img{object-position:center 54%}.projects .tulip .art img{object-position:center 58%}figure .thumbs img[src$="aarau-atrium.webp"]{object-position:left center}
+
+/* Language and profile navigation */
+#language{font:inherit;font-weight:700;border:1px solid #888;color:#fff;background:#11120f;border-radius:3px;padding:3px 7px;cursor:pointer}
+#theme b{font-weight:400}
+nav [aria-current]{border-bottom:2px solid}
+.actions,.linkedin,.action,.cvcontact,.cvhero,.position>div{display:flex;align-items:center}
+.actions{gap:14px;flex-wrap:wrap;margin-top:22px}
+.action,.linkedin{min-height:43px;padding:9px 19px;gap:9px;border:2px solid var(--ink);font-size:.93rem;font-weight:900;line-height:1.4}
+.action{background:var(--ink);color:var(--bg)}
+.linkedin b{display:inline-block;color:white;background:#0a66c2;font:bold 16px/20px Arial;text-align:center;width:20px;border-radius:2px}
+.action:hover,.linkedin:hover{background:var(--lime);border-color:var(--black);color:var(--black)}
+.intro{padding:46px 0}.meta{gap:8px;flex-wrap:wrap}.controls button{white-space:nowrap}
+/* CV */
+.cvhero{justify-content:space-between;gap:22px;padding:46px 0 22px;flex-wrap:wrap}
+.cvhero h1{font-size:clamp(2.4rem,5vw,4rem);margin:8px 0}
+.cvhero h3{font-weight:700}
+.cvcontact{gap:8px 30px;flex-wrap:wrap;padding:14px 0;border-block:2px solid var(--ink)}
+.cvcontact a{text-decoration:underline;text-underline-offset:4px}
+.cvcolumns{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:6%;padding:38px 0 80px}
+.cvcolumns h2{padding-bottom:9px;border-bottom:2px solid var(--ink)}
+.career>p{font-size:1.2rem;line-height:1.52;margin-bottom:32px}
+.position{padding:21px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.position>div{justify-content:space-between;gap:4px 12px;flex-wrap:wrap;margin-bottom:3px}
+.position small{font-size:.81rem;letter-spacing:.035em}
+.position p,aside p{color:var(--muted);margin-top:6px}
+aside{background:var(--paper);border:2px solid var(--edge);padding:25px;align-self:start}
+aside section{margin:0 0 26px;break-inside:avoid}
+aside h2,aside p+strong{display:block;margin:12px 0}
+aside section:first-child h2{margin-top:0}
+@media(max-width:960px){nav{gap:16px}.utility .row{gap:12px}.cvcolumns{gap:3%}.bar .row{flex-wrap:wrap}aside{padding:16px}.cvhero .actions{margin:0}}
+@media(max-width:760px){
+.utility .row{gap:9px}#theme b{display:none}#language{margin-left:auto;max-width:100px}
+nav{gap:8px;flex-wrap:wrap}nav a{font-size:.7rem;letter-spacing:.035em}
+.intro{padding:32px 0}.actions{gap:10px}.action,.linkedin{padding:9px 14px}
+.cvcolumns{display:block;padding:24px 0 40px}.cvhero{padding:30px 0 18px}.career>p{font-size:1.06rem}.cvcontact{font-size:.92rem}aside{margin-top:24px}
+.position>div{align-items:flex-start;flex-direction:column-reverse}.position h3{font-size:1.16rem}
+}
+@media(max-width:410px){#theme svg{display:none}nav{justify-content:flex-start;gap:7px 11px}nav a{font-size:.69rem;letter-spacing:0}.utility .row{gap:5px}.utility a{font-size:.72rem}}
+@media print{
+ @page{size:A4;margin:12mm}
+ html,html[data-theme=dark]{color-scheme:light;--ink:#000;--bg:white;--paper:white;--muted:#292929;--line:#bbb;--edge:#aaa}
+ .cv header,.cv footer,.cv .actions,.cv aside>a,.cvhero small{display:none}
+ .cv{font-size:9pt;line-height:1.3}
+ .cv .wrap{width:100%}
+ .cvhero{padding:0 0 3mm}.cvhero h1{font-size:24pt;margin:0 0 2mm}.cvhero h3{font-size:13pt}
+ .cvcontact{font-size:8pt;padding:2mm 0;justify-content:space-between;gap:0}
+ .cvcolumns{display:grid;grid-template-columns:2.1fr 1fr;gap:5mm;padding:4mm 0 0}
+ .career>p{font-size:10pt;margin-bottom:3mm}
+ .cvcolumns h2{font-size:9pt;letter-spacing:.06em;padding-bottom:1mm;margin:0 0 1mm}
+ .position{padding:2mm 0}.position h3{font-size:10pt}.position small,aside small{font-size:7.5pt}
+ .position>div{flex-direction:row;gap:0;margin:0}.position p,aside p{margin-top:1mm}
+ .cv aside{padding:0 0 0 4mm;margin:0;border:0;border-left:1px solid #aaa}
+ aside section{margin-bottom:6mm}aside p+strong{margin:3mm 0 0}
+}
