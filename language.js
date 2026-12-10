@@ -90,7 +90,7 @@ document.querySelectorAll('[data-page]').forEach(a=>{
 const isCV=document.body.classList.contains('cv')
 document.title='Pierluigi Ciullo — '+(isCV?t('cvTitle')+' · ':'')+t('role')
 document.querySelector('meta[name=description]').content=t(isCV?'profile':'intro')
-const theme=document.querySelector('#theme')
-function paint(){theme.setAttribute('aria-checked',document.documentElement.dataset.theme==='dark')}
+const themeSwitch=document.querySelector('#theme')
+function paint(){themeSwitch.setAttribute('aria-checked',document.documentElement.dataset.theme==='dark')}
 paint()
-theme.onclick=()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;paint();try{localStorage.setItem('bim-theme',next)}catch{}}
+themeSwitch.onclick=()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;paint();try{localStorage.setItem('bim-theme',next)}catch{}}
