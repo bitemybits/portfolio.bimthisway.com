@@ -1,11 +1,24 @@
-# Pierluigi Ciullo — BIMTHISWAY
+# Pierluigi Ciullo · BIMTHISWAY
 
-Static portfolio website for an architect and BIM specialist.
+The portfolio and printable CV are static pages. Serve the repository root directly, for example with `python3 -m http.server 8000`. No package install is required.
 
-Serve the repository root with any static web server. No build step or dependencies are required.
+## Editing
 
-For local preview, run `python3 -m http.server 8000` from the repository root and visit http://localhost:8000.
+- Edit the project records, experience and translations in `content.js`. Use a single string for shared text or four strings in English, French, Italian and German order.
+- Keep project IDs stable for shared links such as `#project-seven`. The first image in each slide list is the cover. Only link to a specific project. The employer is recorded separately from the practice or operator publishing the reference.
+- Edit templates in `localize.js`, interactions in `app.js` and styles in `style.css`.
+- Run `node generate.cjs && node check.cjs` after edits. Commit both HTML files with the source changes. The generator refreshes the English HTML fallback and content hashes used by static hosting.
+- Check the photo pairings on wide screens after reordering projects. In a browser, check both view switches, each gallery, Escape and arrow keys, dark mode, the language menu, and the print preview for the CV.
 
-Edit project descriptions, gallery entries and reference links in `app.js`. The interactive illustration is in `model.js`. 
+## Image sources
 
-Project images and renderings remain subject to the rights of their respective owners. See individual project pages for credits and references. The Lato license is included in `fonts/OFL.txt`.
+Credits appear beneath the images in the viewer. The project links are part of the catalogue.
+
+- Marseille, Haymarket and Nanshan photography comes from Foster + Partners project pages. The Tulip visualisations were published via designboom.
+- Mark Niedermann photographed Coop TH12 for Burckhardt.
+- The Stücki Park campus and street views are from [Swiss Prime Site](https://sps.swiss/de/stories/story-detail/stuecki-park-ii-ein-stueck-mehr-labor).
+- The Aarau views come from Kantonsspital Aarau. The Hagnau site plan comes from Burckhardt.
+- The SANY images come from [SANY](https://zsy.sany.com.cn/product_wisdom/), [Guangtian](https://www.sohu.com/a/539881299_121123923) and [SANY Cloud City](https://www.sanyiyundu.cn/). The GEN02 image comes from STACK Infrastructure.
+- Additional renderings, photographs and drawings are from Pierluigi Ciullo’s work samples. References to the samples identify the source document. Authorship and rights in individual images remain with their creators.
+
+Inter is self-hosted under the SIL Open Font License. See `fonts/inter-license.txt`.

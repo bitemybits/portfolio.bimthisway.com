@@ -1,0 +1,33 @@
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const createPage = require('./localize.js')
+const data = require('./content.js')
+const unique = new Set(data.projects.map(p => p.id))
+assert.equal(unique.size, data.projects.length)
+for (const job of data.jobs) for (const link of job.links) assert(unique.has(link))
+for (const lang of ['en','fr','it','de']) {
+  const page = createPage(data, lang, false)
+  const cv = createPage(data, lang, true)
+  const html = page.render()
+  const resume = cv.render()
+  assert.equal((html.match(/<article /g)||[]).length,data.projects.length)
+  assert.equal((html.match(/<details/g)||[]).length,data.jobs.length)
+  assert.equal((html.match(/<img /g)||[]).length,data.projects.length)
+  assert(!resume.includes('<img'))
+  assert(!html.slice(html.indexOf('<section id="experience"')).includes('<img'))
+  assert(!/undefined|NaN|\[object Object\]/.test(html+resume))
+  for (const [i,p] of data.projects.entries()) {
+    const detail = page.projectDetail(p,i)
+    assert(!/undefined|NaN|\[object Object\]/.test(detail))
+    assert(detail.includes(p.source[1]) && html.includes(p.source[1]))
+    for (const image of p.slides) {
+      assert(page.local(image.caption) && image.credit)
+      assert(fs.statSync('img/'+image.file).size>1000)
+    }
+  }
+  if (lang==='en') {
+    assert(fs.readFileSync('index.html','utf8').includes(html))
+    assert(fs.readFileSync('cv.html','utf8').includes(resume))
+  }
+}
+console.log('Checked both pages, all project details, links, image files and credits in four languages.')
