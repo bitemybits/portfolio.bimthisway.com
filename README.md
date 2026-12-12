@@ -17,7 +17,7 @@ Credits appear beneath the images in the viewer. The project links are part of t
 - Marseille, Haymarket and Nanshan photography comes from Foster + Partners project pages. The Tulip visualisations were published via designboom.
 - Mark Niedermann photographed Coop TH12 for Burckhardt.
 - The Stücki Park campus and street views are from [Swiss Prime Site](https://sps.swiss/de/stories/story-detail/stuecki-park-ii-ein-stueck-mehr-labor).
-- The Aarau views come from Kantonsspital Aarau. The Hagnau site plan comes from Burckhardt.
+- Frank Blümler and Beat Bühler photographed [Cantonal Hospital Aarau](https://burckhardt.swiss/en/project/cantonal-hospital-aarau-2/) for Burckhardt. The earlier façade and park views come from Kantonsspital Aarau. The Hagnau site plan comes from Burckhardt.
 - The SANY images come from [SANY](https://zsy.sany.com.cn/product_wisdom/), [Guangtian](https://www.sohu.com/a/539881299_121123923) and [SANY Cloud City](https://www.sanyiyundu.cn/). The GEN02 image comes from STACK Infrastructure.
 - Additional renderings, photographs and drawings are from Pierluigi Ciullo’s work samples. References to the samples identify the source document. Authorship and rights in individual images remain with their creators.
 

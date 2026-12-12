@@ -197,6 +197,21 @@ const portfolio = {
       ],
       slides: [
         {
+          file: "aarau-reception.webp",
+          caption: ["Reception hall", "Hall d’accueil", "Atrio di accoglienza", "Empfangshalle"],
+          credit: "Beat Bühler / Burckhardt"
+        },
+        {
+          file: "aarau-exterior.webp",
+          caption: ["Façade seen from the park", "Façade vue du parc", "Facciata dal parco", "Fassade vom Park aus"],
+          credit: "Frank Blümler / Burckhardt"
+        },
+        {
+          file: "aarau-boulevard.webp",
+          caption: ["Main boulevard and atrium", "Boulevard central et atrium", "Viale centrale e atrio", "Hauptboulevard und Atrium"],
+          credit: "Frank Blümler / Burckhardt"
+        },
+        {
           file: "aarau.webp",
           caption: ["Dreiklang façade", "Façade de Dreiklang", "Facciata di Dreiklang", "Fassade Dreiklang"],
           credit: "Kantonsspital Aarau"
@@ -218,12 +233,12 @@ const portfolio = {
         },
         {
           file: "aarau-park.webp",
-          caption: ["View from the park", "Vue depuis le parc", "Vista dal parco", "Blick vom Park"],
+          caption: ["Park view, design study", "Vue du parc, étude", "Vista dal parco, studio", "Parkansicht, Entwurf"],
           credit: "Kantonsspital Aarau"
         }
       ],
       id: "hospital",
-      source: ["Burckhardt", "https://burckhardt.swiss/en/project/cantonal-hospital-aarau/"]
+      source: ["Burckhardt", "https://burckhardt.swiss/en/project/cantonal-hospital-aarau-2/"]
     },
     {
       name: "China Resources Land, Tower 7",
