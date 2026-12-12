@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio responsive layout tests</title>
+<style>
+body{display:flex;align-items:flex-start;gap:15px;margin:12px;background:#ddd;font:14px system-ui}
+figure{margin:0}iframe{display:block;border:0;background:white;margin-top:8px}
+</style>
+<script type="module">
+  // This page never changes the visitor's layout or language preferences.
+  for (const width of [320,390,600,768,1024,1440]) {
+    const frame=document.createElement('iframe')
+    const fig=document.createElement('figure')
+    const status=document.createElement('figcaption')
+    fig.append(status,frame)
+    frame.width=width
+    frame.height=835
+    frame.title=width+'px'
+    frame.onload=async()=>{
+      const doc=frame.contentDocument
+      if(!doc) return
+      await doc.fonts.ready
+      const excess=doc.documentElement.scrollWidth-width
+      status.textContent=width+'px · '+(excess>0?'overflow '+excess+'px':'fits')
+    }
+    frame.src='../index.html'
+    document.body.append(fig)
+  }
+</script>
+</html>

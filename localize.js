@@ -48,14 +48,12 @@ function createPage(data, lang, cv) {
     const slide = p.slides[0]
     const size = ['wide','narrow','narrow','wide','third','third','third','wide','narrow','narrow','wide'][i] || 'half'
     return `<article class="entry ${size}" id="item-${p.id}">
-      <a class="open" data-project="${p.id}" href="img/${slide.file}" aria-label="${t('view')} · ${txt(p.name)}">
         <span class="photo"><img src="img/${slide.file}" alt="${txt(p.name)} · ${txt(slide.caption)}" ${i===0?'fetchpriority="high"':i>1?'loading="lazy"':''} decoding="async"></span>
         <span class="number">${num(i+1)}</span>
-        <h3>${txt(p.name)}</h3>
+        <h3><a class="open" data-project="${p.id}" href="img/${slide.file}" aria-label="${t('view')} · ${txt(p.name)}">${txt(p.name)}</a></h3>
         <span class="place">${txt(p.city)}</span>
         <span class="position">${txt(p.role)}</span>
         <span class="plus">${icon('plus')}</span>
-      </a>
       <div class="attribution">${sourceLink(p)}</div>
       <p class="summary">${txt(p.summary)}</p>
     </article>`
