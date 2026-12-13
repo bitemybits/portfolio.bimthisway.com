@@ -184,7 +184,7 @@ figcaption,.office-link span {color:var(--secondary);font-size:13px}
 .facts {margin:20px 0 6px;font-size:.92em}
 .story p {margin-top:1em}
 .office-link {margin:28px 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 17px}
-.office-link a {text-decoration:underline;text-underline-offset:.24em}
+figcaption a,.office-link a {text-decoration:underline;text-underline-offset:.24em}
 #next {width:100%;border-top:1px solid var(--line);margin-top:auto;justify-content:space-between;padding-top:10px}
 
 /* CV */

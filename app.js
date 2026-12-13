@@ -79,7 +79,17 @@
     $('.full').href = 'img/' + file
     $('.full img').src = 'img/' + file
     $('.full img').alt = text
-    $('figcaption').textContent = text + ' · ' + credit
+    const captionEl = $('figcaption')
+    const {imageSource} = projects[currentProject]
+    captionEl.textContent = text + ' · '
+    if (imageSource) {
+      const link = document.createElement('a')
+      link.href = imageSource
+      link.textContent = credit
+      link.target = '_blank'
+      link.rel = 'noopener'
+      captionEl.append(link)
+    } else captionEl.append(credit)
     if (photos.length > 1) $('.arrows span').textContent = page.num(currentImage+1)+' / '+page.num(photos.length)
   }
   function display(index) {

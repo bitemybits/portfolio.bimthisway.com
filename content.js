@@ -241,6 +241,51 @@ const portfolio = {
       source: ["Burckhardt", "https://burckhardt.swiss/en/project/cantonal-hospital-aarau-2/"]
     },
     {
+      name: ["WHO Headquarters Renovation", "Rénovation du siège de l’OMS", "Ristrutturazione della sede dell’OMS", "Sanierung des WHO-Hauptsitzes"],
+      city: ["Geneva, Switzerland", "Genève, Suisse", "Ginevra, Svizzera", "Genf, Schweiz"],
+      role: "BIM Master",
+      firm: "Itten+Brechbühl SA",
+      period: "2024 – 2025",
+      context: [
+        "Jean Tschumi’s Building A opened in 1966. The renovation preserved its distinctive façades while upgrading the building services across 38,000 m².",
+        "Inauguré en 1966, le bâtiment A est l’œuvre de Jean Tschumi. La rénovation a préservé ses façades caractéristiques et modernisé les installations techniques sur 38 000 m².",
+        "L’edificio A, progettato da Jean Tschumi, è stato inaugurato nel 1966. La ristrutturazione ha conservato le facciate originali e rinnovato gli impianti su 38.000 m².",
+        "Das 1966 eröffnete Gebäude A stammt von Jean Tschumi. Bei der Sanierung blieben die markanten Fassaden erhalten. Die Gebäudetechnik wurde auf 38 000 m² erneuert."
+      ],
+      work: [
+        "I automated updates to equipment data in Revit and checked the COBie records against the owner’s handover requirements. I followed up with the design teams on discrepancies before the facilities team received the data.",
+        "J’ai automatisé la mise à jour des données des équipements dans Revit et vérifié les fiches COBie selon les exigences du maître d’ouvrage. J’ai suivi la correction des écarts avec les mandataires avant la remise à l’exploitant.",
+        "Ho automatizzato l’aggiornamento dei dati delle apparecchiature in Revit e verificato le schede COBie rispetto ai requisiti della committenza. Ho seguito con i progettisti la correzione delle incongruenze prima della consegna al gestore.",
+        "Ich automatisierte die Aktualisierung der Anlagendaten in Revit und prüfte die COBie-Daten anhand der Vorgaben der Bauherrschaft. Vor der Übergabe an den Betrieb verfolgte ich die Korrekturen mit den Fachplanern."
+      ],
+      summary: [
+        "I checked equipment records against WHO’s requirements before handover to the facilities team.",
+        "J’ai vérifié les données des équipements selon les exigences de l’OMS avant la remise à l’exploitant.",
+        "Ho verificato i dati delle apparecchiature secondo i requisiti dell’OMS prima della consegna al gestore.",
+        "Vor der Übergabe an den Betrieb prüfte ich die Anlagendaten anhand der Vorgaben der WHO."
+      ],
+      slides: [
+        {
+          file: "who-entrance.webp",
+          caption: ["Main entrance canopy", "Marquise de l’entrée principale", "Pensilina dell’ingresso principale", "Vordach des Haupteingangs"],
+          credit: "B+S Ingénieurs SA"
+        },
+        {
+          file: "who-facade.webp",
+          caption: ["Building A façade and WHO emblem", "Façade du bâtiment A et emblème de l’OMS", "Facciata dell’edificio A ed emblema dell’OMS", "Fassade von Gebäude A mit WHO-Emblem"],
+          credit: "B+S Ingénieurs SA"
+        },
+        {
+          file: "who-lobby.webp",
+          caption: ["Entrance hall and exposed concrete beams", "Hall d’entrée et poutres en béton apparent", "Atrio d’ingresso con travi in calcestruzzo a vista", "Eingangshalle mit Sichtbetonträgern"],
+          credit: "B+S Ingénieurs SA"
+        }
+      ],
+      id: "who",
+      source: ["Itten+Brechbühl", "https://www.ittenbrechbuehl.ch/fr/projets/siege-organisation-internationale-geneve/"],
+      imageSource: "https://bs-ingenieurs.ch/projets/oms-batiment-a.html"
+    },
+    {
       name: "China Resources Land, Tower 7",
       city: ["Shenzhen, China", "Shenzhen, Chine", "Shenzhen, Cina", "Shenzhen, China"],
       firm: "Foster + Partners",
@@ -567,7 +612,7 @@ const portfolio = {
         "Ich überführte die Informationsanforderungen in einen BIM-Abwicklungsplan, strukturierte COBie-Daten und prüfte Revit-Modelle in der gemeinsamen Datenumgebung."
       ],
       dates: "08/2024 – 06/2025",
-      links: []
+      links: ["who"]
     },
     {
       years: "2022 – 2024",
