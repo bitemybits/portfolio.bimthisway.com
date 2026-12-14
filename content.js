@@ -11,7 +11,7 @@ const portfolio = {
     cv: ["CV", "CV", "CV", "Lebenslauf"],
     cvTitle: ["Curriculum vitae", "Curriculum vitæ", "Curriculum vitae", "Lebenslauf"],
     print: ["Print / Save PDF", "Imprimer / Enregistrer en PDF", "Stampa / Salva PDF", "Drucken / Als PDF speichern"],
-    role: ["Architect & BIM Specialist", "Architecte et spécialiste BIM", "Architetto e specialista BIM", "Architekt und BIM-Spezialist"],
+    role: ["Architect, BIM and AI Specialist", "Architecte et spécialiste BIM", "Architetto e specialista BIM", "Architekt und BIM-Spezialist"],
     view: ["View project", "Voir le projet", "Vedi progetto", "Zum Projekt"],
     next: ["Next project", "Projet suivant", "Progetto successivo", "Nächstes Projekt"],
     close: ["Close project", "Fermer le projet", "Chiudi progetto", "Projekt schliessen"],
@@ -52,7 +52,7 @@ const portfolio = {
     extended: ["Extended", "Détaillé", "Estesa", "Ausführlich"],
     list: ["List", "Liste", "Elenco", "Liste"],
     intro: [
-      "Architect and BIM specialist in Morges, Switzerland. Selected projects, model coordination, Revit automation and building data.",
+      "Architect, BIM and AI specialist in Morges, Switzerland. Selected projects, model coordination, Revit automation and building data.",
       "Architecte et spécialiste BIM à Morges, Suisse. Projets, coordination, automatisation Revit et données du bâtiment.",
       "Architetto e specialista BIM a Morges, Svizzera. Progetti, coordinamento, automazione in Revit e dati degli edifici.",
       "Architekt und BIM-Spezialist in Morges, Schweiz. Projekte, Modellkoordination, Revit-Automatisierung und Gebäudedaten."
@@ -65,8 +65,10 @@ const portfolio = {
     nextImg: ["Next image", "Image suivante", "Immagine successiva", "Nächstes Bild"],
     projectPage: ["Project page", "Page du projet", "Pagina del progetto", "Projektseite"],
     skip: ["Skip to content", "Aller au contenu", "Vai al contenuto", "Zum Inhalt"],
+    profileTitle: ["Profile", "Profil", "Profilo", "Profil"],
+    toolsTitle: ["Tools and standards", "Outils et normes", "Strumenti e standard", "Software und Standards"],
     profile: [
-      "I coordinate building models and prepare the data that passes from designers to contractors and facilities teams. I use Dynamo and Python to check Revit models and automate schedules, quantities and drawings.",
+      "I coordinate building models across large design and engineering teams on international projects, including developments of over 500,000 m². I structure the data that designers hand over to contractors and facilities teams. I use Dynamo and Python to check Revit models, generate complex geometry and automate schedules, quantity take-offs and drawings. I also build my own software and run the infrastructure behind it.",
       "Je coordonne les maquettes et prépare les données pour les entreprises et les équipes d’exploitation. J’utilise Dynamo et Python pour vérifier les maquettes Revit et automatiser les nomenclatures, les métrés et les plans.",
       "Coordino i modelli e preparo i dati per le imprese e per chi gestisce gli edifici. Con Dynamo e Python verifico i modelli Revit e automatizzo abachi, computi e disegni.",
       "Ich koordiniere Gebäudemodelle und bereite Daten für Bauunternehmen und den Gebäudebetrieb auf. Mit Dynamo und Python prüfe ich Revit-Modelle und automatisiere Bauteillisten, Mengenermittlung und Pläne."
@@ -553,16 +555,16 @@ const portfolio = {
         "Der rund 655.000 m² grosse Campus in Shenzhen vereint Forschung, Büros, Läden und Wohnungen. Die erste Etappe wurde im Juni 2021 übergeben."
       ],
       work: [
-        "I coordinated model exchanges across 12 towers. The London design team had 40 users working across 20+ Revit models.",
-        "J’ai coordonné les échanges de maquettes des 12 tours pour les 40 utilisateurs de l’équipe de Londres, qui travaillaient sur plus de 20 maquettes Revit.",
-        "Ho coordinato lo scambio di oltre 20 modelli Revit per le 12 torri, con 40 utenti del gruppo di Londra.",
-        "Ich koordinierte den Austausch von über 20 Revit-Modellen für die 12 Türme und 40 Nutzer im Londoner Team."
+        "I coordinated model exchanges across 12 towers. Our London team of 20 worked across more than 40 Revit models.",
+        "J’ai coordonné les échanges de maquettes des 12 tours pour les 20 utilisateurs de l’équipe de Londres, qui travaillaient sur plus de 40 maquettes Revit.",
+        "Ho coordinato lo scambio di oltre 40 modelli Revit per le 12 torri, con 20 utenti del gruppo di Londra.",
+        "Ich koordinierte den Austausch von über 40 Revit-Modellen für die 12 Türme und 20 Nutzer im Londoner Team."
       ],
       summary: [
-        "I coordinated 20+ Revit models for 40 users across all 12 towers of SANY Cloud City.",
-        "J’ai coordonné plus de 20 maquettes Revit pour 40 utilisateurs sur les 12 tours du campus.",
-        "Ho coordinato oltre 20 modelli Revit per 40 utenti sulle 12 torri del campus.",
-        "Ich koordinierte über 20 Revit-Modelle für 40 Nutzer und 12 Türme."
+        "I coordinated more than 40 Revit models for 20 users across all 12 towers of SANY Cloud City.",
+        "J’ai coordonné plus de 40 maquettes Revit pour 20 utilisateurs sur les 12 tours du campus.",
+        "Ho coordinato oltre 40 modelli Revit per 20 utenti sulle 12 torri del campus.",
+        "Ich koordinierte über 40 Revit-Modelle für 20 Nutzer und 12 Türme."
       ],
       slides: [
         {
@@ -593,7 +595,7 @@ const portfolio = {
       role: ["BIM automation and IT", "Automatisation BIM et informatique", "Automazione BIM e informatica", "BIM-Automatisierung und IT"],
       city: ["Morges, Switzerland", "Morges, Suisse", "Morges, Svizzera", "Morges, Schweiz"],
       description: [
-        "I wrote a script to assign room names and numbers to objects for scheduling. I also manage Linux services on Proxmox and monitor them with Grafana.",
+        "I’ve developed my Dynamo and Python skills by automating the assignment of room names and numbers to Revit elements. I run Linux services on Proxmox VE in my home lab. Working independently has also given me more time with my son.",
         "J’ai écrit un script qui attribue aux objets le nom et le numéro de leur pièce pour les nomenclatures. Je gère aussi des services Linux sur Proxmox et les supervise avec Grafana.",
         "Ho scritto uno script che assegna agli oggetti il nome e il numero del locale per gli abachi. Gestisco anche servizi Linux su Proxmox e li monitoro con Grafana.",
         "Ich schrieb ein Skript, das Objekten für Bauteillisten den Raumnamen und die Raumnummer zuweist. Ich betreibe zudem Linux-Dienste auf Proxmox und überwache sie mit Grafana."
@@ -606,7 +608,7 @@ const portfolio = {
       role: "BIM Master",
       city: ["Lausanne, Switzerland", "Lausanne, Suisse", "Lausanne, Svizzera", "Lausanne, Schweiz"],
       description: [
-        "I translated information requirements into a BIM execution plan, structured COBie asset data and reviewed Revit submissions in the common data environment.",
+        "I prepared COBie asset data and reviewed Revit submissions in the common data environment. I gave design teams one-to-one support with Revit and resolved related IT issues.",
         "J’ai traduit les exigences d’information en plan d’exécution BIM, structuré les données COBie et contrôlé les maquettes Revit dans l’environnement commun de données.",
         "Ho tradotto i requisiti informativi nel piano di gestione BIM, strutturato i dati COBie e verificato i modelli Revit nell’ambiente di condivisione dati.",
         "Ich überführte die Informationsanforderungen in einen BIM-Abwicklungsplan, strukturierte COBie-Daten und prüfte Revit-Modelle in der gemeinsamen Datenumgebung."
@@ -620,7 +622,7 @@ const portfolio = {
       role: ["BIM Specialist, Laboratory Planning", "Spécialiste BIM en planification de laboratoires", "Specialista BIM per laboratori", "BIM-Spezialist für Laborplanung"],
       city: ["Gelterkinden, Switzerland", "Gelterkinden, Suisse", "Gelterkinden, Svizzera", "Gelterkinden, Schweiz"],
       description: [
-        "I built Dynamo scripts to extract and update model parameters and schedules. I standardised the data and documented the steps so designers could run the same process on subsequent revisions.",
+        "I built a library of Dynamo scripts to read and update Revit parameters and schedules. I standardised the data and documented how designers could use it to prepare tender documents.",
         "J’ai écrit des scripts Dynamo pour extraire et actualiser les paramètres et les nomenclatures Revit. J’ai standardisé les données et documenté la procédure.",
         "Ho scritto script Dynamo per estrarre e aggiornare parametri e abachi di Revit. Ho standardizzato i dati e documentato la procedura.",
         "Ich entwickelte Dynamo-Skripte zum Auslesen und Aktualisieren von Revit-Parametern und Bauteillisten. Ich vereinheitlichte die Daten und dokumentierte den Ablauf."
@@ -634,7 +636,7 @@ const portfolio = {
       role: ["BIM Coordinator", "Coordinateur BIM", "Coordinatore BIM", "BIM-Koordinator"],
       city: ["Lugano, Switzerland", "Lugano, Suisse", "Lugano, Svizzera", "Lugano, Schweiz"],
       description: [
-        "I coordinated model exchanges for STACK GEN02, reviewed submissions and tracked revisions across disciplines so the site team could identify changes.",
+        "I coordinated model exchanges for STACK GEN02, reviewed submissions and tracked revisions across disciplines so the site team could see what had changed.",
         "J’ai coordonné les échanges de maquettes de STACK GEN02, contrôlé les livrables et suivi les révisions pour que le chantier puisse retracer les changements.",
         "Per STACK GEN02 ho coordinato gli scambi dei modelli e verificato consegne e revisioni interdisciplinari per rendere tracciabili le modifiche in cantiere.",
         "Für STACK GEN02 koordinierte ich den Modellaustausch, prüfte die Lieferungen und verfolgte Revisionen über alle Gewerke hinweg für das Baustellenteam."
@@ -648,7 +650,7 @@ const portfolio = {
       role: ["BIM / Revit Specialist", "Spécialiste BIM et Revit", "Specialista BIM e Revit", "BIM- und Revit-Spezialist"],
       city: ["Basel and Lausanne, Switzerland", "Bâle et Lausanne, Suisse", "Basilea e Losanna, Svizzera", "Basel und Lausanne, Schweiz"],
       description: [
-        "I set up the Revit models for Kantonsspital Aarau and trained the team to check quantities with Dynamo. I also supported model checks at Pappelstrasse and helped prepare construction drawings for Lonza.",
+        "I set up the Revit models for Kantonsspital Aarau and trained a team of around 20 people. I used scripts and AI to automate clash detection and analyse the results.",
         "J’ai configuré les maquettes Revit de l’hôpital d’Aarau et formé l’équipe au contrôle des quantités avec Dynamo. J’ai également participé au contrôle des maquettes de Pappelstrasse et aux plans d’exécution pour Lonza.",
         "Ho impostato i modelli Revit dell’ospedale di Aarau e formato il gruppo sulle verifiche delle quantità con Dynamo. Ho anche collaborato ai controlli dei modelli per Pappelstrasse e ai disegni esecutivi per Lonza.",
         "Ich richtete die Revit-Modelle für das Kantonsspital Aarau ein und schulte das Team in der Mengenprüfung mit Dynamo. Ausserdem half ich bei Modellprüfungen an der Pappelstrasse und bei Ausführungsplänen für Lonza."
@@ -662,10 +664,10 @@ const portfolio = {
       role: "Design Systems Coordinator",
       city: ["London, United Kingdom", "Londres, Royaume-Uni", "Londra, Regno Unito", "London, Vereinigtes Königreich"],
       description: [
-        "In London I set up Revit files and coordinated exchanges with consultants. On SANY Cloud City, 40 people worked across more than 20 models. For The Tulip, I led production of the planning drawings.",
-        "À Londres, j’ai configuré les fichiers Revit et coordonné les échanges avec les mandataires. Pour SANY Cloud City, 40 personnes travaillaient sur plus de 20 maquettes. Pour The Tulip, j’ai dirigé la production des plans d’autorisation.",
-        "A Londra ho impostato i file Revit e coordinato gli scambi con i consulenti. Per SANY Cloud City, 40 persone lavoravano su oltre 20 modelli. Per The Tulip ho diretto la produzione dei disegni per la domanda di autorizzazione.",
-        "In London richtete ich Revit-Dateien ein und koordinierte den Austausch mit Fachplanern. Bei SANY Cloud City arbeiteten 40 Personen an über 20 Modellen. Für The Tulip leitete ich die Erstellung der Baugesuchspläne."
+        "I set up Revit models and coordinated exchanges with consultants. On SANY Cloud City, 20 people worked across more than 40 models. For The Tulip, I led production of the planning drawings, coordinated with structural and MEP engineers and developed workflows to exchange data between design tools.",
+        "À Londres, j’ai configuré les fichiers Revit et coordonné les échanges avec les mandataires. Pour SANY Cloud City, 20 personnes travaillaient sur plus de 40 maquettes. Pour The Tulip, j’ai dirigé la production des plans d’autorisation.",
+        "A Londra ho impostato i file Revit e coordinato gli scambi con i consulenti. Per SANY Cloud City, 20 persone lavoravano su oltre 40 modelli. Per The Tulip ho diretto la produzione dei disegni per la domanda di autorizzazione.",
+        "In London richtete ich Revit-Dateien ein und koordinierte den Austausch mit Fachplanern. Bei SANY Cloud City arbeiteten 20 Personen an über 40 Modellen. Für The Tulip leitete ich die Erstellung der Baugesuchspläne."
       ],
       dates: "03/2018 – 07/2019",
       links: ["marseille", "tulip", "sany", "haymarket", "seven"]
@@ -676,7 +678,7 @@ const portfolio = {
       role: ["Structural Technician", "Technicien en structures", "Tecnico strutturista", "Bautechniker"],
       city: ["Lier, Belgium", "Lier, Belgique", "Lier, Belgio", "Lier, Belgien"],
       description: [
-        "I modelled precast structures in Tekla and prepared digital deliverables.",
+        "I modelled precast structures in Tekla and prepared production files for standardised prestressed concrete components.",
         "J’ai modélisé des structures préfabriquées dans Tekla et préparé les livrables numériques.",
         "Ho modellato strutture prefabbricate in Tekla e preparato le consegne digitali.",
         "Ich modellierte Fertigteilkonstruktionen in Tekla und erstellte digitale Planungsunterlagen."

@@ -51,17 +51,20 @@
     })
     const saved = get(key)
     if (['extended','list'].includes(saved)) choose(saved)
+    else if (cv && jobs.length && window.matchMedia('(max-width: 700px)').matches) choose('list')
   })
   if (cv) {
     $('#print').onclick = () => window.print()
     const jobs = [...document.querySelectorAll('details')]
     let state
     window.addEventListener('beforeprint', () => {
-      state = jobs.map(job => job.open)
+      if (!state) state = jobs.map(job => job.open)
       jobs.forEach(job => job.open = true)
     })
     window.addEventListener('afterprint', () => {
-      if (state) jobs.forEach((job,i) => job.open = state[i])
+      if (!state) return
+      jobs.forEach((job,i) => job.open = state[i])
+      state = null
     })
     return
   }

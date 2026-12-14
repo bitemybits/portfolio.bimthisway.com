@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pierluigi Ciullo — Curriculum vitae · Architect &amp; BIM Specialist</title>
-<meta name="description" content="I coordinate building models and prepare the data that passes from designers to contractors and facilities teams. I use Dynamo and Python to check Revit models and automate schedules, quantities and drawings.">
+<title>Pierluigi Ciullo — Curriculum vitae · Architect, BIM and AI Specialist</title>
+<meta name="description" content="I coordinate building models across large design and engineering teams on international projects, including developments of over 500,000 m². I structure the data that designers hand over to contractors and facilities teams. I use Dynamo and Python to check Revit models, generate complex geometry and automate schedules, quantity take-offs and drawings. I also build my own software and run the infrastructure behind it.">
 <script>try{if(localStorage.getItem('bim-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
 <link rel="icon" href="mark.svg?v=7b79eca7d45c">
 <link rel="preload" href="fonts/inter-400Regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="style.css?v=605ce5463526">
-<script defer src="content.js?v=d8124261cdea"></script>
-<script defer src="localize.js?v=4f329478853c"></script>
-<script defer src="app.js?v=9406e0272e93"></script>
+<link rel="stylesheet" href="style.css?v=ba18d229ff95">
+<script defer src="content.js?v=6563e335716c"></script>
+<script defer src="localize.js?v=a2069bb91457"></script>
+<script defer src="app.js?v=2f504738f8ad"></script>
 </head>
 <body id="top" class="cv">
 <div id="page"><a class="skip" href="#main">Skip to content</a>
@@ -29,54 +29,68 @@
   </div>
 </header>
     <main id="main" class="wrap">
-      <div class="intro">
-        <h1>Pierluigi Ciullo</h1>
-        <div><p>Architect &amp; BIM Specialist</p><p class="muted">Morges, Switzerland</p></div>
+      <div class="cv-intro">
+        <div>
+          <p class="cv-label">Curriculum vitae</p>
+          <h1>Pierluigi Ciullo</h1>
+          <div class="byline"><p>Architect, BIM and AI Specialist</p><p class="muted">Morges, Switzerland</p></div>
+        </div>
+        <div class="cvbar">
+          <a href="mailto:pierluigi.ciullo@gmail.com"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M1.5 3.5h17v13h-17zM2 4l8 6 8-6"/></svg>pierluigi.ciullo@gmail.com</a>
+          <a href="https://ch.linkedin.com/in/pierluigiciullo/en" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M2 2h16v16H2zM6 8v6M6 5v1.5M9.5 8v6M9.5 10.5a2.4 2.4 0 0 1 4.8 0V14"/></svg>LinkedIn</a>
+          <button id="print" type="button"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M5 7V2h10v5M5 15H2V7h16v8h-3M5 12h10v6H5zM14 9.5h1.5"/></svg>Print / Save PDF</button>
+        </div>
       </div>
-      <div class="cvbar"><h2>Curriculum vitae</h2><a href="mailto:pierluigi.ciullo@gmail.com">pierluigi.ciullo@gmail.com</a><a class="external" href="https://ch.linkedin.com/in/pierluigiciullo/en" target="_blank" rel="noopener" >LinkedIn<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M4 16 16 4M5 4h11v11"/></svg></a><button id="print">Print / Save PDF <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="m5 8 5 5 5-5"/></svg></button></div>
-        <div class="resume"><p>I coordinate building models and prepare the data that passes from designers to contractors and facilities teams. I use Dynamo and Python to check Revit models and automate schedules, quantities and drawings.</p><section id="experience" data-mode="extended"><div class="section-heading"><h2>Experience<sup>08</sup></h2>
+      <div class="resume">
+        <section class="profile"><h2>Profile</h2><p>I coordinate building models across large design and engineering teams on international projects, including developments of over 500,000 m². I structure the data that designers hand over to contractors and facilities teams. I use Dynamo and Python to check Revit models, generate complex geometry and automate schedules, quantity take-offs and drawings. I also build my own software and run the infrastructure behind it.</p></section>
+        <section id="experience" data-mode="extended"><div class="section-heading"><h2>Experience<sup>08</sup></h2>
     <div class="switcher" role="group" aria-label="Experience"><button type="button" data-view="list" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M1 4h18M1 10h18M1 16h18"/></svg>List</button><button type="button" data-view="extended" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M1 3h7v14H1zM12 3h7v14h-7z"/></svg>Extended</button></div></div>
     <div class="jobs"><details open>
       <summary><span class="years">2025 – Present</span><strong>Independent projects</strong><span class="role">BIM automation and IT</span><span class="plus"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M2 10h16M10 2v16"/></svg></span></summary>
-      <div class="description"><span>Morges, Switzerland</span><div><p>I wrote a script to assign room names and numbers to objects for scheduling. I also manage Linux services on Proxmox and monitor them with Grafana.</p></div></div>
+      <div class="description"><span>Morges, Switzerland</span><div><p>I’ve developed my Dynamo and Python skills by automating the assignment of room names and numbers to Revit elements. I run Linux services on Proxmox VE in my home lab. Working independently has also given me more time with my son.</p></div></div>
     </details>
 <details open>
       <summary><span class="years">08/2024 – 06/2025</span><strong>Itten+Brechbühl SA</strong><span class="role">BIM Master</span><span class="plus"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M2 10h16M10 2v16"/></svg></span></summary>
-      <div class="description"><span>Lausanne, Switzerland</span><div><p>I translated information requirements into a BIM execution plan, structured COBie asset data and reviewed Revit submissions in the common data environment.</p><div class="related"><a data-project="who" href="index.html?lang=en#item-who">WHO Headquarters Renovation</a></div></div></div>
+      <div class="description"><span>Lausanne, Switzerland</span><div><p>I prepared COBie asset data and reviewed Revit submissions in the common data environment. I gave design teams one-to-one support with Revit and resolved related IT issues.</p><div class="related"><a data-project="who" href="https://portfolio.bimthisway.com/index.html?lang=en#item-who">WHO Headquarters Renovation</a></div></div></div>
     </details>
 <details open>
       <summary><span class="years">12/2022 – 05/2024</span><strong>Laborplaner Tonelli AG</strong><span class="role">BIM Specialist, Laboratory Planning</span><span class="plus"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M2 10h16M10 2v16"/></svg></span></summary>
-      <div class="description"><span>Gelterkinden, Switzerland</span><div><p>I built Dynamo scripts to extract and update model parameters and schedules. I standardised the data and documented the steps so designers could run the same process on subsequent revisions.</p></div></div>
+      <div class="description"><span>Gelterkinden, Switzerland</span><div><p>I built a library of Dynamo scripts to read and update Revit parameters and schedules. I standardised the data and documented how designers could use it to prepare tender documents.</p></div></div>
     </details>
 <details open>
       <summary><span class="years">06/2022 – 10/2022</span><strong>CSC Costruzioni SA</strong><span class="role">BIM Coordinator</span><span class="plus"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M2 10h16M10 2v16"/></svg></span></summary>
-      <div class="description"><span>Lugano, Switzerland</span><div><p>I coordinated model exchanges for STACK GEN02, reviewed submissions and tracked revisions across disciplines so the site team could identify changes.</p><div class="related"><a data-project="data" href="index.html?lang=en#item-data">STACK GEN02 Data Centre</a></div></div></div>
+      <div class="description"><span>Lugano, Switzerland</span><div><p>I coordinated model exchanges for STACK GEN02, reviewed submissions and tracked revisions across disciplines so the site team could see what had changed.</p><div class="related"><a data-project="data" href="https://portfolio.bimthisway.com/index.html?lang=en#item-data">STACK GEN02 Data Centre</a></div></div></div>
     </details>
 <details open>
       <summary><span class="years">08/2019 – 06/2022</span><strong>Burckhardt+Partner AG</strong><span class="role">BIM / Revit Specialist</span><span class="plus"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M2 10h16M10 2v16"/></svg></span></summary>
-      <div class="description"><span>Basel and Lausanne, Switzerland</span><div><p>I set up the Revit models for Kantonsspital Aarau and trained the team to check quantities with Dynamo. I also supported model checks at Pappelstrasse and helped prepare construction drawings for Lonza.</p><div class="related"><a data-project="hospital" href="index.html?lang=en#item-hospital">Kantonsspital Aarau</a><a data-project="coop" href="index.html?lang=en#item-coop">Coop TH12</a><a data-project="lonza" href="index.html?lang=en#item-lonza">Lonza, Stücki Park</a><a data-project="stuecki" href="index.html?lang=en#item-stuecki">Stücki Park</a><a data-project="hagnau" href="index.html?lang=en#item-hagnau">Hagnau Ost</a></div></div></div>
+      <div class="description"><span>Basel and Lausanne, Switzerland</span><div><p>I set up the Revit models for Kantonsspital Aarau and trained a team of around 20 people. I used scripts and AI to automate clash detection and analyse the results.</p><div class="related"><a data-project="hospital" href="https://portfolio.bimthisway.com/index.html?lang=en#item-hospital">Kantonsspital Aarau</a><a data-project="coop" href="https://portfolio.bimthisway.com/index.html?lang=en#item-coop">Coop TH12</a><a data-project="lonza" href="https://portfolio.bimthisway.com/index.html?lang=en#item-lonza">Lonza, Stücki Park</a><a data-project="stuecki" href="https://portfolio.bimthisway.com/index.html?lang=en#item-stuecki">Stücki Park</a><a data-project="hagnau" href="https://portfolio.bimthisway.com/index.html?lang=en#item-hagnau">Hagnau Ost</a></div></div></div>
     </details>
 <details open>
       <summary><span class="years">03/2018 – 07/2019</span><strong>Foster + Partners</strong><span class="role">Design Systems Coordinator</span><span class="plus"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M2 10h16M10 2v16"/></svg></span></summary>
-      <div class="description"><span>London, United Kingdom</span><div><p>In London I set up Revit files and coordinated exchanges with consultants. On SANY Cloud City, 40 people worked across more than 20 models. For The Tulip, I led production of the planning drawings.</p><div class="related"><a data-project="marseille" href="index.html?lang=en#item-marseille">Marseille Provence Airport</a><a data-project="tulip" href="index.html?lang=en#item-tulip">The Tulip</a><a data-project="sany" href="index.html?lang=en#item-sany">SANY Cloud City</a><a data-project="haymarket" href="index.html?lang=en#item-haymarket">Haymarket Square</a><a data-project="seven" href="index.html?lang=en#item-seven">China Resources Land, Tower 7</a></div></div></div>
+      <div class="description"><span>London, United Kingdom</span><div><p>I set up Revit models and coordinated exchanges with consultants. On SANY Cloud City, 20 people worked across more than 40 models. For The Tulip, I led production of the planning drawings, coordinated with structural and MEP engineers and developed workflows to exchange data between design tools.</p><div class="related"><a data-project="marseille" href="https://portfolio.bimthisway.com/index.html?lang=en#item-marseille">Marseille Provence Airport</a><a data-project="tulip" href="https://portfolio.bimthisway.com/index.html?lang=en#item-tulip">The Tulip</a><a data-project="sany" href="https://portfolio.bimthisway.com/index.html?lang=en#item-sany">SANY Cloud City</a><a data-project="haymarket" href="https://portfolio.bimthisway.com/index.html?lang=en#item-haymarket">Haymarket Square</a><a data-project="seven" href="https://portfolio.bimthisway.com/index.html?lang=en#item-seven">China Resources Land, Tower 7</a></div></div></div>
     </details>
 <details open>
       <summary><span class="years">05/2016 – 03/2018</span><strong>Ergon NV</strong><span class="role">Structural Technician</span><span class="plus"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M2 10h16M10 2v16"/></svg></span></summary>
-      <div class="description"><span>Lier, Belgium</span><div><p>I modelled precast structures in Tekla and prepared digital deliverables.</p></div></div>
+      <div class="description"><span>Lier, Belgium</span><div><p>I modelled precast structures in Tekla and prepared production files for standardised prestressed concrete components.</p></div></div>
     </details>
 <details open>
       <summary><span class="years">2011 – 2016</span><strong>Early architectural roles</strong><span class="role">Architectural Assistant</span><span class="plus"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M2 10h16M10 2v16"/></svg></span></summary>
       <div class="description"><span>Italy and the Netherlands</span><div><p>At Nüssli Italia, Studioschaeffer and DMV Architecten, I worked on temporary structures, 3D models, CAD drawings and architectural details.</p></div></div>
-    </details></div></section><aside><dl>
-    <dt>Education</dt><dd>Politecnico di Torino<br>Master’s in Architecture (LM-4)<br>2008 – 2015</dd>
-    <dt>Tools</dt><dd>Revit, Dynamo, Python, Tekla Structures, AutoCAD, IFC, COBie</dd>
-    <dt>Certifications</dt><dd>Effective Agile Project Manager<br>Romandie Formation, 2025</dd><dd>Parametric Design in BIM<br>Zigurat Institute of Technology, 2022</dd>
-    <dt>Languages</dt><dd>Italian, English, French, German</dd>
-    </dl></aside></div>
+    </details></div></section>
+        <aside><dl>
+      <div class="education"><dt>Education</dt><dd>Master’s in Architecture (LM-4)<br><span>Politecnico di Torino<br>2008 – 2015</span></dd></div>
+      <div class="tools"><dt>Tools and standards</dt><dd>Revit, Dynamo, Python, Tekla Structures, AutoCAD, IFC, COBie</dd></div>
+      <div class="certifications"><dt>Certifications</dt>
+        <dd>Effective Agile Project Manager<br><span>Romandie Formation, 2025</span></dd>
+        <dd>Parametric Design in BIM<br><span>Zigurat Institute of Technology, 2022</span></dd>
+      </div>
+      <div class="languages"><dt>Languages</dt><dd>Italian, English, French, German</dd></div>
+    </dl></aside>
+      </div>
     </main>
     <footer class="wrap" id="contact">
       <div><h2>Contact</h2><a class="email" href="mailto:pierluigi.ciullo@gmail.com">pierluigi.ciullo@gmail.com<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
-      <div class="colophon"><span>© Pierluigi Ciullo</span><a class="external" href="https://ch.linkedin.com/in/pierluigiciullo/en" target="_blank" rel="noopener" >LinkedIn<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M4 16 16 4M5 4h11v11"/></svg></a><a class="external" href="https://github.com/bitemybits" target="_blank" rel="noopener" >GitHub<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M4 16 16 4M5 4h11v11"/></svg></a><a href="#top">Back to top <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M10 18V2M3 9l7-7 7 7"/></svg></a></div>
+      <div class="colophon"><span>© Pierluigi Ciullo</span><a class="external" href="https://ch.linkedin.com/in/pierluigiciullo/en" target="_blank" rel="noopener" >LinkedIn<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M4 16 16 4M5 4h11v11"/></svg></a><a href="#top">Back to top <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M10 18V2M3 9l7-7 7 7"/></svg></a></div>
     </footer></div>
 </body>
 </html>

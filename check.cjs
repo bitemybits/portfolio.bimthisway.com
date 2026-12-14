@@ -14,6 +14,15 @@ for (const lang of ['en','fr','it','de']) {
   assert.equal((html.match(/<details/g)||[]).length,data.jobs.length)
   assert.equal((html.match(/<img /g)||[]).length,data.projects.length)
   assert(!resume.includes('<img'))
+  assert.equal((resume.match(/<details open>/g)||[]).length, data.jobs.length)
+  assert(resume.includes('id="print"') && resume.includes('data-view="list"') && resume.includes('data-view="extended"'))
+  assert(resume.includes('href="mailto:pierluigi.ciullo@gmail.com"'))
+  assert(resume.includes('href="https://ch.linkedin.com/in/pierluigiciullo/en"'))
+  // Project URLs must also work when the CV is saved locally as a PDF.
+  for (const id of data.jobs.flatMap(job=>job.links)) {
+    assert(resume.includes(`href="https://portfolio.bimthisway.com/index.html?lang=${lang}#item-${id}"`))
+    assert(html.includes(`id="item-${id}"`))
+  }
   assert(!html.slice(html.indexOf('<section id="experience"')).includes('<img'))
   assert(!/undefined|NaN|\[object Object\]/.test(html+resume))
   for (const [i,p] of data.projects.entries()) {

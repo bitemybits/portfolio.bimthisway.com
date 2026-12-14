@@ -15,6 +15,9 @@ function createPage(data, lang, cv) {
   const external = (url,label,title='') => `<a class="external" href="${escape(url)}" target="_blank" rel="noopener" ${title ? `aria-label="${title}"` : ''}>${label}${icon('out')}</a>`
   const shapes = {
     out:'M4 16 16 4M5 4h11v11', down:'m5 8 5 5 5-5', up:'M10 18V2M3 9l7-7 7 7',
+    printer:'M5 7V2h10v5M5 15H2V7h16v8h-3M5 12h10v6H5zM14 9.5h1.5',
+    mail:'M1.5 3.5h17v13h-17zM2 4l8 6 8-6',
+    network:'M2 2h16v16H2zM6 8v6M6 5v1.5M9.5 8v6M9.5 10.5a2.4 2.4 0 0 1 4.8 0V14',
     plus:'M2 10h16M10 2v16', close:'M3 3l14 14M17 3 3 17',
     right:'M1 10h17M11 3l7 7-7 7', left:'M19 10H2M9 3l-7 7 7 7',
     list:'M1 4h18M1 10h18M1 16h18', extended:'M1 3h7v14H1zM12 3h7v14h-7z'
@@ -68,7 +71,7 @@ function createPage(data, lang, cv) {
     const mode = cv?'extended':'list'
     const reference = id => {
       const p = projects.find(item=>item.id===id)
-      return `<a data-project="${id}" href="${home}#item-${id}">${txt(p.name)}</a>`
+      return `<a data-project="${id}" href="${cv?'https://portfolio.bimthisway.com/'+home:''}#item-${id}">${txt(p.name)}</a>`
     }
     return `<section id="experience" data-mode="${mode}">${sectionHeading('exp', jobs.length,mode)}
     <div class="jobs">${jobs.map(job=>`<details ${cv?'open':''}>
@@ -77,30 +80,56 @@ function createPage(data, lang, cv) {
     </details>`).join('\n')}</div></section>`
   }
   function background() {
+    const tools = 'Revit, Dynamo, Python, Tekla Structures, AutoCAD, IFC, COBie'
+    if (cv) return `<dl>
+      <div class="education"><dt>${t('education')}</dt><dd>${t('degree')}<br><span>Politecnico di Torino<br>2008 – 2015</span></dd></div>
+      <div class="tools"><dt>${t('toolsTitle')}</dt><dd>${tools}</dd></div>
+      <div class="certifications"><dt>${t('cert')}</dt>
+        <dd>Effective Agile Project Manager<br><span>Romandie Formation, 2025</span></dd>
+        <dd>Parametric Design in BIM<br><span>Zigurat Institute of Technology, 2022</span></dd>
+      </div>
+      <div class="languages"><dt>${t('languages')}</dt><dd>${t('spoken')}</dd></div>
+    </dl>`
     return `<dl>
-    <dt>${t('education')}</dt><dd>Politecnico di Torino<br>${t('degree')}${cv?'<br>2008 – 2015':''}</dd>
-    <dt>${t('tools')}</dt><dd>Revit, Dynamo, Python, Tekla Structures, AutoCAD, IFC, COBie</dd>
-    ${cv?`<dt>${t('cert')}</dt><dd>Effective Agile Project Manager<br>Romandie Formation, 2025</dd><dd>Parametric Design in BIM<br>Zigurat Institute of Technology, 2022</dd>`:''}
+    <dt>${t('education')}</dt><dd>Politecnico di Torino<br>${t('degree')}</dd>
+    <dt>${t('tools')}</dt><dd>${tools}</dd>
     <dt>${t('languages')}</dt><dd>${t('spoken')}</dd>
     </dl>`
   }
   function footer(){
     return `<footer class="wrap" id="contact">
       <div><h2>${t('contact')}</h2><a class="email" href="mailto:${email}">${email}${icon('out')}</a></div>
-      <div class="colophon"><span>© Pierluigi Ciullo</span>${external(linkedin,'LinkedIn')}${external('https://github.com/bitemybits','GitHub')}<a href="#top">${t('top')} ${icon('up')}</a></div>
+      <div class="colophon"><span>© Pierluigi Ciullo</span>${external(linkedin,'LinkedIn')}${cv?'':external('https://github.com/bitemybits','GitHub')}<a href="#top">${t('top')} ${icon('up')}</a></div>
     </footer>`
+  }
+  function resume() {
+    return `<div class="cv-intro">
+        <div>
+          <p class="cv-label">${t('cvTitle')}</p>
+          <h1>Pierluigi Ciullo</h1>
+          <div class="byline"><p>${t('role')}</p><p class="muted">${t('city')}</p></div>
+        </div>
+        <div class="cvbar">
+          <a href="mailto:${email}">${icon('mail')}${email}</a>
+          <a href="${linkedin}" target="_blank" rel="noopener">${icon('network')}LinkedIn</a>
+          <button id="print" type="button">${icon('printer')}${t('print')}</button>
+        </div>
+      </div>
+      <div class="resume">
+        <section class="profile"><h2>${t('profileTitle')}</h2><p>${t('profile')}</p></section>
+        ${career()}
+        <aside>${background()}</aside>
+      </div>`
   }
   function render() {
     return `${header()}
     <main id="main" class="wrap">
-      <div class="intro">
+      ${cv?resume():`<div class="intro">
         <h1>Pierluigi Ciullo</h1>
         <div><p>${t('role')}</p><p class="muted">${t('city')}</p></div>
       </div>
-      ${cv?`<div class="cvbar"><h2>${t('cvTitle')}</h2><a href="mailto:${email}">${email}</a>${external(linkedin,'LinkedIn')}<button id="print">${t('print')} ${icon('down')}</button></div>
-        <div class="resume"><p>${t('profile')}</p>${career()}<aside>${background()}</aside></div>`:
-        `${work()}${career()}
-        <section id="about"><h2>${t('about')}</h2><div><p>${t('bio1')}</p><p>${t('bio2')}</p></div>${background()}</section>`}
+      ${work()}${career()}
+      <section id="about"><h2>${t('about')}</h2><div><p>${t('bio1')}</p><p>${t('bio2')}</p></div>${background()}</section>`}
     </main>
     ${footer()}${cv?'':'<dialog aria-labelledby="project-name"></dialog>'}`
   }
