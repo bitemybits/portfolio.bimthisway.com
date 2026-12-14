@@ -335,7 +335,8 @@ figcaption a,.office-link a {text-decoration:underline;text-underline-offset:.24
 .cv .years {grid-area:1/2;font-size:clamp(.875rem,1.05vw,1rem);white-space:nowrap}
 .cv .role {grid-area:2/1/3/3}
 .cv summary .plus {grid-area:1/3/3/4}
-.cv details[open] .plus svg {transform:none;color:var(--mark);clip-path:inset(35% 0)}
+.cv details[open] .plus svg {display:none}
+.cv details[open] .plus::before {content:"";width:18px;height:1.5px;background:var(--mark)}
 .cv details[open] summary {padding-bottom:3px}
 .cv .description {display:block;padding-bottom:22px;font-size:clamp(1rem,1.12vw,1.1875rem);letter-spacing:-.012em}
 .cv .description>span {font-size:.92em}
