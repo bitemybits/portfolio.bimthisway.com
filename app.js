@@ -7,6 +7,9 @@
   const url = new URL(location.href)
   const validate = value => ['en','fr','it','de'].includes(value) ? value : null
   const lang = validate(url.searchParams.get('lang')) || validate(get('lang')) || 'en'
+  if (!cv && ['#project-stuecki','#item-stuecki'].includes(url.hash)) {
+    history.replaceState(history.state, '', url.hash.replace('stuecki','lonza'))
+  }
   const page = createPage(portfolio, lang, cv)
   const $ = selector => document.querySelector(selector)
   if (lang !== 'en') $('#page').innerHTML = page.render()

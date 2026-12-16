@@ -33,7 +33,7 @@ function createPage(data, lang, cv) {
     <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="currentColor"><path d="M1 9 21 1v5L1 14zm0 8L31 5v5L1 22zm0 8 30-12v5L1 30z"/></svg>
     BIMTHISWAY
   </a>
-  <nav>${link('work','work')}<a href="#experience">${t('exp')}</a>${link('about','about')}<a href="${cvPage}"${cv?' aria-current="page"':''}>${t('cv')}</a><a href="#contact">${t('contact')}</a></nav>
+  <nav>${link('work','navWork')}<a href="#experience">${t('exp')}</a>${link('about','about')}<a href="${cvPage}"${cv?' aria-current="page"':''}>${t('cv')}</a><a href="#contact">${t('contact')}</a></nav>
   <div class="settings">
     <label class="language"><span aria-hidden="true">${lang.toUpperCase()}${icon('down')}</span>
       <select aria-label="${t('language')}" id="language">${languages.map((l,i)=>`<option lang="${l}" value="${l}"${lang===l?' selected':''}>${languageNames[i]}</option>`).join('')}</select>
@@ -46,24 +46,24 @@ function createPage(data, lang, cv) {
     return `<div class="section-heading"><h2>${t(label)}<sup>${num(n)}</sup></h2>
     <div class="switcher" role="group" aria-label="${t(label)}">${['list','extended'].map(view=>`<button type="button" data-view="${view}" aria-pressed="${mode===view}">${icon(view)}${t(view)}</button>`).join('')}</div></div>`
   }
-  const sourceLink = p => p.source ? external(p.source[1],p.source[0],`${txt(p.name)} · ${t('projectPage')} · ${p.source[0]}`) : ''
+  const sourceLink = (p,label=p.source?.[0]) => p.source ? external(p.source[1],label,`${txt(p.name)} · ${t('projectPage')} · ${p.source[0]}`) : ''
   function entry(p,i) {
     const slide = p.slides[0]
-    const size = ['wide','narrow','narrow','wide','wide','narrow','half','half','wide','narrow','narrow','wide'][i] || 'half'
+    const size = ['wide','narrow','narrow','wide','wide','narrow','half','half','third','third','third'][i] || 'half'
     return `<article class="entry ${size}" id="item-${p.id}">
         <span class="photo"><img src="img/${slide.file}" alt="${txt(p.name)} · ${txt(slide.caption)}" ${i===0?'fetchpriority="high"':i>1?'loading="lazy"':''} decoding="async"></span>
         <span class="number">${num(i+1)}</span>
         <h3><a class="open" data-project="${p.id}" href="img/${slide.file}" aria-label="${t('view')} · ${txt(p.name)}">${txt(p.name)}</a></h3>
-        <span class="place">${txt(p.city)}</span>
+        <span class="place">${txt(p.city)}<span class="employer-name"> · ${txt(p.firm)}</span></span>
         <span class="position">${txt(p.role)}</span>
         <span class="plus">${icon('plus')}</span>
-      <div class="attribution">${sourceLink(p)}</div>
+      <div class="attribution">${sourceLink(p,`<span class="source-name">${txt(p.source[0])}</span><span class="source-label">${t('projectPage')}</span>`)}</div>
       <p class="summary">${txt(p.summary)}</p>
     </article>`
   }
   function work() {
     return `<section id="work" data-mode="extended">${sectionHeading('work',projects.length,'extended')}
-      <div class="columns" aria-hidden="true"><span>№</span><span>${t('project')}</span><span>${t('place')}</span><span>${t('job')}</span><span>${t('projectPage')}</span></div>
+      <div class="columns" aria-hidden="true"><span>№</span><span>${t('project')}</span><span>${t('place')}</span><span>${t('job')}</span><span>${t('projectSource')}</span></div>
       <div class="projects">${projects.map(entry).join('\n')}</div>
     </section>`
   }
@@ -80,20 +80,23 @@ function createPage(data, lang, cv) {
     </details>`).join('\n')}</div></section>`
   }
   function background() {
-    const tools = 'Revit, Dynamo, Python, Tekla Structures, AutoCAD, IFC, COBie'
+    const languages = t('spoken').split(', ').map(item=>`<span class="proficiency">${item}</span>`).join(', ')
+    const tools = data.toolGroups.map(([label,items]) => `<dt>${t(label)}</dt><dd>${txt(items)}</dd>`).join('')
+    const compact = data.toolGroups.filter(([key])=>key!=='toolExplore').map(([,items])=>txt(items)).join(', ')
+
     if (cv) return `<dl>
       <div class="education"><dt>${t('education')}</dt><dd>${t('degree')}<br><span>Politecnico di Torino<br>2008 – 2015</span></dd></div>
-      <div class="tools"><dt>${t('toolsTitle')}</dt><dd>${tools}</dd></div>
+      <div class="tools"><dt>${t('toolsTitle')}</dt><dd>${compact}</dd></div>
       <div class="certifications"><dt>${t('cert')}</dt>
         <dd>Effective Agile Project Manager<br><span>Romandie Formation, 2025</span></dd>
         <dd>Parametric Design in BIM<br><span>Zigurat Institute of Technology, 2022</span></dd>
       </div>
-      <div class="languages"><dt>${t('languages')}</dt><dd>${t('spoken')}</dd></div>
+      <div class="languages"><dt>${t('languages')}</dt><dd>${languages}</dd></div>
     </dl>`
     return `<dl>
     <dt>${t('education')}</dt><dd>Politecnico di Torino<br>${t('degree')}</dd>
-    <dt>${t('tools')}</dt><dd>${tools}</dd>
-    <dt>${t('languages')}</dt><dd>${t('spoken')}</dd>
+    ${tools}
+    <dt>${t('languages')}</dt><dd>${languages}</dd>
     </dl>`
   }
   function footer(){
@@ -126,9 +129,13 @@ function createPage(data, lang, cv) {
     <main id="main" class="wrap">
       ${cv?resume():`<div class="intro">
         <h1>Pierluigi Ciullo</h1>
-        <div><p>${t('role')}</p><p class="muted">${t('city')}</p></div>
+        <div class="profession"><p>${t('role')}</p><p class="muted">${t('city')}</p></div>
+        <p class="lead">${t('intro')}</p>
+        <div class="intro-links"><a href="${cvPage}">${t('viewCV')}${icon('right')}</a>${external(linkedin,t('viewLinkedin'))}</div>
       </div>
-      ${work()}${career()}
+      ${work()}
+      <section id="automation"><h2>${t('spotlight')}</h2><div><h3>${t('caseTitle')}</h3><p>${t('caseText')}</p></div></section>
+      ${career()}
       <section id="about"><h2>${t('about')}</h2><div><p>${t('bio1')}</p><p>${t('bio2')}</p></div>${background()}</section>`}
     </main>
     ${footer()}${cv?'':'<dialog aria-labelledby="project-name"></dialog>'}`
@@ -145,9 +152,9 @@ function createPage(data, lang, cv) {
       </figure>
       <div class="story">
         <h2 id="project-name">${txt(p.name)}</h2>
-        <div class="facts">${txt(p.city)}<br>${txt(p.firm)}<br>${txt(p.role)} · ${txt(p.period)}</div>
+        <div class="facts">${txt(p.city)}<br>${t('employer')} · ${txt(p.firm)}<br>${txt(p.role)} · ${txt(p.period)}</div>
         <p>${txt(p.context)}</p><p>${txt(p.work||p.summary)}</p>
-        <div class="office-link"><span>${t('projectPage')}</span>${sourceLink(p)}</div>
+        <div class="office-link"><span>${t('projectSource')}</span>${sourceLink(p)}${p.campusSource ? external(p.campusSource[1],t('campus')) : ''}</div>
         <button id="next">${t('next')}${icon('right')}</button>
       </div>
     </div>`

@@ -1,706 +1,1410 @@
 // Localised fields follow the order English, French, Italian, German.
-// The first slide is the cover. Source links refer to the project, firm to the employer.
 const portfolio = {
-  words: {
-    language: ["Language", "Langue", "Lingua", "Sprache"],
-    dark: ["Dark mode", "Mode sombre", "Tema scuro", "Dunkelmodus"],
-    city: ["Morges, Switzerland", "Morges, Suisse", "Morges, Svizzera", "Morges, Schweiz"],
-    exp: ["Experience", "Expérience", "Esperienza", "Erfahrung"],
-    about: ["About", "Profil", "Profilo", "Profil"],
-    contact: ["Contact", "Contact", "Contatti", "Kontakt"],
-    cv: ["CV", "CV", "CV", "Lebenslauf"],
-    cvTitle: ["Curriculum vitae", "Curriculum vitæ", "Curriculum vitae", "Lebenslauf"],
-    print: ["Print / Save PDF", "Imprimer / Enregistrer en PDF", "Stampa / Salva PDF", "Drucken / Als PDF speichern"],
-    role: ["Architect, BIM and AI Specialist", "Architecte et spécialiste BIM", "Architetto e specialista BIM", "Architekt und BIM-Spezialist"],
-    view: ["View project", "Voir le projet", "Vedi progetto", "Zum Projekt"],
-    next: ["Next project", "Projet suivant", "Progetto successivo", "Nächstes Projekt"],
-    close: ["Close project", "Fermer le projet", "Chiudi progetto", "Projekt schliessen"],
-    full: [
+  "words": {
+    "language": [
+      "Language",
+      "Langue",
+      "Lingua",
+      "Sprache"
+    ],
+    "dark": [
+      "Dark mode",
+      "Mode sombre",
+      "Tema scuro",
+      "Dunkelmodus"
+    ],
+    "city": [
+      "Morges, Switzerland",
+      "Morges, Suisse",
+      "Morges, Svizzera",
+      "Morges, Schweiz"
+    ],
+    "exp": [
+      "Experience",
+      "Expérience",
+      "Esperienza",
+      "Erfahrung"
+    ],
+    "about": [
+      "About",
+      "Profil",
+      "Profilo",
+      "Profil"
+    ],
+    "contact": [
+      "Contact",
+      "Contact",
+      "Contatti",
+      "Kontakt"
+    ],
+    "cv": [
+      "CV",
+      "CV",
+      "CV",
+      "Lebenslauf"
+    ],
+    "cvTitle": [
+      "Curriculum vitae",
+      "Curriculum vitæ",
+      "Curriculum vitae",
+      "Lebenslauf"
+    ],
+    "print": [
+      "Print / Save PDF",
+      "Imprimer / Enregistrer en PDF",
+      "Stampa / Salva PDF",
+      "Drucken / Als PDF speichern"
+    ],
+    "role": [
+      "Architect & BIM Digital Solutions Specialist",
+      "Architecte et spécialiste des solutions numériques BIM",
+      "Architetto e specialista in soluzioni digitali per il BIM",
+      "Architekt & Spezialist für digitale BIM-Lösungen"
+    ],
+    "view": [
+      "View project",
+      "Voir le projet",
+      "Vedi progetto",
+      "Zum Projekt"
+    ],
+    "next": [
+      "Next project",
+      "Projet suivant",
+      "Progetto successivo",
+      "Nächstes Projekt"
+    ],
+    "close": [
+      "Close project",
+      "Fermer le projet",
+      "Chiudi progetto",
+      "Projekt schliessen"
+    ],
+    "full": [
       "Open full-size image in new tab",
       "Ouvrir l’image en grand dans un nouvel onglet",
       "Apri l’immagine originale in una nuova scheda",
       "Bild in voller Grösse in neuem Tab öffnen"
     ],
-    images: ["Project images", "Images du projet", "Immagini del progetto", "Projektbilder"],
-    show: ["Show image", "Afficher l’image", "Mostra immagine", "Bild anzeigen"],
-    bio1: [
-      "I trained as an architect at Politecnico di Torino. My first projects took me from architectural detailing in Italy and the Netherlands to precast structures in Belgium.",
-      "J’ai étudié l’architecture au Politecnico di Torino. J’ai d’abord travaillé sur des détails architecturaux en Italie et aux Pays-Bas, puis sur des structures préfabriquées en Belgique.",
-      "Mi sono formato come architetto al Politecnico di Torino. Ho iniziato con il disegno di dettagli architettonici in Italia e nei Paesi Bassi, per poi passare alle strutture prefabbricate in Belgio.",
-      "Ich habe am Politecnico di Torino Architektur studiert. Nach der Detailplanung in Italien und den Niederlanden arbeitete ich in Belgien an Fertigteilkonstruktionen."
+    "images": [
+      "Project images",
+      "Images du projet",
+      "Immagini del progetto",
+      "Projektbilder"
     ],
-    bio2: [
-      "At Foster + Partners in London, I wrote scripts to handle changes across multiple Revit models. In Switzerland, I’ve worked with designers and engineers to define what goes into a model, check what comes out, and make both tasks easier to repeat.",
-      "Chez Foster + Partners à Londres, j’ai écrit des scripts pour modifier plusieurs maquettes Revit à la fois. En Suisse, j’ai travaillé avec des architectes et des ingénieurs pour définir les données à renseigner, contrôler les livrables et automatiser les tâches récurrentes.",
-      "Da Foster + Partners a Londra ho scritto script per applicare modifiche a più modelli Revit. In Svizzera ho collaborato con architetti e ingegneri per definire i dati da inserire, verificare le consegne e automatizzare le attività ricorrenti.",
-      "Bei Foster + Partners in London schrieb ich Skripte, um Änderungen über mehrere Revit-Modelle hinweg umzusetzen. In der Schweiz definierte ich mit Architektur- und Ingenieurteams die benötigten Daten, prüfte Lieferungen und automatisierte wiederkehrende Aufgaben."
+    "show": [
+      "Show image",
+      "Afficher l’image",
+      "Mostra immagine",
+      "Bild anzeigen"
     ],
-    education: ["Education", "Formation", "Formazione", "Ausbildung"],
-    degree: ["Master’s in Architecture (LM-4)", "Master en architecture (LM-4)", "Laurea magistrale in Architettura (LM-4)", "Master in Architektur (LM-4)"],
-    tools: ["Tools", "Logiciels et outils", "Strumenti", "Software und Werkzeuge"],
-    languages: ["Languages", "Langues", "Lingue", "Sprachen"],
-    spoken: ["Italian, English, French, German", "Italien, anglais, français, allemand", "Italiano, inglese, francese, tedesco", "Italienisch, Englisch, Französisch, Deutsch"],
-    top: ["Back to top", "Haut de page", "Torna in alto", "Nach oben"],
-    cert: ["Certifications", "Certifications", "Certificazioni", "Zertifikate"],
-    skill: [
+    "bio1": [
+      "I studied architecture at Politecnico di Torino. After detailing buildings in Italy and the Netherlands and modelling precast concrete in Belgium, I joined the design systems team at Foster + Partners in London.",
+      "J’ai étudié l’architecture au Politecnico di Torino. Après avoir dessiné des détails de construction en Italie et aux Pays-Bas, puis modélisé des structures en béton préfabriqué en Belgique, j’ai rejoint l’équipe Design Systems de Foster + Partners à Londres.",
+      "Ho studiato architettura al Politecnico di Torino. Dopo aver lavorato sui dettagli costruttivi in Italia e nei Paesi Bassi e sulla modellazione di strutture prefabbricate in calcestruzzo in Belgio, sono entrato nel gruppo Design Systems di Foster + Partners a Londra.",
+      "Ich habe am Politecnico di Torino Architektur studiert. In Italien und den Niederlanden arbeitete ich in der Detailplanung, in Belgien modellierte ich Betonfertigteile. Danach wechselte ich ins Team für Design Systems bei Foster + Partners in London."
+    ],
+    "bio2": [
+      "Based in Switzerland, I work with architects, engineers and IT teams. Sometimes a shared modelling rule is enough. When a task comes back with every revision, I write a Python or Dynamo tool. My job is to help teams define what goes into a model, check what comes out, and make both tasks easier to repeat.",
+      "En Suisse, je travaille avec des architectes, des ingénieurs et des équipes informatiques. Parfois, une règle de modélisation commune suffit. Quand une tâche revient à chaque révision, je développe un outil avec Python ou Dynamo. J’aide les équipes à définir les données à saisir dans la maquette, à vérifier celles qu’on en extrait et à simplifier ces deux tâches au fil du projet.",
+      "In Svizzera lavoro con architetti, ingegneri e specialisti IT. A volte basta concordare una regola di modellazione. Se la stessa operazione si ripete a ogni revisione, sviluppo uno strumento in Python o Dynamo. Aiuto i progettisti a decidere quali dati inserire nel modello, a verificare quelli che ne ricavano e a semplificare entrambe le operazioni.",
+      "In der Schweiz arbeite ich mit Fachleuten aus Architektur, Ingenieurwesen und IT zusammen. Oft reicht eine gemeinsame Modellierungsregel. Wiederholt sich eine Aufgabe bei jeder Revision, entwickle ich ein Werkzeug mit Python oder Dynamo. Mit dem Planungsteam kläre ich, welche Daten ins Modell gehören und wie wir die Ergebnisse prüfen. Dann vereinfachen wir beide Schritte für die nächsten Revisionen."
+    ],
+    "education": [
+      "Education",
+      "Formation",
+      "Formazione",
+      "Ausbildung"
+    ],
+    "degree": [
+      "Master’s in Architecture (LM-4)",
+      "Master en architecture (LM-4)",
+      "Laurea magistrale in Architettura (LM-4)",
+      "Master in Architektur (LM-4)"
+    ],
+    "tools": [
+      "Tools",
+      "Logiciels et outils",
+      "Strumenti",
+      "Software und Werkzeuge"
+    ],
+    "languages": [
+      "Languages",
+      "Langues",
+      "Lingue",
+      "Sprachen"
+    ],
+    "spoken": [
+      "Italian (native), English C1, French B2, German A2",
+      "Italien (langue maternelle), anglais C1, français B2, allemand A2",
+      "Italiano (madrelingua), inglese C1, francese B2, tedesco A2",
+      "Italienisch (Muttersprache), Englisch C1, Französisch B2, Deutsch A2"
+    ],
+    "top": [
+      "Back to top",
+      "Haut de page",
+      "Torna in alto",
+      "Nach oben"
+    ],
+    "cert": [
+      "Certifications",
+      "Certifications",
+      "Certificazioni",
+      "Zertifikate"
+    ],
+    "skill": [
       "Model coordination, quality assurance and asset data",
       "Coordination BIM, contrôle qualité et données d’exploitation",
       "Coordinamento BIM, controllo qualità e dati per la gestione",
       "Modellkoordination, Qualitätssicherung und Anlagendaten"
     ],
-    work: ["Projects", "Projets", "Progetti", "Projekte"],
-    extended: ["Extended", "Détaillé", "Estesa", "Ausführlich"],
-    list: ["List", "Liste", "Elenco", "Liste"],
-    intro: [
-      "Architect, BIM and AI specialist in Morges, Switzerland. Selected projects, model coordination, Revit automation and building data.",
-      "Architecte et spécialiste BIM à Morges, Suisse. Projets, coordination, automatisation Revit et données du bâtiment.",
-      "Architetto e specialista BIM a Morges, Svizzera. Progetti, coordinamento, automazione in Revit e dati degli edifici.",
-      "Architekt und BIM-Spezialist in Morges, Schweiz. Projekte, Modellkoordination, Revit-Automatisierung und Gebäudedaten."
+    "work": [
+      "Selected work",
+      "Projets choisis",
+      "Progetti selezionati",
+      "Projektauswahl"
     ],
-    office: ["Practice", "Bureau", "Studio", "Büro"],
-    project: ["Project", "Projet", "Progetto", "Projekt"],
-    place: ["Location", "Lieu", "Luogo", "Ort"],
-    job: ["Role", "Fonction", "Ruolo", "Funktion"],
-    prevImg: ["Previous image", "Image précédente", "Immagine precedente", "Vorheriges Bild"],
-    nextImg: ["Next image", "Image suivante", "Immagine successiva", "Nächstes Bild"],
-    projectPage: ["Project page", "Page du projet", "Pagina del progetto", "Projektseite"],
-    skip: ["Skip to content", "Aller au contenu", "Vai al contenuto", "Zum Inhalt"],
-    profileTitle: ["Profile", "Profil", "Profilo", "Profil"],
-    toolsTitle: ["Tools and standards", "Outils et normes", "Strumenti e standard", "Software und Standards"],
-    profile: [
-      "I coordinate building models across large design and engineering teams on international projects, including developments of over 500,000 m². I structure the data that designers hand over to contractors and facilities teams. I use Dynamo and Python to check Revit models, generate complex geometry and automate schedules, quantity take-offs and drawings. I also build my own software and run the infrastructure behind it.",
-      "Je coordonne les maquettes et prépare les données pour les entreprises et les équipes d’exploitation. J’utilise Dynamo et Python pour vérifier les maquettes Revit et automatiser les nomenclatures, les métrés et les plans.",
-      "Coordino i modelli e preparo i dati per le imprese e per chi gestisce gli edifici. Con Dynamo e Python verifico i modelli Revit e automatizzo abachi, computi e disegni.",
-      "Ich koordiniere Gebäudemodelle und bereite Daten für Bauunternehmen und den Gebäudebetrieb auf. Mit Dynamo und Python prüfe ich Revit-Modelle und automatisiere Bauteillisten, Mengenermittlung und Pläne."
+    "extended": [
+      "Extended",
+      "Détaillé",
+      "Estesa",
+      "Ausführlich"
+    ],
+    "list": [
+      "List",
+      "Liste",
+      "Elenco",
+      "Liste"
+    ],
+    "intro": [
+      "I coordinate BIM across design teams and build Revit tools that turn model data into quantity take-offs, tender documents and handover records.",
+      "Je coordonne les maquettes BIM des différentes disciplines et développe des outils Revit pour en tirer les métrés, les dossiers d’appel d’offres et les données à remettre à l’exploitant.",
+      "Coordino il lavoro BIM tra le discipline e sviluppo strumenti per ricavare dai modelli Revit computi metrici, documenti d’appalto e dati per la consegna dell’opera.",
+      "Ich koordiniere Fachmodelle und entwickle Revit-Werkzeuge, mit denen Planungsteams Mengen ermitteln und Unterlagen für die Ausschreibung und die Übergabe an den Betrieb erstellen."
+    ],
+    "office": [
+      "Practice",
+      "Bureau",
+      "Studio",
+      "Büro"
+    ],
+    "project": [
+      "Project",
+      "Projet",
+      "Progetto",
+      "Projekt"
+    ],
+    "place": [
+      "Location",
+      "Lieu",
+      "Luogo",
+      "Ort"
+    ],
+    "job": [
+      "Role",
+      "Fonction",
+      "Ruolo",
+      "Funktion"
+    ],
+    "prevImg": [
+      "Previous image",
+      "Image précédente",
+      "Immagine precedente",
+      "Vorheriges Bild"
+    ],
+    "nextImg": [
+      "Next image",
+      "Image suivante",
+      "Immagine successiva",
+      "Nächstes Bild"
+    ],
+    "projectPage": [
+      "Project page",
+      "Page du projet",
+      "Pagina del progetto",
+      "Projektseite"
+    ],
+    "skip": [
+      "Skip to content",
+      "Aller au contenu",
+      "Vai al contenuto",
+      "Zum Inhalt"
+    ],
+    "profileTitle": [
+      "Profile",
+      "Profil",
+      "Profilo",
+      "Profil"
+    ],
+    "toolsTitle": [
+      "Tools and standards",
+      "Outils et normes",
+      "Strumenti e standard",
+      "Software und Standards"
+    ],
+    "profile": [
+      "Architect with over ten years in design, structural modelling and BIM. I coordinate multidisciplinary teams, translate client requirements into model checks and build Revit tools with Dynamo and Python. My work ranges from coordinating more than 40 models on a 12-tower campus to checking equipment data for handover at WHO headquarters.",
+      "Architecte avec plus de dix ans d’expérience en conception, modélisation de structures et BIM. Je coordonne des équipes pluridisciplinaires, traduis les exigences du maître d’ouvrage en contrôles de maquettes et développe des outils Revit avec Dynamo et Python. Mes missions vont de la coordination de plus de 40 maquettes pour un campus de 12 tours au contrôle des données d’équipements à remettre à l’exploitant du siège de l’OMS.",
+      "Architetto con oltre dieci anni di esperienza tra progettazione, modellazione strutturale e BIM. Coordino gruppi multidisciplinari, traduco le richieste del committente in controlli sui modelli e sviluppo strumenti per Revit con Dynamo e Python. Ho coordinato oltre 40 modelli per un campus di 12 torri e verificato i dati delle apparecchiature per la consegna della sede dell’OMS.",
+      "Architekt mit über zehn Jahren Erfahrung in Planung, Tragwerksmodellierung und BIM. Ich koordiniere interdisziplinäre Teams, übersetze die Vorgaben der Bauherrschaft in Prüfregeln für Modelle und entwickle Revit-Werkzeuge mit Dynamo und Python. Für zwölf Hochhäuser in Shenzhen koordinierte ich über 40 Modelle. Am WHO-Hauptsitz in Genf prüfte ich die Anlagendaten vor der Übergabe an den Betrieb."
+    ],
+    "viewCV": [
+      "View CV",
+      "Voir le CV",
+      "Vedi il CV",
+      "Zum Lebenslauf"
+    ],
+    "viewLinkedin": [
+      "View LinkedIn",
+      "Profil LinkedIn",
+      "Profilo LinkedIn",
+      "Zum LinkedIn-Profil"
+    ],
+    "spotlight": [
+      "Automation",
+      "Automatisation",
+      "Automazione",
+      "Automatisierung"
+    ],
+    "caseTitle": [
+      "From Revit to tender documents",
+      "De Revit au dossier d’appel d’offres",
+      "Da Revit ai documenti d’appalto",
+      "Von Revit zur Ausschreibung"
+    ],
+    "caseText": [
+      "When a lab layout changed, planners had to update the equipment schedules and the tender documents. At Laborplaner Tonelli, I wrote Dynamo scripts to update Revit parameters and schedules, then extract the data for tendering. Planners could rerun the scripts after each revision instead of copying values by hand.",
+      "Chaque modification de l’agencement d’un laboratoire obligeait les planificateurs à revoir les listes d’équipements et les pièces de l’appel d’offres. Chez Laborplaner Tonelli, j’ai développé des scripts Dynamo qui mettent à jour les paramètres et les nomenclatures Revit, puis extraient les données nécessaires aux soumissions. À chaque révision, l’équipe pouvait relancer les scripts sans ressaisir les valeurs.",
+      "Ogni modifica alla disposizione di un laboratorio richiedeva di aggiornare gli elenchi delle apparecchiature e i documenti d’appalto. Da Laborplaner Tonelli ho scritto script Dynamo per aggiornare parametri e abachi in Revit ed estrarre i dati per la gara. A ogni revisione, i progettisti potevano rieseguire gli script senza ricopiare i valori a mano.",
+      "Mit jeder Änderung am Laborgrundriss musste das Planungsteam die Ausstattungslisten und die Ausschreibungsunterlagen nachführen. Bei Laborplaner Tonelli schrieb ich dafür Dynamo-Skripte. Sie aktualisierten Parameter und Bauteillisten in Revit und lasen die Daten für die Ausschreibung aus. Nach jeder Änderung konnte das Team die Skripte erneut ausführen, statt die Werte von Hand zu übertragen."
+    ],
+    "toolModel": [
+      "BIM & coordination",
+      "BIM et coordination",
+      "BIM e coordinamento",
+      "BIM & Koordination"
+    ],
+    "toolExchange": [
+      "openBIM & collaboration",
+      "openBIM et collaboration",
+      "openBIM e collaborazione",
+      "openBIM & Zusammenarbeit"
+    ],
+    "toolCode": [
+      "Automation & data",
+      "Automatisation et données",
+      "Automazione e dati",
+      "Automatisierung & Daten"
+    ],
+    "toolExplore": [
+      "Currently learning",
+      "En cours d’apprentissage",
+      "In approfondimento",
+      "In Weiterbildung"
+    ],
+    "navWork": [
+      "Projects",
+      "Projets",
+      "Progetti",
+      "Projekte"
+    ],
+    "employer": [
+      "Employer",
+      "Employeur",
+      "Datore di lavoro",
+      "Arbeitgeber"
+    ],
+    "projectSource": [
+      "Project source",
+      "Source du projet",
+      "Fonte del progetto",
+      "Projektquelle"
+    ],
+    "toolIT": [
+      "IT infrastructure",
+      "Infrastructure informatique",
+      "Infrastruttura IT",
+      "IT-Infrastruktur"
+    ],
+    "campus": [
+      "Campus extension",
+      "Extension du campus",
+      "Ampliamento del campus",
+      "Campuserweiterung"
     ]
   },
-  projects: [
+  "projects": [
     {
-      name: "Marseille Provence Airport",
-      city: ["Marseille, France", "Marseille, France", "Marseille, Francia", "Marseille, Frankreich"],
-      role: ["BIM Coordinator", "Coordinateur BIM", "Coordinatore BIM", "BIM-Koordinator"],
-      firm: "Foster + Partners",
-      period: ["Detailed design", "Études de détail", "Progetto esecutivo", "Detailplanung"],
-      context: [
-        "The Terminal 1 extension connects the existing halls with a shared check-in and departures space. A grid of skylights brings daylight into the centre of the terminal.",
-        "Une nouvelle halle relie les espaces existants du terminal 1. Des puits de lumière éclairent les zones d’enregistrement et de départ.",
-        "Una nuova hall collega gli spazi esistenti del Terminal 1. I lucernari illuminano le aree di accettazione e partenza.",
-        "Eine neue Halle verbindet die bestehenden Bereiche von Terminal 1. Oberlichter bringen Tageslicht in die Check-in- und Abflugbereiche."
+      "name": "SANY Cloud City",
+      "city": [
+        "Shenzhen, China",
+        "Shenzhen, Chine",
+        "Shenzhen, Cina",
+        "Shenzhen, China"
       ],
-      work: [
-        "I set up and maintained the working files, supported the design team and managed model data exchanges during detailed design.",
-        "J’ai configuré et tenu à jour les fichiers de travail, assisté les concepteurs et géré les échanges de données pendant les études de détail.",
-        "Ho impostato e mantenuto i file di lavoro, assistito i progettisti e gestito lo scambio di dati durante la progettazione esecutiva.",
-        "Ich richtete die Arbeitsdateien ein, hielt sie aktuell, unterstützte das Planungsteam und koordinierte den Datenaustausch in der Detailplanung."
+      "role": "Design Systems Coordinator",
+      "firm": "Foster + Partners",
+      "period": "2018 – 2019",
+      "context": [
+        "SANY Cloud City (三一云都) combines research facilities, offices, shops and staff apartments in Shenzhen’s Longhua district.",
+        "SANY Cloud City (三一云都) réunit des centres de recherche, des bureaux, des commerces et des logements pour le personnel dans le district de Longhua à Shenzhen.",
+        "SANY Cloud City (三一云都), nel distretto di Longhua a Shenzhen, riunisce centri di ricerca, uffici, negozi e alloggi per il personale.",
+        "SANY Cloud City (三一云都) vereint Forschungseinrichtungen, Büros, Läden und Wohnungen für Mitarbeitende im Bezirk Longhua in Shenzhen."
       ],
-      summary: [
-        "I set up the working files for Terminal 1 and coordinated model exchanges during detailed design.",
-        "J’ai configuré les fichiers du terminal 1 et coordonné les échanges de maquettes pendant les études de détail.",
-        "Ho impostato i file di lavoro per il Terminal 1 e coordinato lo scambio dei modelli durante il progetto esecutivo.",
-        "Ich richtete die Arbeitsdateien für Terminal 1 ein und koordinierte den Modellaustausch in der Detailplanung."
+      "work": [
+        "Coordinated model exchanges across all 12 towers. The London team of 20 worked in more than 40 Revit models.",
+        "Coordination des échanges de maquettes pour les 12 tours du projet. Les 20 membres de l’équipe londonienne travaillaient sur plus de 40 maquettes Revit.",
+        "Ho coordinato lo scambio dei modelli per tutte le 12 torri. A Londra, il nostro gruppo di 20 persone lavorava su oltre 40 modelli Revit.",
+        "Den Modellaustausch für alle zwölf Hochhäuser koordiniert. Das 20-köpfige Team in London arbeitete mit mehr als 40 Revit-Modellen."
       ],
-      slides: [
+      "summary": [
+        "Coordinated more than 40 Revit models for a team of 20 across all 12 towers.",
+        "Coordination de plus de 40 maquettes Revit pour une équipe de 20 personnes sur les 12 tours du campus.",
+        "Coordinamento di oltre 40 modelli Revit per un gruppo di 20 persone su tutte le 12 torri del campus.",
+        "Für das 20-köpfige Team in London über 40 Revit-Modelle für alle zwölf Hochhäuser koordiniert."
+      ],
+      "slides": [
         {
-          file: "marseille-hall.webp",
-          caption: ["Terminal 1, central hall", "Terminal 1, hall central", "Terminal 1, sala centrale", "Terminal 1, zentrale Halle"],
-          credit: "Foster + Partners"
+          "file": "sanymain.jpg",
+          "caption": [
+            "Aerial rendering",
+            "Vue aérienne du projet",
+            "Rendering aereo",
+            "Visualisierung aus der Luft"
+          ],
+          "credit": "SANY"
         },
         {
-          file: "marseille-roof.webp",
-          caption: ["Terminal roof lights", "Détail des puits de lumière", "Dettaglio dei lucernari", "Detail der Oberlichter"],
-          credit: "Foster + Partners"
+          "file": "sany1.jpg",
+          "caption": [
+            "Entrance",
+            "Entrée du campus",
+            "Ingresso del campus",
+            "Eingang zum Campus"
+          ],
+          "credit": "Guangtian"
         },
         {
-          file: "marseille-checkin.webp",
-          caption: ["Check-in hall", "Zone d’enregistrement", "Area check-in", "Check-in-Bereich"],
-          credit: "Foster + Partners"
-        },
-        {
-          file: "marseille-model.jpg",
-          caption: ["Section through the roof model", "Coupe de la maquette", "Sezione del modello", "Modellschnitt"],
-          credit: "Pierluigi Ciullo · Work Samples"
+          "file": "sany2.jpg",
+          "caption": [
+            "Street perspective",
+            "Vue depuis la rue",
+            "Vista dalla strada",
+            "Strassenansicht"
+          ],
+          "credit": "SANY Cloud City"
         }
       ],
-      id: "marseille",
-      source: ["Foster + Partners", "https://www.fosterandpartners.com/projects/marseille-provence-airport"]
+      "id": "sany",
+      "source": [
+        "SANY",
+        "https://zsy.sany.com.cn/product_service/40.html"
+      ]
     },
     {
-      name: "The Tulip",
-      city: ["London, United Kingdom", "Londres, Royaume-Uni", "Londra, Regno Unito", "London, Vereinigtes Königreich"],
-      role: ["BIM Coordinator", "Coordinateur BIM", "Coordinatore BIM", "BIM-Koordinator"],
-      firm: "Foster + Partners",
-      period: ["Schematic design", "Avant-projet", "Progetto preliminare", "Vorprojekt"],
-      context: [
-        "The Tulip was a proposal for a public viewing tower in the City of London. The design team needed to turn complex Rhino geometry into a coordinated set of planning drawings.",
-        "Pour ce projet de tour panoramique à Londres, l’équipe devait convertir des géométries complexes issues de Rhino en plans pour la demande d’autorisation.",
-        "Per questa proposta di torre panoramica a Londra, il gruppo doveva tradurre le geometrie complesse di Rhino in elaborati per la richiesta di autorizzazione.",
-        "Für diesen geplanten Aussichtsturm in London musste das Team komplexe Rhino-Geometrien in abgestimmte Baugesuchspläne überführen."
+      "name": [
+        "WHO Headquarters Renovation",
+        "Rénovation du siège de l’OMS",
+        "Ristrutturazione della sede dell’OMS",
+        "Sanierung des WHO-Hauptsitzes"
       ],
-      work: [
-        "I managed the workflow from Rhino to Revit, trained the team and led production of the drawing package for the planning application.",
-        "J’ai piloté le transfert de Rhino vers Revit, formé l’équipe et dirigé la production des plans du dossier d’autorisation.",
-        "Ho gestito il passaggio da Rhino a Revit, formato il gruppo e diretto la produzione degli elaborati per la pratica edilizia.",
-        "Ich leitete die Übertragung von Rhino nach Revit, schulte das Team und verantwortete die Pläne für das Baugesuch."
+      "city": [
+        "Geneva, Switzerland",
+        "Genève, Suisse",
+        "Ginevra, Svizzera",
+        "Genf, Schweiz"
       ],
-      summary: [
-        "I managed the Rhino to Revit workflow and led production of the planning drawings for the proposed tower.",
-        "J’ai piloté le passage de Rhino à Revit et la production des plans d’autorisation.",
-        "Ho gestito il passaggio da Rhino a Revit e la produzione degli elaborati per la pratica edilizia.",
-        "Ich leitete die Übertragung von Rhino nach Revit und die Erstellung der Baugesuchspläne."
-      ],
-      slides: [
-        {
-          file: "tulip-interior.webp",
-          caption: ["Viewing gallery", "Galerie panoramique", "Galleria panoramica", "Aussichtsgalerie"],
-          credit: "Foster + Partners / designboom"
-        },
-        {
-          file: "tulip-overlook.webp",
-          caption: ["Observation deck", "Plateforme vitrée", "Piattaforma vetrata", "Glasplattform"],
-          credit: "Foster + Partners / designboom"
-        },
-        {
-          file: "tulip-skyline.webp",
-          caption: ["London skyline", "Vue sur Londres", "Vista su Londra", "Blick über London"],
-          credit: "Foster + Partners / designboom"
-        },
-        {
-          file: "tulip-gallery.jpg",
-          caption: ["Viewing gallery, proposal", "Belvédère, projet", "Belvedere, proposta", "Aussichtsgalerie, Entwurf"],
-          credit: "Pierluigi Ciullo · Work Samples"
-        }
-      ],
-      id: "tulip",
-      source: ["Foster + Partners", "https://www.fosterandpartners.com/projects/the-tulip"]
-    },
-    {
-      name: "Kantonsspital Aarau",
-      city: ["Aarau, Switzerland", "Aarau, Suisse", "Aarau, Svizzera", "Aarau, Schweiz"],
-      role: ["BIM / Revit Specialist", "Spécialiste BIM et Revit", "Specialista BIM e Revit", "BIM- und Revit-Spezialist"],
-      firm: "Burckhardt+Partner AG",
-      period: "2019 – 2022",
-      context: [
-        "The new Dreiklang building brings hospital departments together on the Aarau campus. I set up the Revit files and introduced new users to the project.",
-        "Le bâtiment Dreiklang regroupe les services de l’hôpital d’Aarau. J’ai configuré les fichiers Revit et accompagné les nouveaux utilisateurs.",
-        "L’edificio Dreiklang riunisce i reparti dell’ospedale di Aarau. Ho impostato i file Revit e affiancato i nuovi utenti.",
-        "Der Neubau Dreiklang führt die Abteilungen des Kantonsspitals Aarau zusammen. Ich richtete die Revit-Dateien ein und führte neue Nutzer ins Projekt ein."
-      ],
-      work: [
-        "At Kantonsspital Aarau, I managed Revit parameters, checked model quality and prepared quantity takeoffs. I used Dynamo to transfer and check data and trained designers in the Revit workflows behind those checks.",
-        "J’ai géré les paramètres Revit, contrôlé les maquettes et préparé les métrés. J’ai utilisé Dynamo pour transférer et vérifier les données et formé les concepteurs.",
-        "Ho gestito i parametri Revit, controllato i modelli e preparato i computi. Ho usato Dynamo per trasferire e verificare i dati e formato i progettisti.",
-        "Ich verwaltete Revit-Parameter, prüfte Modelle und ermittelte Mengen. Mit Dynamo übertrug und prüfte ich Daten und schulte das Planungsteam."
-      ],
-      summary: [
-        "I managed model parameters and checked the data used for hospital quantity takeoffs.",
-        "J’ai géré les paramètres et vérifié les données nécessaires aux métrés de l’hôpital.",
-        "Ho gestito i parametri e verificato i dati per i computi dell’ospedale.",
-        "Ich verwaltete Modellparameter und prüfte die Daten für die Mengenermittlung des Spitals."
-      ],
-      slides: [
-        {
-          file: "aarau-reception.webp",
-          caption: ["Reception hall", "Hall d’accueil", "Atrio di accoglienza", "Empfangshalle"],
-          credit: "Beat Bühler / Burckhardt"
-        },
-        {
-          file: "aarau-exterior.webp",
-          caption: ["Façade seen from the park", "Façade vue du parc", "Facciata dal parco", "Fassade vom Park aus"],
-          credit: "Frank Blümler / Burckhardt"
-        },
-        {
-          file: "aarau-boulevard.webp",
-          caption: ["Main boulevard and atrium", "Boulevard central et atrium", "Viale centrale e atrio", "Hauptboulevard und Atrium"],
-          credit: "Frank Blümler / Burckhardt"
-        },
-        {
-          file: "aarau.webp",
-          caption: ["Dreiklang façade", "Façade de Dreiklang", "Facciata di Dreiklang", "Fassade Dreiklang"],
-          credit: "Kantonsspital Aarau"
-        },
-        {
-          file: "aarau-entrance.jpg",
-          caption: ["Entrance, design study", "Entrée, étude", "Ingresso, studio", "Eingang, Studie"],
-          credit: "Pierluigi Ciullo · Work Samples"
-        },
-        {
-          file: "aarau-detail.jpg",
-          caption: ["Façade study and section", "Étude de façade et coupe", "Studio di facciata e sezione", "Fassadenstudie und Schnitt"],
-          credit: "Pierluigi Ciullo · Work Samples"
-        },
-        {
-          file: "aarau-plan.jpg",
-          caption: ["Site plan", "Plan de situation", "Planimetria", "Situationsplan"],
-          credit: "Pierluigi Ciullo · Work Samples"
-        },
-        {
-          file: "aarau-park.webp",
-          caption: ["Park view, design study", "Vue du parc, étude", "Vista dal parco, studio", "Parkansicht, Entwurf"],
-          credit: "Kantonsspital Aarau"
-        }
-      ],
-      id: "hospital",
-      source: ["Burckhardt", "https://burckhardt.swiss/en/project/cantonal-hospital-aarau-2/"]
-    },
-    {
-      name: ["WHO Headquarters Renovation", "Rénovation du siège de l’OMS", "Ristrutturazione della sede dell’OMS", "Sanierung des WHO-Hauptsitzes"],
-      city: ["Geneva, Switzerland", "Genève, Suisse", "Ginevra, Svizzera", "Genf, Schweiz"],
-      role: "BIM Master",
-      firm: "Itten+Brechbühl SA",
-      period: "2024 – 2025",
-      context: [
+      "role": "BIM Master",
+      "firm": "Itten+Brechbühl SA",
+      "period": "2024 – 2025",
+      "context": [
         "Jean Tschumi’s Building A opened in 1966. The renovation preserved its distinctive façades while upgrading the building services across 38,000 m².",
         "Inauguré en 1966, le bâtiment A est l’œuvre de Jean Tschumi. La rénovation a préservé ses façades caractéristiques et modernisé les installations techniques sur 38 000 m².",
         "L’edificio A, progettato da Jean Tschumi, è stato inaugurato nel 1966. La ristrutturazione ha conservato le facciate originali e rinnovato gli impianti su 38.000 m².",
         "Das 1966 eröffnete Gebäude A stammt von Jean Tschumi. Bei der Sanierung blieben die markanten Fassaden erhalten. Die Gebäudetechnik wurde auf 38 000 m² erneuert."
       ],
-      work: [
-        "I automated updates to equipment data in Revit and checked the COBie records against the owner’s handover requirements. I followed up with the design teams on discrepancies before the facilities team received the data.",
-        "J’ai automatisé la mise à jour des données des équipements dans Revit et vérifié les fiches COBie selon les exigences du maître d’ouvrage. J’ai suivi la correction des écarts avec les mandataires avant la remise à l’exploitant.",
-        "Ho automatizzato l’aggiornamento dei dati delle apparecchiature in Revit e verificato le schede COBie rispetto ai requisiti della committenza. Ho seguito con i progettisti la correzione delle incongruenze prima della consegna al gestore.",
-        "Ich automatisierte die Aktualisierung der Anlagendaten in Revit und prüfte die COBie-Daten anhand der Vorgaben der Bauherrschaft. Vor der Übergabe an den Betrieb verfolgte ich die Korrekturen mit den Fachplanern."
+      "work": [
+        "Checked equipment records against the owner’s requirements and followed up on discrepancies with the design teams before handing the data over to facilities management.",
+        "Vérification des fiches d’équipements au regard des exigences du maître d’ouvrage et suivi des écarts avec les équipes de conception avant la remise des données à l’exploitant.",
+        "Ho verificato le schede delle apparecchiature in base ai requisiti del committente e discusso le incongruenze con i progettisti prima di consegnare i dati ai responsabili della gestione dell’edificio.",
+        "Die Anlagendaten mit den Anforderungen der Bauherrschaft abgeglichen und Abweichungen mit den Planungsteams geklärt, bevor die Daten an das Facility Management gingen."
       ],
-      summary: [
-        "I checked equipment records against WHO’s requirements before handover to the facilities team.",
-        "J’ai vérifié les données des équipements selon les exigences de l’OMS avant la remise à l’exploitant.",
-        "Ho verificato i dati delle apparecchiature secondo i requisiti dell’OMS prima della consegna al gestore.",
-        "Vor der Übergabe an den Betrieb prüfte ich die Anlagendaten anhand der Vorgaben der WHO."
+      "summary": [
+        "Automated equipment updates in Revit and checked COBie records against WHO’s handover requirements.",
+        "Automatisation de la mise à jour des données d’équipements dans Revit et contrôle des fiches COBie selon les exigences de l’OMS.",
+        "Aggiornamento automatico dei dati delle apparecchiature in Revit e verifica dei dati COBie rispetto ai requisiti di consegna dell’OMS.",
+        "Aktualisierung der Anlagendaten in Revit automatisiert und COBie-Datensätze anhand der Übergabevorgaben der WHO geprüft."
       ],
-      slides: [
+      "slides": [
         {
-          file: "who-entrance.webp",
-          caption: ["Main entrance canopy", "Marquise de l’entrée principale", "Pensilina dell’ingresso principale", "Vordach des Haupteingangs"],
-          credit: "B+S Ingénieurs SA"
+          "file": "who-entrance.webp",
+          "caption": [
+            "Main entrance canopy",
+            "Marquise de l’entrée principale",
+            "Pensilina dell’ingresso principale",
+            "Vordach des Haupteingangs"
+          ],
+          "credit": "B+S Ingénieurs SA"
         },
         {
-          file: "who-facade.webp",
-          caption: ["Building A façade and WHO emblem", "Façade du bâtiment A et emblème de l’OMS", "Facciata dell’edificio A ed emblema dell’OMS", "Fassade von Gebäude A mit WHO-Emblem"],
-          credit: "B+S Ingénieurs SA"
+          "file": "who-facade.webp",
+          "caption": [
+            "Building A façade and WHO emblem",
+            "Façade du bâtiment A et emblème de l’OMS",
+            "Facciata dell’edificio A ed emblema dell’OMS",
+            "Fassade von Gebäude A mit WHO-Emblem"
+          ],
+          "credit": "B+S Ingénieurs SA"
         },
         {
-          file: "who-lobby.webp",
-          caption: ["Entrance hall and exposed concrete beams", "Hall d’entrée et poutres en béton apparent", "Atrio d’ingresso con travi in calcestruzzo a vista", "Eingangshalle mit Sichtbetonträgern"],
-          credit: "B+S Ingénieurs SA"
+          "file": "who-lobby.webp",
+          "caption": [
+            "Entrance hall and exposed concrete beams",
+            "Hall d’entrée et poutres en béton apparent",
+            "Atrio d’ingresso con travi in calcestruzzo a vista",
+            "Eingangshalle mit Sichtbetonträgern"
+          ],
+          "credit": "B+S Ingénieurs SA"
         }
       ],
-      id: "who",
-      source: ["Itten+Brechbühl", "https://www.ittenbrechbuehl.ch/fr/projets/siege-organisation-internationale-geneve/"],
-      imageSource: "https://bs-ingenieurs.ch/projets/oms-batiment-a.html"
+      "id": "who",
+      "source": [
+        "Itten+Brechbühl",
+        "https://www.ittenbrechbuehl.ch/fr/projets/siege-organisation-internationale-geneve/"
+      ],
+      "imageSource": "https://bs-ingenieurs.ch/projets/oms-batiment-a.html"
     },
     {
-      name: "China Resources Land, Tower 7",
-      city: ["Shenzhen, China", "Shenzhen, Chine", "Shenzhen, Cina", "Shenzhen, China"],
-      firm: "Foster + Partners",
-      role: ["BIM Technician", "Technicien BIM", "Tecnico BIM", "BIM-Techniker"],
-      period: ["Detailed design", "Études de détail", "Progetto esecutivo", "Detailplanung"],
-      context: [
-        "Nanshan Technology Finance City brings seven office towers together in Shenzhen’s high-tech district. My work focused on Tower 7.",
-        "Nanshan Technology Finance City regroupe sept tours de bureaux dans le quartier technologique de Shenzhen. J’ai travaillé sur la tour 7.",
-        "Nanshan Technology Finance City riunisce sette torri per uffici nel distretto tecnologico di Shenzhen. Ho lavorato sulla torre 7.",
-        "Nanshan Technology Finance City vereint sieben Bürotürme im Technologieviertel von Shenzhen. Mein Schwerpunkt war Turm 7."
+      "name": "Kantonsspital Aarau",
+      "city": [
+        "Aarau, Switzerland",
+        "Aarau, Suisse",
+        "Aarau, Svizzera",
+        "Aarau, Schweiz"
       ],
-      summary: [
-        "I modelled the façade, podium and landscaping during detailed design.",
-        "J’ai modélisé la façade, le socle et les aménagements extérieurs pendant les études de détail.",
-        "Ho modellato la facciata, il basamento e le sistemazioni esterne durante il progetto esecutivo.",
-        "Ich modellierte die Fassade, den Sockel und die Aussenanlagen in der Detailplanung."
+      "role": [
+        "BIM / Revit Specialist",
+        "Spécialiste BIM et Revit",
+        "Specialista BIM e Revit",
+        "BIM- und Revit-Spezialist"
       ],
-      slides: [
+      "firm": "Burckhardt+Partner AG",
+      "period": "2019 – 2022",
+      "context": [
+        "The new Dreiklang building brings several hospital departments together on the Aarau campus. The design team needed a consistent basis for measuring quantities across the project.",
+        "Le nouveau bâtiment Dreiklang réunit plusieurs services hospitaliers sur le site d’Aarau. L’équipe de conception avait besoin d’une base commune pour établir les métrés de l’ensemble du projet.",
+        "Il nuovo edificio Dreiklang riunisce diversi reparti del complesso ospedaliero di Aarau. Ai progettisti servivano criteri uniformi per il calcolo delle quantità in tutto il progetto.",
+        "Der Neubau Dreiklang vereint mehrere Abteilungen auf dem Aarauer Spitalareal. Für die Mengenermittlung brauchte das Planungsteam eine einheitliche Datengrundlage."
+      ],
+      "work": [
+        "Set up the Revit models and standardised the project parameters. Built Dynamo scripts to transfer and check values before extracting quantities, then trained around 20 colleagues in the workflow.",
+        "Mise en place des maquettes Revit et harmonisation des paramètres du projet. Développement de scripts Dynamo pour transférer et vérifier les valeurs avant l’extraction des quantités, puis formation d’une vingtaine de collègues à cette méthode.",
+        "Ho impostato i modelli Revit e uniformato i parametri di progetto. Ho sviluppato script Dynamo per trasferire e verificare i valori prima di estrarre le quantità e formato circa 20 colleghi sulla procedura.",
+        "Revit-Modelle eingerichtet und die Projektparameter vereinheitlicht. Dynamo-Skripte zur Übertragung und Prüfung der Werte vor der Mengenermittlung entwickelt und rund 20 Teammitglieder in diesem Ablauf geschult."
+      ],
+      "summary": [
+        "Trained around 20 designers in Revit and automated checks on the data behind the hospital’s quantity take-offs.",
+        "Formation d’une vingtaine de concepteurs à Revit et automatisation du contrôle des données servant aux métrés de l’hôpital.",
+        "Formazione di circa 20 progettisti su Revit e automazione dei controlli sui dati per i computi metrici dell’ospedale.",
+        "Rund 20 Personen in Revit geschult und die Datenprüfung für die Mengenermittlung im Spitalneubau automatisiert."
+      ],
+      "slides": [
         {
-          file: "nanshan.avif",
-          caption: "Nanshan Technology Finance City, Shenzhen",
-          credit: "Foster + Partners"
+          "file": "aarau-reception.webp",
+          "caption": [
+            "Reception hall",
+            "Hall d’accueil",
+            "Atrio di accoglienza",
+            "Empfangshalle"
+          ],
+          "credit": "Beat Bühler / Burckhardt"
         },
         {
-          file: "tower-7.jpg",
-          caption: ["Aerial rendering", "Vue aérienne du projet", "Rendering aereo", "Visualisierung aus der Luft"],
-          credit: "Pierluigi Ciullo · Work Samples"
+          "file": "aarau-exterior.webp",
+          "caption": [
+            "Façade seen from the park",
+            "Façade vue du parc",
+            "Facciata dal parco",
+            "Fassade vom Park aus"
+          ],
+          "credit": "Frank Blümler / Burckhardt"
         },
         {
-          file: "nanshan-podium.avif",
-          caption: ["Pedestrian links at podium level", "Passerelles au niveau du socle", "Passerelle sul basamento", "Fussgängerbrücken am Gebäudesockel"],
-          credit: "Foster + Partners"
+          "file": "aarau-boulevard.webp",
+          "caption": [
+            "Main boulevard and atrium",
+            "Boulevard central et atrium",
+            "Viale centrale e atrio",
+            "Hauptboulevard und Atrium"
+          ],
+          "credit": "Frank Blümler / Burckhardt"
+        },
+        {
+          "file": "aarau.webp",
+          "caption": [
+            "Dreiklang façade",
+            "Façade de Dreiklang",
+            "Facciata di Dreiklang",
+            "Fassade Dreiklang"
+          ],
+          "credit": "Kantonsspital Aarau"
+        },
+        {
+          "file": "aarau-entrance.jpg",
+          "caption": [
+            "Entrance, design study",
+            "Entrée, étude",
+            "Ingresso, studio",
+            "Eingang, Studie"
+          ],
+          "credit": "Pierluigi Ciullo · Work Samples"
+        },
+        {
+          "file": "aarau-detail.jpg",
+          "caption": [
+            "Façade study and section",
+            "Étude de façade et coupe",
+            "Studio di facciata e sezione",
+            "Fassadenstudie und Schnitt"
+          ],
+          "credit": "Pierluigi Ciullo · Work Samples"
+        },
+        {
+          "file": "aarau-plan.jpg",
+          "caption": [
+            "Site plan",
+            "Plan de situation",
+            "Planimetria",
+            "Situationsplan"
+          ],
+          "credit": "Pierluigi Ciullo · Work Samples"
+        },
+        {
+          "file": "aarau-park.webp",
+          "caption": [
+            "Park view, design study",
+            "Vue du parc, étude",
+            "Vista dal parco, studio",
+            "Parkansicht, Entwurf"
+          ],
+          "credit": "Kantonsspital Aarau"
         }
       ],
-      id: "seven",
-      source: ["Foster + Partners", "https://www.fosterandpartners.com/projects/nanshan-technology-finance-city"]
+      "id": "hospital",
+      "source": [
+        "Burckhardt",
+        "https://burckhardt.swiss/en/project/cantonal-hospital-aarau-2/"
+      ]
     },
     {
-      name: "Coop TH12",
-      city: ["Basel, Switzerland", "Bâle, Suisse", "Basilea, Svizzera", "Basel, Schweiz"],
-      role: ["VDC Quality Assurance", "Assurance qualité VDC", "Controllo qualità VDC", "VDC-Qualitätssicherung"],
-      firm: "Burckhardt+Partner AG",
-      period: "2019 – 2020",
-      summary: [
-        "I used Dynamo to transfer data between model elements for the facilities team.",
-        "J’ai utilisé Dynamo pour transférer les données entre les objets de la maquette pour l’exploitation.",
-        "Con Dynamo ho trasferito dati tra gli elementi del modello per il gruppo di gestione immobiliare.",
-        "Mit Dynamo übertrug ich Daten zwischen Modellbauteilen für das Facility Management."
+      "name": "Marseille Provence Airport",
+      "city": [
+        "Marseille, France",
+        "Marseille, France",
+        "Marseille, Francia",
+        "Marseille, Frankreich"
       ],
-      context: [
-        "Coop refurbished its headquarters beside Basel SBB station. The facilities team needed a model they could use after handover.",
-        "Coop a rénové son siège à côté de la gare de Bâle CFF. Il fallait une maquette exploitable après la livraison.",
-        "Coop ha rinnovato la sede accanto alla stazione di Basilea FFS. Il modello doveva servire alla gestione dell’edificio dopo la consegna.",
-        "Coop sanierte seinen Hauptsitz beim Bahnhof Basel SBB. Der Betrieb benötigte ein Modell, das sich nach der Übergabe weiterverwenden liess."
+      "role": [
+        "BIM Coordinator",
+        "Coordinateur BIM",
+        "Coordinatore BIM",
+        "BIM-Koordinator"
       ],
-      work: [
-        "I worked with the team to prepare model data for the BIG platform. I used Dynamo to copy information between related elements and helped colleagues maintain those values as the model changed.",
-        "J’ai préparé les données de la maquette pour la plateforme BIG avec l’équipe. Avec Dynamo, j’ai transféré les informations entre objets liés et aidé mes collègues à les tenir à jour.",
-        "Con il gruppo ho preparato i dati per la piattaforma BIG. Ho usato Dynamo per trasferire le informazioni tra elementi collegati e aiutato i colleghi a mantenerle aggiornate.",
-        "Gemeinsam mit dem Team bereitete ich die Modelldaten für die BIG-Plattform auf. Mit Dynamo übertrug ich Daten zwischen zusammengehörigen Bauteilen und unterstützte das Team bei der Pflege dieser Werte."
+      "firm": "Foster + Partners",
+      "period": [
+        "Detailed design",
+        "Études de détail",
+        "Progetto esecutivo",
+        "Detailplanung"
       ],
-      slides: [
+      "context": [
+        "The Terminal 1 extension connects the existing halls with a shared check-in and departures space. A grid of skylights brings daylight into the centre of the terminal.",
+        "Une nouvelle halle relie les espaces existants du terminal 1. Des puits de lumière éclairent les zones d’enregistrement et de départ.",
+        "Una nuova hall collega gli spazi esistenti del Terminal 1. I lucernari illuminano le aree di accettazione e partenza.",
+        "Eine neue Halle verbindet die bestehenden Bereiche von Terminal 1. Oberlichter bringen Tageslicht in die Check-in- und Abflugbereiche."
+      ],
+      "work": [
+        "Set up the project files and coordinated model updates with consultants so the design team could work from the latest revisions.",
+        "Mise en place des fichiers du projet et coordination des mises à jour avec les bureaux d’études pour que l’équipe dispose des dernières versions des maquettes.",
+        "Ho impostato i file di progetto e coordinato gli aggiornamenti dei modelli con i consulenti, così che i progettisti lavorassero sempre sull’ultima revisione.",
+        "Projektdateien eingerichtet und den Modellaustausch mit den Fachplanern so abgestimmt, dass das Planungsteam jeweils mit dem aktuellen Stand arbeiten konnte."
+      ],
+      "summary": [
+        "Managed model exchanges between disciplines throughout detailed design for the Terminal 1 extension.",
+        "Coordination des échanges de maquettes entre disciplines pendant les études détaillées de l’extension du terminal 1.",
+        "Coordinamento degli scambi tra discipline durante la progettazione di dettaglio dell’ampliamento del Terminal 1.",
+        "Fachübergreifenden Modellaustausch während der gesamten Detailplanung für die Erweiterung von Terminal 1 koordiniert."
+      ],
+      "slides": [
         {
-          file: "coop-interior.webp",
-          caption: ["Office floor", "Étage de bureaux", "Piano uffici", "Bürogeschoss"],
-          credit: "Mark Niedermann / Burckhardt"
+          "file": "marseille-hall.webp",
+          "caption": [
+            "Terminal 1, central hall",
+            "Terminal 1, hall central",
+            "Terminal 1, sala centrale",
+            "Terminal 1, zentrale Halle"
+          ],
+          "credit": "Foster + Partners"
         },
         {
-          file: "coop-station.webp",
-          caption: ["Refurbishment seen from Basel SBB", "Chantier vu depuis Bâle CFF", "Cantiere dalla stazione di Basilea FFS", "Umbau vom Bahnhof Basel SBB aus"],
-          credit: "Mark Niedermann / Burckhardt"
+          "file": "marseille-roof.webp",
+          "caption": [
+            "Terminal roof lights",
+            "Détail des puits de lumière",
+            "Dettaglio dei lucernari",
+            "Detail der Oberlichter"
+          ],
+          "credit": "Foster + Partners"
         },
         {
-          file: "coop-tower.jpg",
-          caption: ["Headquarters across the railway tracks", "Siège vu depuis les voies", "Sede vista dai binari", "Hauptsitz an den Gleisen"],
-          credit: "Pierluigi Ciullo · Work Samples"
-        }
-      ],
-      id: "coop",
-      source: ["Burckhardt", "https://burckhardt.swiss/en/project/coop-headquarters-th12-basel/"]
-    },
-    {
-      name: "Hagnau Ost",
-      city: ["Muttenz, Switzerland", "Muttenz, Suisse", "Muttenz, Svizzera", "Muttenz, Schweiz"],
-      role: ["VDC Quality Assurance", "Assurance qualité VDC", "Controllo qualità VDC", "VDC-Qualitätssicherung"],
-      firm: "Burckhardt+Partner AG",
-      period: "2019 – 2020",
-      context: [
-        "The Hagnau Ost and West masterplan places new buildings and public spaces on either side of the road near the River Birs. My work focused on Hagnau Ost.",
-        "Le plan directeur de Hagnau Ost et West prévoit de nouveaux bâtiments et espaces publics près de la Birse. J’ai travaillé sur le secteur est.",
-        "Il piano di Hagnau Ost e West prevede nuovi edifici e spazi pubblici vicino al fiume Birs. Ho lavorato sul settore est.",
-        "Der Masterplan Hagnau Ost und West sieht neue Gebäude und Freiräume an der Birs vor. Mein Schwerpunkt war Hagnau Ost."
-      ],
-      work: [
-        "I supported the team with modelling and drawing production for submission, helped colleagues use Dynamo for specific tasks and assisted with model quality checks.",
-        "J’ai aidé l’équipe à modéliser, à préparer les plans et à contrôler les maquettes avant la remise. J’ai accompagné les utilisateurs de Dynamo.",
-        "Ho supportato il gruppo nella modellazione, nella preparazione degli elaborati e nei controlli prima della consegna. Ho affiancato gli utenti di Dynamo.",
-        "Ich unterstützte das Team bei Modellierung, Planerstellung und Qualitätskontrolle vor der Abgabe und half bei der Anwendung von Dynamo."
-      ],
-      summary: [
-        "I helped the team prepare models and drawings for submission and supported Dynamo users on Hagnau Ost.",
-        "J’ai préparé les maquettes et les plans avec l’équipe et accompagné les utilisateurs de Dynamo.",
-        "Ho contribuito alla preparazione dei modelli e dei disegni e assistito gli utenti di Dynamo.",
-        "Ich unterstützte das Team bei der Modell- und Planabgabe sowie beim Einsatz von Dynamo."
-      ],
-      slides: [
-        {
-          file: "hagnau.jpg",
-          caption: ["Riverside perspective", "Vue depuis la Birse", "Vista dal Birs", "Blick von der Birs"],
-          credit: "Pierluigi Ciullo · Work Samples"
+          "file": "marseille-checkin.webp",
+          "caption": [
+            "Check-in hall",
+            "Zone d’enregistrement",
+            "Area check-in",
+            "Check-in-Bereich"
+          ],
+          "credit": "Foster + Partners"
         },
         {
-          file: "hagnau-plan.webp",
-          caption: ["Site plan", "Plan de situation", "Planimetria", "Situationsplan"],
-          credit: "Burckhardt"
+          "file": "marseille-model.jpg",
+          "caption": [
+            "Section through the roof model",
+            "Coupe de la maquette",
+            "Sezione del modello",
+            "Modellschnitt"
+          ],
+          "credit": "Pierluigi Ciullo · Work Samples"
         }
       ],
-      id: "hagnau",
-      source: ["Burckhardt", "https://burckhardt.swiss/en/project/site-development-hagnau-east-and-west-muttenz/"]
+      "id": "marseille",
+      "source": [
+        "Foster + Partners",
+        "https://www.fosterandpartners.com/projects/marseille-provence-airport"
+      ]
     },
     {
-      name: "STACK GEN02 Data Centre",
-      city: ["Geneva, Switzerland", "Genève, Suisse", "Ginevra, Svizzera", "Genf, Schweiz"],
-      role: ["BIM Coordinator", "Coordinateur BIM", "Coordinatore BIM", "BIM-Koordinator"],
-      firm: "CSC Costruzioni SA",
-      period: "2022",
-      context: [
-        "For STACK GEN02, model revisions had to reach the construction team as technical interfaces changed.",
-        "Pour STACK GEN02, les modifications des interfaces techniques devaient être communiquées au chantier à chaque révision.",
-        "Per STACK GEN02 ogni revisione delle interfacce tecniche doveva essere comunicata al cantiere.",
-        "Bei STACK GEN02 mussten Änderungen an technischen Schnittstellen mit jeder Modellrevision die Baustelle erreichen."
+      "name": "Haymarket Square",
+      "city": [
+        "Edinburgh, United Kingdom",
+        "Édimbourg, Royaume-Uni",
+        "Edimburgo, Regno Unito",
+        "Edinburgh, Vereinigtes Königreich"
       ],
-      work: [
-        "I coordinated model exchanges for STACK GEN02, reviewed submissions and tracked revisions across disciplines so the site team could identify changes.",
-        "J’ai coordonné les échanges de maquettes de STACK GEN02, contrôlé les livrables et suivi les révisions pour que le chantier puisse retracer les changements.",
-        "Per STACK GEN02 ho coordinato gli scambi dei modelli e verificato consegne e revisioni interdisciplinari per rendere tracciabili le modifiche in cantiere.",
-        "Für STACK GEN02 koordinierte ich den Modellaustausch, prüfte die Lieferungen und verfolgte Revisionen über alle Gewerke hinweg für das Baustellenteam."
+      "role": [
+        "BIM Coordinator",
+        "Coordinateur BIM",
+        "Coordinatore BIM",
+        "BIM-Koordinator"
       ],
-      summary: [
-        "I tracked model revisions between the design consultants and the team on site.",
-        "J’ai suivi les révisions des maquettes entre les mandataires et le chantier.",
-        "Ho seguito le revisioni dei modelli tra consulenti e cantiere.",
-        "Ich verfolgte die Modellrevisionen zwischen den Fachplanern und dem Baustellenteam."
+      "firm": "Foster + Partners",
+      "period": [
+        "Schematic design",
+        "Avant-projet",
+        "Progetto preliminare",
+        "Vorprojekt"
       ],
-      slides: [
-        {
-          file: "gen02.jpg",
-          caption: ["GEN02", "Centre de données", "Data center", "Rechenzentrum"],
-          credit: "STACK Infrastructure"
-        }
-      ],
-      id: "data",
-      source: ["STACK", "https://www.stackinfra.com/locations/emea/geneva/gen02/"]
-    },
-    {
-      name: "Haymarket Square",
-      city: ["Edinburgh, United Kingdom", "Édimbourg, Royaume-Uni", "Edimburgo, Regno Unito", "Edinburgh, Vereinigtes Königreich"],
-      role: ["BIM Coordinator", "Coordinateur BIM", "Coordinatore BIM", "BIM-Koordinator"],
-      firm: "Foster + Partners",
-      period: ["Schematic design", "Avant-projet", "Progetto preliminare", "Vorprojekt"],
-      context: [
+      "context": [
         "For this mixed-use development, the team needed to compare floor areas across design options and share model updates with consultants.",
         "Les concepteurs devaient comparer les surfaces des variantes et partager les maquettes avec les mandataires.",
         "I progettisti dovevano confrontare le superfici delle varianti e condividere i modelli con i consulenti.",
         "Das Team musste die Geschossflächen verschiedener Varianten vergleichen und die Modelle mit Fachplanern austauschen."
       ],
-      work: [
-        "I set up the Revit files, defined how the team would manage design options and maintained the view templates. I guided the team, coordinated exchanges with consultants and wrote a Dynamo script to calculate and compare floor areas across building masses.",
-        "J’ai configuré les fichiers Revit, structuré les variantes et géré les gabarits de vue. J’ai coordonné les échanges avec les mandataires et écrit un script Dynamo pour comparer les surfaces de plancher.",
-        "Ho configurato i file Revit, organizzato le varianti e gestito i modelli di vista. Ho coordinato gli scambi con i consulenti e scritto uno script Dynamo per confrontare le superfici di piano.",
-        "Ich richtete Revit-Dateien und Entwurfsoptionen ein, pflegte Ansichtsvorlagen und koordinierte den Austausch mit Fachplanern. Mit einem Dynamo-Skript verglich ich die Geschossflächen."
+      "work": [
+        "Set up design options and view templates in Revit and coordinated model exchanges with consultants. A custom Dynamo script recalculated the floor area of each building mass so designers could compare schemes after every revision.",
+        "Paramétrage des variantes et des gabarits de vue dans Revit et coordination des échanges de maquettes avec les bureaux d’études. Un script Dynamo recalculait la surface de plancher de chaque volume pour comparer les variantes après chaque révision.",
+        "Ho impostato le varianti e i modelli di vista in Revit e coordinato gli scambi con i consulenti. Lo script Dynamo ricalcolava la superficie di ogni massa, permettendo ai progettisti di confrontare le soluzioni dopo ogni revisione.",
+        "Entwurfsoptionen und Ansichtsvorlagen in Revit eingerichtet und den Modellaustausch mit den Fachplanern koordiniert. Ein eigenes Dynamo-Skript berechnete die Geschossflächen je Baukörper neu, damit das Team die Varianten nach jeder Anpassung vergleichen konnte."
       ],
-      summary: [
-        "I set up design options in Revit and wrote a Dynamo script to compare floor areas across building masses.",
-        "J’ai organisé les variantes dans Revit et automatisé la comparaison des surfaces avec Dynamo.",
-        "Ho impostato le varianti in Revit e automatizzato il confronto delle superfici con Dynamo.",
-        "Ich richtete Entwurfsoptionen in Revit ein und automatisierte den Flächenvergleich mit Dynamo."
+      "summary": [
+        "Built a Dynamo script to compare floor areas across Revit design options as the building forms changed.",
+        "Développement d’un script Dynamo pour comparer les surfaces de plancher des variantes Revit au fil des modifications de la volumétrie.",
+        "Sviluppo di uno script Dynamo per confrontare le superfici delle varianti in Revit al variare delle volumetrie.",
+        "Ein Dynamo-Skript entwickelt, das die Geschossflächen der Revit-Entwurfsvarianten nach jeder Änderung vergleicht."
       ],
-      slides: [
+      "slides": [
         {
-          file: "haymarket-station.avif",
-          caption: ["View over Haymarket station", "Vue sur la gare de Haymarket", "Vista sulla stazione di Haymarket", "Blick über den Bahnhof Haymarket"],
-          credit: "Foster + Partners"
+          "file": "haymarket-station.avif",
+          "caption": [
+            "View over Haymarket station",
+            "Vue sur la gare de Haymarket",
+            "Vista sulla stazione di Haymarket",
+            "Blick über den Bahnhof Haymarket"
+          ],
+          "credit": "Foster + Partners"
         },
         {
-          file: "haymarket-square.avif",
-          caption: ["The public square", "Place publique", "Piazza pubblica", "Öffentlicher Platz"],
-          credit: "Foster + Partners"
+          "file": "haymarket-square.avif",
+          "caption": [
+            "The public square",
+            "Place publique",
+            "Piazza pubblica",
+            "Öffentlicher Platz"
+          ],
+          "credit": "Foster + Partners"
         },
         {
-          file: "haymarket.jpg",
-          caption: ["Schematic model", "Maquette d’avant-projet", "Modello preliminare", "Vorprojektmodell"],
-          credit: "Pierluigi Ciullo · Work Samples"
+          "file": "haymarket.jpg",
+          "caption": [
+            "Schematic model",
+            "Maquette d’avant-projet",
+            "Modello preliminare",
+            "Vorprojektmodell"
+          ],
+          "credit": "Pierluigi Ciullo · Work Samples"
         }
       ],
-      id: "haymarket",
-      source: ["Foster + Partners", "https://www.fosterandpartners.com/projects/haymarket-square"]
+      "id": "haymarket",
+      "source": [
+        "Foster + Partners",
+        "https://www.fosterandpartners.com/projects/haymarket-square"
+      ]
     },
     {
-      name: "Stücki Park",
-      city: ["Basel, Switzerland", "Bâle, Suisse", "Basilea, Svizzera", "Basel, Schweiz"],
-      role: ["VDC Quality Assurance", "Assurance qualité VDC", "Controllo qualità VDC", "VDC-Qualitätssicherung"],
-      firm: "Burckhardt+Partner AG",
-      period: "2019 – 2020",
-      summary: [
-        "I checked model quality and helped the team standardise German names for elements and materials.",
-        "J’ai contrôlé la maquette et aidé à harmoniser les noms des objets et matériaux en allemand.",
-        "Ho verificato il modello e aiutato a uniformare i nomi di elementi e materiali in tedesco.",
-        "Ich prüfte das Modell und half, deutsche Bezeichnungen für Elemente und Materialien zu vereinheitlichen."
+      "name": "The Tulip",
+      "city": [
+        "London, United Kingdom",
+        "Londres, Royaume-Uni",
+        "Londra, Regno Unito",
+        "London, Vereinigtes Königreich"
       ],
-      context: [
-        "The extension of Stücki Park in Basel includes offices and research laboratories. The contractor requested German names throughout the model.",
-        "L’extension de Stücki Park à Bâle comprend des bureaux et des laboratoires. L’entreprise totale demandait une nomenclature en allemand.",
-        "L’ampliamento di Stücki Park a Basilea comprende uffici e laboratori. L’impresa richiedeva nomi in tedesco in tutto il modello.",
-        "Die Erweiterung des Stücki Parks in Basel umfasst Büros und Forschungslabore. Der Totalunternehmer verlangte im gesamten Modell deutsche Bezeichnungen."
+      "role": [
+        "BIM Coordinator",
+        "Coordinateur BIM",
+        "Coordinatore BIM",
+        "BIM-Koordinator"
       ],
-      slides: [
+      "firm": "Foster + Partners",
+      "period": [
+        "Schematic design",
+        "Avant-projet",
+        "Progetto preliminare",
+        "Vorprojekt"
+      ],
+      "context": [
+        "The Tulip was a proposal for a public viewing tower in the City of London. The design team needed to turn complex Rhino geometry into a coordinated set of planning drawings.",
+        "Pour ce projet de tour panoramique à Londres, l’équipe devait convertir des géométries complexes issues de Rhino en plans pour la demande d’autorisation.",
+        "Per questa proposta di torre panoramica a Londra, il gruppo doveva tradurre le geometrie complesse di Rhino in elaborati per la richiesta di autorizzazione.",
+        "Für diesen geplanten Aussichtsturm in London musste das Team komplexe Rhino-Geometrien in abgestimmte Baugesuchspläne überführen."
+      ],
+      "work": [
+        "Trained designers to bring the tower geometry into Revit and coordinated with structural and building services engineers. Led the production of drawings for the planning application.",
+        "Formation des concepteurs à l’intégration de la géométrie de la tour dans Revit. Coordination avec les ingénieurs en structure et en technique du bâtiment et pilotage de la production des plans pour la demande de permis de construire.",
+        "Ho formato i progettisti sull’importazione della geometria della torre in Revit. In collaborazione con strutturisti e impiantisti, ho diretto la preparazione delle tavole per la domanda di costruzione.",
+        "Das Planungsteam in der Übernahme der Turmgeometrie in Revit geschult, die Planung mit Tragwerks- und Gebäudetechnikingenieuren abgestimmt und die Planerstellung für das Baugesuch geleitet."
+      ],
+      "summary": [
+        "Managed geometry transfers from Rhino to Revit and led the production of planning drawings.",
+        "Gestion des transferts de géométrie de Rhino vers Revit et pilotage de la production des plans pour la demande de permis.",
+        "Gestione del passaggio delle geometrie da Rhino a Revit e coordinamento delle tavole per la domanda di costruzione.",
+        "Geometrieübertragung von Rhino nach Revit koordiniert und die Erstellung der Baueingabepläne geleitet."
+      ],
+      "slides": [
         {
-          file: "stuecki.webp",
-          caption: ["Street façade", "Façade sur rue", "Facciata su strada", "Strassenfassade"],
-          credit: "Swiss Prime Site"
-        }
-      ],
-      id: "stuecki",
-      source: ["Blaser Architekten", "https://www.blaserarchitekten.ch/en/projects/extension-stucki-park"]
-    },
-    {
-      name: "Lonza, Stücki Park",
-      city: ["Basel, Switzerland", "Bâle, Suisse", "Basilea, Svizzera", "Basel, Schweiz"],
-      role: ["Construction drawings", "Plans d’exécution", "Disegni esecutivi", "Ausführungsplanung"],
-      firm: "Burckhardt+Partner AG",
-      period: "2019 – 2020",
-      summary: [
-        "I helped prepare construction drawings for Lonza at Stücki Park in Basel.",
-        "J’ai participé à la préparation des plans d’exécution pour Lonza au Stücki Park de Bâle.",
-        "Ho collaborato alla preparazione dei disegni esecutivi per Lonza allo Stücki Park di Basilea.",
-        "Ich unterstützte das Team bei den Ausführungsplänen für Lonza im Stücki Park in Basel."
-      ],
-      context: [
-        "Lonza occupies offices and laboratories on the Stücki Park campus. My assignment concerned the tenant spaces.",
-        "Lonza occupe des bureaux et des laboratoires sur le campus de Stücki Park. Mon intervention portait sur les locaux du locataire.",
-        "Lonza occupa uffici e laboratori nel campus di Stücki Park. Il mio incarico riguardava gli spazi del locatario.",
-        "Lonza nutzt Büro- und Laborflächen im Stücki Park. Mein Einsatz betraf die Mietflächen."
-      ],
-      slides: [
-        {
-          file: "stuecki-campus.webp",
-          caption: ["Research campus", "Campus de recherche", "Campus di ricerca", "Forschungscampus"],
-          credit: "Swiss Prime Site"
-        }
-      ],
-      id: "lonza",
-      source: ["Blaser Architekten", "https://www.blaserarchitekten.ch/en/projects/lonza-ag-in-the-sp-extension-buildings"]
-    },
-    {
-      name: "SANY Cloud City",
-      city: ["Shenzhen, China", "Shenzhen, Chine", "Shenzhen, Cina", "Shenzhen, China"],
-      role: "Design Systems Coordinator",
-      firm: "Foster + Partners",
-      period: "2018 – 2019",
-      context: [
-        "SANY Cloud City (三一云都) brings research facilities, offices, shops and staff apartments together in Shenzhen’s Longhua district. The two-phase campus covers approximately 655,000 m². SANY handed over the first phase in June 2021.",
-        "À Shenzhen, ce campus de 655 000 m² réunit laboratoires de recherche, bureaux, commerces et logements. La première phase a été livrée en juin 2021.",
-        "Il campus di Shenzhen, di circa 655.000 m², comprende centri di ricerca, uffici, negozi e alloggi. La prima fase è stata consegnata a giugno 2021.",
-        "Der rund 655.000 m² grosse Campus in Shenzhen vereint Forschung, Büros, Läden und Wohnungen. Die erste Etappe wurde im Juni 2021 übergeben."
-      ],
-      work: [
-        "I coordinated model exchanges across 12 towers. Our London team of 20 worked across more than 40 Revit models.",
-        "J’ai coordonné les échanges de maquettes des 12 tours pour les 20 utilisateurs de l’équipe de Londres, qui travaillaient sur plus de 40 maquettes Revit.",
-        "Ho coordinato lo scambio di oltre 40 modelli Revit per le 12 torri, con 20 utenti del gruppo di Londra.",
-        "Ich koordinierte den Austausch von über 40 Revit-Modellen für die 12 Türme und 20 Nutzer im Londoner Team."
-      ],
-      summary: [
-        "I coordinated more than 40 Revit models for 20 users across all 12 towers of SANY Cloud City.",
-        "J’ai coordonné plus de 40 maquettes Revit pour 20 utilisateurs sur les 12 tours du campus.",
-        "Ho coordinato oltre 40 modelli Revit per 20 utenti sulle 12 torri del campus.",
-        "Ich koordinierte über 40 Revit-Modelle für 20 Nutzer und 12 Türme."
-      ],
-      slides: [
-        {
-          file: "sanymain.jpg",
-          caption: ["Aerial rendering", "Vue aérienne du projet", "Rendering aereo", "Visualisierung aus der Luft"],
-          credit: "SANY"
+          "file": "tulip-interior.webp",
+          "caption": [
+            "Viewing gallery",
+            "Galerie panoramique",
+            "Galleria panoramica",
+            "Aussichtsgalerie"
+          ],
+          "credit": "Foster + Partners / designboom"
         },
         {
-          file: "sany1.jpg",
-          caption: ["Entrance", "Entrée du campus", "Ingresso del campus", "Eingang zum Campus"],
-          credit: "Guangtian"
+          "file": "tulip-overlook.webp",
+          "caption": [
+            "Observation deck",
+            "Plateforme vitrée",
+            "Piattaforma vetrata",
+            "Glasplattform"
+          ],
+          "credit": "Foster + Partners / designboom"
         },
         {
-          file: "sany2.jpg",
-          caption: ["Street perspective", "Vue depuis la rue", "Vista dalla strada", "Strassenansicht"],
-          credit: "SANY Cloud City"
+          "file": "tulip-skyline.webp",
+          "caption": [
+            "London skyline",
+            "Vue sur Londres",
+            "Vista su Londra",
+            "Blick über London"
+          ],
+          "credit": "Foster + Partners / designboom"
+        },
+        {
+          "file": "tulip-gallery.jpg",
+          "caption": [
+            "Viewing gallery, proposal",
+            "Belvédère, projet",
+            "Belvedere, proposta",
+            "Aussichtsgalerie, Entwurf"
+          ],
+          "credit": "Pierluigi Ciullo · Work Samples"
         }
       ],
-      id: "sany",
-      source: ["SANY", "https://zsy.sany.com.cn/product_service/40.html"]
+      "id": "tulip",
+      "source": [
+        "Foster + Partners",
+        "https://www.fosterandpartners.com/projects/the-tulip"
+      ]
+    },
+    {
+      "name": "Coop TH12",
+      "city": [
+        "Basel, Switzerland",
+        "Bâle, Suisse",
+        "Basilea, Svizzera",
+        "Basel, Schweiz"
+      ],
+      "role": [
+        "VDC Quality Assurance",
+        "Assurance qualité VDC",
+        "Controllo qualità VDC",
+        "VDC-Qualitätssicherung"
+      ],
+      "firm": "Burckhardt+Partner AG",
+      "period": "2019 – 2020",
+      "summary": [
+        "Automated data transfers between related Revit elements for Coop’s facilities management team.",
+        "Automatisation des transferts de données entre éléments Revit liés pour l’équipe d’exploitation de Coop.",
+        "Trasferimento automatico dei dati tra elementi correlati in Revit per il servizio di gestione immobiliare di Coop.",
+        "Für das Facility Management von Coop die Datenübertragung zwischen verknüpften Revit-Elementen automatisiert."
+      ],
+      "context": [
+        "Coop refurbished its headquarters beside Basel SBB station. The facilities team needed a model they could use after handover.",
+        "Coop a rénové son siège à côté de la gare de Bâle CFF. Il fallait une maquette exploitable après la livraison.",
+        "Coop ha rinnovato la sede accanto alla stazione di Basilea FFS. Il modello doveva servire alla gestione dell’edificio dopo la consegna.",
+        "Coop sanierte seinen Hauptsitz beim Bahnhof Basel SBB. Der Betrieb benötigte ein Modell, das sich nach der Übergabe weiterverwenden liess."
+      ],
+      "work": [
+        "Built a Dynamo routine to copy values between related elements for the Building Information Grid (BIG) platform. Showed colleagues how to keep those values consistent as the model changed.",
+        "Développement d’un script Dynamo pour copier les valeurs entre éléments liés en vue de leur intégration à la plateforme Building Information Grid (BIG). Accompagnement des collègues pour maintenir la cohérence des données au fil des révisions.",
+        "Ho sviluppato uno script Dynamo per copiare i valori tra elementi correlati e preparare i dati per la piattaforma Building Information Grid (BIG). Ho mostrato ai colleghi come mantenere allineati i valori a ogni modifica del modello.",
+        "Eine Dynamo-Routine entwickelt, die Werte zwischen zusammengehörigen Elementen für die Plattform Building Information Grid (BIG) überträgt. Dem Team gezeigt, wie es die Werte bei Modelländerungen konsistent hält."
+      ],
+      "slides": [
+        {
+          "file": "coop-interior.webp",
+          "caption": [
+            "Office floor",
+            "Étage de bureaux",
+            "Piano uffici",
+            "Bürogeschoss"
+          ],
+          "credit": "Mark Niedermann / Burckhardt"
+        },
+        {
+          "file": "coop-station.webp",
+          "caption": [
+            "Refurbishment seen from Basel SBB",
+            "Chantier vu depuis Bâle CFF",
+            "Cantiere dalla stazione di Basilea FFS",
+            "Umbau vom Bahnhof Basel SBB aus"
+          ],
+          "credit": "Mark Niedermann / Burckhardt"
+        },
+        {
+          "file": "coop-tower.jpg",
+          "caption": [
+            "Headquarters across the railway tracks",
+            "Siège vu depuis les voies",
+            "Sede vista dai binari",
+            "Hauptsitz an den Gleisen"
+          ],
+          "credit": "Pierluigi Ciullo · Work Samples"
+        }
+      ],
+      "id": "coop",
+      "source": [
+        "Burckhardt",
+        "https://burckhardt.swiss/en/project/coop-headquarters-th12-basel/"
+      ]
+    },
+    {
+      "name": "STACK GEN02 Data Centre",
+      "city": [
+        "Geneva, Switzerland",
+        "Genève, Suisse",
+        "Ginevra, Svizzera",
+        "Genf, Schweiz"
+      ],
+      "role": [
+        "BIM Coordinator",
+        "Coordinateur BIM",
+        "Coordinatore BIM",
+        "BIM-Koordinator"
+      ],
+      "firm": "CSC Costruzioni SA",
+      "period": "2022",
+      "context": [
+        "On the Geneva data centre project, changes at the interfaces between disciplines had to reach the construction team on site.",
+        "Pour ce centre de données à Genève, les équipes de chantier devaient être informées des modifications touchant les interfaces entre disciplines.",
+        "Nel centro dati di Ginevra era essenziale comunicare al cantiere le modifiche che coinvolgevano più discipline.",
+        "Beim Bau des Genfer Rechenzentrums musste die Bauleitung wissen, was sich an den Schnittstellen zwischen den Gewerken geändert hatte."
+      ],
+      "work": [
+        "Reviewed model submissions, coordinated clash resolution with consultants and tracked revisions across disciplines before issuing updates to site teams.",
+        "Contrôle des maquettes livrées, coordination de la résolution des conflits avec les bureaux d’études et suivi des révisions de chaque discipline avant diffusion aux équipes de chantier.",
+        "Ho verificato i modelli consegnati, coordinato la risoluzione delle interferenze con i consulenti e tenuto traccia delle revisioni delle varie discipline prima di trasmettere gli aggiornamenti al cantiere.",
+        "Eingereichte Modelle geprüft und die Behebung von Kollisionen mit den Fachplanern koordiniert. Die Revisionen aller Gewerke nachverfolgt und die aktuellen Modellstände an die Baustelle weitergegeben."
+      ],
+      "summary": [
+        "Coordinated clash resolution and tracked model revisions so the site team could see what had changed.",
+        "Suivi des révisions et coordination des corrections entre disciplines pour transmettre les changements au chantier.",
+        "Risoluzione delle interferenze tra discipline e tracciamento delle modifiche per il cantiere.",
+        "Die Behebung von Kollisionen koordiniert und Modelländerungen für die Bauleitung nachvollziehbar dokumentiert."
+      ],
+      "slides": [
+        {
+          "file": "gen02.jpg",
+          "caption": [
+            "GEN02",
+            "Centre de données",
+            "Data center",
+            "Rechenzentrum"
+          ],
+          "credit": "STACK Infrastructure"
+        }
+      ],
+      "id": "data",
+      "source": [
+        "STACK",
+        "https://www.stackinfra.com/locations/emea/geneva/gen02/"
+      ]
+    },
+    {
+      "name": "China Resources Land, Tower 7",
+      "city": [
+        "Shenzhen, China",
+        "Shenzhen, Chine",
+        "Shenzhen, Cina",
+        "Shenzhen, China"
+      ],
+      "firm": "Foster + Partners",
+      "role": [
+        "BIM Technician",
+        "Technicien BIM",
+        "Tecnico BIM",
+        "BIM-Techniker"
+      ],
+      "period": [
+        "Detailed design",
+        "Études de détail",
+        "Progetto esecutivo",
+        "Detailplanung"
+      ],
+      "context": [
+        "Nanshan Technology Finance City brings seven office towers together in Shenzhen’s high-tech district. The assignment covered Tower 7.",
+        "Nanshan Technology Finance City réunit sept tours de bureaux dans le quartier technologique de Shenzhen. Le mandat portait sur la tour 7.",
+        "Nanshan Technology Finance City comprende sette torri per uffici nel distretto tecnologico di Shenzhen. Il mio incarico riguardava la Torre 7.",
+        "Die Nanshan Technology Finance City umfasst sieben Bürohochhäuser im Hightech-Viertel von Shenzhen. Der Auftrag betraf Tower 7."
+      ],
+      "summary": [
+        "Modelled the façade, podium and landscaping for Tower 7 during detailed design.",
+        "Modélisation de la façade, du socle et des aménagements paysagers de la tour 7 en phase d’études détaillées.",
+        "Modellazione della facciata, del basamento e delle sistemazioni esterne della Torre 7 in fase di progettazione di dettaglio.",
+        "Fassade, Sockelbau und Umgebung von Tower 7 im Rahmen der Detailplanung modelliert."
+      ],
+      "slides": [
+        {
+          "file": "nanshan.avif",
+          "caption": "Nanshan Technology Finance City, Shenzhen",
+          "credit": "Foster + Partners"
+        },
+        {
+          "file": "tower-7.jpg",
+          "caption": [
+            "Aerial rendering",
+            "Vue aérienne du projet",
+            "Rendering aereo",
+            "Visualisierung aus der Luft"
+          ],
+          "credit": "Pierluigi Ciullo · Work Samples"
+        },
+        {
+          "file": "nanshan-podium.avif",
+          "caption": [
+            "Pedestrian links at podium level",
+            "Passerelles au niveau du socle",
+            "Passerelle sul basamento",
+            "Fussgängerbrücken am Gebäudesockel"
+          ],
+          "credit": "Foster + Partners"
+        }
+      ],
+      "id": "seven",
+      "source": [
+        "Foster + Partners",
+        "https://www.fosterandpartners.com/projects/nanshan-technology-finance-city"
+      ]
+    },
+    {
+      "name": "Hagnau Ost",
+      "city": [
+        "Muttenz, Switzerland",
+        "Muttenz, Suisse",
+        "Muttenz, Svizzera",
+        "Muttenz, Schweiz"
+      ],
+      "role": [
+        "VDC Quality Assurance",
+        "Assurance qualité VDC",
+        "Controllo qualità VDC",
+        "VDC-Qualitätssicherung"
+      ],
+      "firm": "Burckhardt+Partner AG",
+      "period": "2019 – 2020",
+      "context": [
+        "Hagnau Ost is the first phase of a wider development near the River Birs in Muttenz. The scheme combines three residential towers with shops and public spaces.",
+        "Hagnau Ost constitue la première étape d’un projet urbain à Muttenz, près de la Birse. Le quartier associe trois tours de logements, des commerces et des espaces publics.",
+        "Hagnau Ost è la prima tappa di un intervento più ampio nei pressi del fiume Birs, a Muttenz. Il progetto affianca tre torri residenziali a negozi e spazi pubblici.",
+        "Hagnau Ost ist die erste Etappe einer Arealentwicklung an der Birs in Muttenz. Hier entstehen drei Wohnhochhäuser, Läden und öffentliche Freiräume."
+      ],
+      "work": [
+        "Produced drawings and checked the models for submission. Worked alongside designers to apply Dynamo to recurring modelling tasks.",
+        "Production des plans et vérification des maquettes pour la mise à l’enquête. Accompagnement des concepteurs dans l’utilisation de Dynamo pour les tâches de modélisation récurrentes.",
+        "Ho preparato le tavole e verificato i modelli per la domanda di costruzione. Ho affiancato i progettisti nell’uso di Dynamo per automatizzare le operazioni di modellazione ricorrenti.",
+        "Pläne erstellt und die Modelle für die Baueingabe geprüft. Gemeinsam mit dem Planungsteam wiederkehrende Modellierungsaufgaben mit Dynamo bearbeitet."
+      ],
+      "summary": [
+        "Prepared models and drawings for the three-tower planning submission and coached colleagues on Dynamo.",
+        "Préparation des maquettes et des plans de mise à l’enquête des trois tours et accompagnement des collègues sur Dynamo.",
+        "Preparazione di modelli e tavole per la domanda di costruzione delle tre torri e affiancamento ai colleghi nell’uso di Dynamo.",
+        "Modelle und Pläne für die Baueingabe der drei Hochhäuser vorbereitet und das Team in Dynamo angeleitet."
+      ],
+      "slides": [
+        {
+          "file": "hagnau.jpg",
+          "caption": [
+            "Riverside perspective",
+            "Vue depuis la Birse",
+            "Vista dal Birs",
+            "Blick von der Birs"
+          ],
+          "credit": "Pierluigi Ciullo · Work Samples"
+        },
+        {
+          "file": "hagnau-plan.webp",
+          "caption": [
+            "Site plan",
+            "Plan de situation",
+            "Planimetria",
+            "Situationsplan"
+          ],
+          "credit": "Burckhardt"
+        }
+      ],
+      "id": "hagnau",
+      "source": [
+        "Burckhardt",
+        "https://burckhardt.swiss/en/project/site-development-hagnau-east-and-west-muttenz/"
+      ]
+    },
+    {
+      "name": "Lonza, Stücki Park",
+      "city": [
+        "Basel, Switzerland",
+        "Bâle, Suisse",
+        "Basilea, Svizzera",
+        "Basel, Schweiz"
+      ],
+      "role": [
+        "BIM quality assurance & technical documentation",
+        "Contrôle BIM et documentation technique",
+        "Controllo qualità BIM e documentazione tecnica",
+        "BIM-Qualitätssicherung und technische Dokumentation"
+      ],
+      "firm": "Burckhardt+Partner AG",
+      "period": "2019 – 2020",
+      "summary": [
+        "Checked German element and material names across the campus extension and prepared drawings for Lonza’s fit-out.",
+        "Vérification du nommage en allemand dans la maquette du Stücki Park et contribution aux plans d’exécution des bureaux et laboratoires de Lonza.",
+        "Verifica della nomenclatura del modello per l’ampliamento e collaborazione ai disegni esecutivi per gli spazi di Lonza.",
+        "Bauteil- und Materialnamen geprüft und an den Ausführungsplänen für den Büro- und Laborausbau von Lonza mitgearbeitet."
+      ],
+      "context": [
+        "Lonza occupies offices and laboratories at Stücki Park in Basel. The contractor for the campus extension required German names for all model elements and materials.",
+        "À Bâle, l’extension du Stücki Park accueille les bureaux et laboratoires de Lonza. L’entreprise chargée des travaux avait défini des conventions de nommage en allemand pour les éléments et les matériaux de la maquette.",
+        "Lonza occupa uffici e laboratori allo Stücki Park di Basilea. Per l’ampliamento del complesso, l’impresa richiedeva nomi in tedesco per tutti gli elementi e i materiali del modello.",
+        "Lonza nutzt Büros und Labore in den Erweiterungsbauten des Stücki Park in Basel. Für die Gebäudemodelle verlangte der Unternehmer einheitliche deutsche Bauteil- und Materialbezeichnungen."
+      ],
+      "slides": [
+        {
+          "file": "stuecki-campus.webp",
+          "caption": [
+            "Research campus",
+            "Campus de recherche",
+            "Campus di ricerca",
+            "Forschungscampus"
+          ],
+          "credit": "Swiss Prime Site"
+        },
+        {
+          "file": "stuecki.webp",
+          "caption": [
+            "Street façade",
+            "Façade sur rue",
+            "Facciata su strada",
+            "Strassenfassade"
+          ],
+          "credit": "Swiss Prime Site"
+        }
+      ],
+      "id": "lonza",
+      "source": [
+        "Blaser Architekten",
+        "https://www.blaserarchitekten.ch/en/projects/lonza-ag-in-the-sp-extension-buildings"
+      ],
+      "work": [
+        "Worked with designers to standardise German names for model elements and materials. Contributed to the construction drawings for Lonza’s offices and laboratories.",
+        "Contrôle de la maquette et harmonisation des noms des éléments et des matériaux en allemand avec les concepteurs. Pour les locaux de Lonza, contribution aux plans d’exécution des bureaux et laboratoires.",
+        "Ho verificato il modello e uniformato la terminologia tedesca con i progettisti. Per Lonza ho contribuito ai disegni esecutivi per l’allestimento degli uffici e dei laboratori.",
+        "Bauteil- und Materialbezeichnungen im Modell geprüft und zusammen mit dem Planungsteam vereinheitlicht. Für die Büros und Labore von Lonza an den Ausführungsplänen für den Mieterausbau mitgearbeitet."
+      ],
+      "campusSource": [
+        "Blaser Architekten",
+        "https://www.blaserarchitekten.ch/en/projects/extension-stucki-park"
+      ]
     }
   ],
-  jobs: [
+  "jobs": [
     {
-      years: ["2025 – Present", "2025 – Aujourd’hui", "2025 – Oggi", "2025 – Heute"],
-      dates: ["2025 – Present", "2025 – Aujourd’hui", "2025 – Oggi", "2025 – Heute"],
-      firm: ["Independent projects", "Projets personnels", "Progetti personali", "Eigene Projekte"],
-      role: ["BIM automation and IT", "Automatisation BIM et informatique", "Automazione BIM e informatica", "BIM-Automatisierung und IT"],
-      city: ["Morges, Switzerland", "Morges, Suisse", "Morges, Svizzera", "Morges, Schweiz"],
-      description: [
-        "I’ve developed my Dynamo and Python skills by automating the assignment of room names and numbers to Revit elements. I run Linux services on Proxmox VE in my home lab. Working independently has also given me more time with my son.",
-        "J’ai écrit un script qui attribue aux objets le nom et le numéro de leur pièce pour les nomenclatures. Je gère aussi des services Linux sur Proxmox et les supervise avec Grafana.",
-        "Ho scritto uno script che assegna agli oggetti il nome e il numero del locale per gli abachi. Gestisco anche servizi Linux su Proxmox e li monitoro con Grafana.",
-        "Ich schrieb ein Skript, das Objekten für Bauteillisten den Raumnamen und die Raumnummer zuweist. Ich betreibe zudem Linux-Dienste auf Proxmox und überwache sie mit Grafana."
+      "years": [
+        "2025 – Present",
+        "2025 – Aujourd’hui",
+        "2025 – Oggi",
+        "2025 – Heute"
       ],
-      links: []
+      "dates": [
+        "2025 – Present",
+        "2025 – Aujourd’hui",
+        "2025 – Oggi",
+        "2025 – Heute"
+      ],
+      "firm": [
+        "Independent projects",
+        "Projets personnels",
+        "Progetti personali",
+        "Eigene Projekte"
+      ],
+      "role": [
+        "BIM automation and IT",
+        "Automatisation BIM et informatique",
+        "Automazione BIM e informatica",
+        "BIM-Automatisierung und IT"
+      ],
+      "city": [
+        "Morges, Switzerland",
+        "Morges, Suisse",
+        "Morges, Svizzera",
+        "Morges, Schweiz"
+      ],
+      "description": [
+        "Developing IFSee, a Revit add-in that uses SQLite to compare exported IFC data with the source model. Other projects include automating room assignments in Revit and running Linux services on Proxmox VE.",
+        "Développement d’IFSee, une extension Revit qui compare les données IFC exportées à la maquette source avec SQLite. Automatisation de l’affectation des éléments aux pièces et administration de services Linux sur Proxmox VE.",
+        "Sviluppo di IFSee, un’estensione di Revit che usa SQLite per confrontare i dati IFC esportati con il modello di origine. Associazione automatica degli elementi ai locali e gestione di servizi Linux su Proxmox VE.",
+        "Entwicklung von IFSee, einem Revit-Add-in, das exportierte IFC-Daten mit SQLite gegen das Ausgangsmodell prüft. Automatische Raumzuordnung in Revit und Betrieb von Linux-Diensten auf Proxmox VE."
+      ],
+      "links": []
     },
     {
-      years: "2024 – 2025",
-      firm: "Itten+Brechbühl SA",
-      role: "BIM Master",
-      city: ["Lausanne, Switzerland", "Lausanne, Suisse", "Lausanne, Svizzera", "Lausanne, Schweiz"],
-      description: [
-        "I prepared COBie asset data and reviewed Revit submissions in the common data environment. I gave design teams one-to-one support with Revit and resolved related IT issues.",
-        "J’ai traduit les exigences d’information en plan d’exécution BIM, structuré les données COBie et contrôlé les maquettes Revit dans l’environnement commun de données.",
-        "Ho tradotto i requisiti informativi nel piano di gestione BIM, strutturato i dati COBie e verificato i modelli Revit nell’ambiente di condivisione dati.",
-        "Ich überführte die Informationsanforderungen in einen BIM-Abwicklungsplan, strukturierte COBie-Daten und prüfte Revit-Modelle in der gemeinsamen Datenumgebung."
+      "years": "2024 – 2025",
+      "firm": "Itten+Brechbühl SA",
+      "role": "BIM Master",
+      "city": [
+        "Lausanne, Switzerland",
+        "Lausanne, Suisse",
+        "Lausanne, Svizzera",
+        "Lausanne, Schweiz"
       ],
-      dates: "08/2024 – 06/2025",
-      links: ["who"]
+      "description": [
+        "Worked with the project team to turn client requirements into BIM execution plans. Structured COBie asset data and reviewed models and documents in the common data environment before approval.",
+        "Corédaction des plans d’exécution BIM selon les exigences du maître d’ouvrage. Structuration des données COBie et contrôle des maquettes et documents dans l’environnement commun de données avant validation.",
+        "Redazione condivisa dei piani di esecuzione BIM in base ai requisiti del committente. Organizzazione dei dati COBie e verifica di modelli e documenti nell’ambiente comune di dati (CDE) prima dell’approvazione.",
+        "BIM-Abwicklungspläne nach Vorgaben der Bauherrschaft mitverfasst. COBie-Anlagendaten strukturiert sowie Modelle und Dokumente vor der Freigabe in der gemeinsamen Datenumgebung (CDE) geprüft."
+      ],
+      "dates": "08/2024 – 06/2025",
+      "links": [
+        "who"
+      ]
     },
     {
-      years: "2022 – 2024",
-      firm: "Laborplaner Tonelli AG",
-      role: ["BIM Specialist, Laboratory Planning", "Spécialiste BIM en planification de laboratoires", "Specialista BIM per laboratori", "BIM-Spezialist für Laborplanung"],
-      city: ["Gelterkinden, Switzerland", "Gelterkinden, Suisse", "Gelterkinden, Svizzera", "Gelterkinden, Schweiz"],
-      description: [
-        "I built a library of Dynamo scripts to read and update Revit parameters and schedules. I standardised the data and documented how designers could use it to prepare tender documents.",
-        "J’ai écrit des scripts Dynamo pour extraire et actualiser les paramètres et les nomenclatures Revit. J’ai standardisé les données et documenté la procédure.",
-        "Ho scritto script Dynamo per estrarre e aggiornare parametri e abachi di Revit. Ho standardizzato i dati e documentato la procedura.",
-        "Ich entwickelte Dynamo-Skripte zum Auslesen und Aktualisieren von Revit-Parametern und Bauteillisten. Ich vereinheitlichte die Daten und dokumentierte den Ablauf."
+      "years": "2022 – 2024",
+      "firm": "Laborplaner Tonelli AG",
+      "role": [
+        "BIM Specialist, Laboratory Planning",
+        "Spécialiste BIM en planification de laboratoires",
+        "Specialista BIM per laboratori",
+        "BIM-Spezialist für Laborplanung"
       ],
-      dates: "12/2022 – 05/2024",
-      links: []
+      "city": [
+        "Gelterkinden, Switzerland",
+        "Gelterkinden, Suisse",
+        "Gelterkinden, Svizzera",
+        "Gelterkinden, Schweiz"
+      ],
+      "description": [
+        "Co-developed company-wide BIM standards as part of a working group. Built and documented a library of Dynamo scripts so laboratory planners could generate tender data from revised Revit models.",
+        "Participation au groupe de travail sur les standards BIM de l’entreprise. Création et documentation de scripts Dynamo pour préparer les soumissions à partir des maquettes Revit des laboratoires.",
+        "Partecipazione al gruppo di lavoro sugli standard BIM aziendali. Sviluppo e documentazione di script Dynamo per ricavare i dati d’appalto dai modelli Revit dei laboratori a ogni revisione.",
+        "Firmenweite BIM-Standards in einer Arbeitsgruppe mitentwickelt. Dynamo-Skripte erstellt und dokumentiert, mit denen das Team Ausschreibungsdaten aus aktualisierten Revit-Modellen auslesen konnte."
+      ],
+      "dates": "12/2022 – 05/2024",
+      "links": []
     },
     {
-      years: "2022",
-      firm: "CSC Costruzioni SA",
-      role: ["BIM Coordinator", "Coordinateur BIM", "Coordinatore BIM", "BIM-Koordinator"],
-      city: ["Lugano, Switzerland", "Lugano, Suisse", "Lugano, Svizzera", "Lugano, Schweiz"],
-      description: [
-        "I coordinated model exchanges for STACK GEN02, reviewed submissions and tracked revisions across disciplines so the site team could see what had changed.",
-        "J’ai coordonné les échanges de maquettes de STACK GEN02, contrôlé les livrables et suivi les révisions pour que le chantier puisse retracer les changements.",
-        "Per STACK GEN02 ho coordinato gli scambi dei modelli e verificato consegne e revisioni interdisciplinari per rendere tracciabili le modifiche in cantiere.",
-        "Für STACK GEN02 koordinierte ich den Modellaustausch, prüfte die Lieferungen und verfolgte Revisionen über alle Gewerke hinweg für das Baustellenteam."
+      "years": "2022",
+      "firm": "CSC Costruzioni SA",
+      "role": [
+        "BIM Coordinator",
+        "Coordinateur BIM",
+        "Coordinatore BIM",
+        "BIM-Koordinator"
       ],
-      dates: "06/2022 – 10/2022",
-      links: ["data"]
+      "city": [
+        "Lugano, Switzerland",
+        "Lugano, Suisse",
+        "Lugano, Svizzera",
+        "Lugano, Schweiz"
+      ],
+      "description": [
+        "Coordinated design consultants and site teams on STACK GEN02. Managed model exchanges, tracked versions and worked with each discipline to resolve clashes.",
+        "Coordination des bureaux d’études et des équipes de chantier sur STACK GEN02. Gestion des échanges de maquettes, suivi des versions et résolution des conflits avec les différentes disciplines.",
+        "Coordinamento tra progettisti e cantiere per STACK GEN02. Gestione degli scambi di modelli, controllo delle versioni e risoluzione delle interferenze insieme alle discipline coinvolte.",
+        "Fachplaner und Bauleitung bei STACK GEN02 koordiniert. Modellaustausch und Versionen verwaltet und Kollisionen mit den beteiligten Gewerken bereinigt."
+      ],
+      "dates": "06/2022 – 10/2022",
+      "links": [
+        "data"
+      ]
     },
     {
-      years: "2019 – 2022",
-      firm: "Burckhardt+Partner AG",
-      role: ["BIM / Revit Specialist", "Spécialiste BIM et Revit", "Specialista BIM e Revit", "BIM- und Revit-Spezialist"],
-      city: ["Basel and Lausanne, Switzerland", "Bâle et Lausanne, Suisse", "Basilea e Losanna, Svizzera", "Basel und Lausanne, Schweiz"],
-      description: [
-        "I set up the Revit models for Kantonsspital Aarau and trained a team of around 20 people. I used scripts and AI to automate clash detection and analyse the results.",
-        "J’ai configuré les maquettes Revit de l’hôpital d’Aarau et formé l’équipe au contrôle des quantités avec Dynamo. J’ai également participé au contrôle des maquettes de Pappelstrasse et aux plans d’exécution pour Lonza.",
-        "Ho impostato i modelli Revit dell’ospedale di Aarau e formato il gruppo sulle verifiche delle quantità con Dynamo. Ho anche collaborato ai controlli dei modelli per Pappelstrasse e ai disegni esecutivi per Lonza.",
-        "Ich richtete die Revit-Modelle für das Kantonsspital Aarau ein und schulte das Team in der Mengenprüfung mit Dynamo. Ausserdem half ich bei Modellprüfungen an der Pappelstrasse und bei Ausführungsplänen für Lonza."
+      "years": "2019 – 2022",
+      "firm": "Burckhardt+Partner AG",
+      "role": [
+        "BIM / Revit Specialist",
+        "Spécialiste BIM et Revit",
+        "Specialista BIM e Revit",
+        "BIM- und Revit-Spezialist"
       ],
-      dates: "08/2019 – 06/2022",
-      links: ["hospital", "coop", "lonza", "stuecki", "hagnau"]
+      "city": [
+        "Basel and Lausanne, Switzerland",
+        "Bâle et Lausanne, Suisse",
+        "Basilea e Losanna, Svizzera",
+        "Basel und Lausanne, Schweiz"
+      ],
+      "description": [
+        "Set up the Revit models for Kantonsspital Aarau and trained around 20 colleagues. Used Dynamo to check model data before preparing quantity take-offs.",
+        "Mise en place des maquettes Revit de l’hôpital cantonal d’Aarau et formation d’une vingtaine de collègues. Contrôle des données avec Dynamo avant d’établir les métrés.",
+        "Impostazione dei modelli Revit per il Kantonsspital Aarau e formazione di circa 20 colleghi. Verifica dei dati con Dynamo prima di redigere i computi metrici.",
+        "Revit-Modelle für das Kantonsspital Aarau eingerichtet und rund 20 Teammitglieder geschult. Die Modelldaten vor der Mengenermittlung mit Dynamo geprüft."
+      ],
+      "dates": "08/2019 – 06/2022",
+      "links": [
+        "hospital",
+        "coop",
+        "lonza",
+        "hagnau"
+      ]
     },
     {
-      years: "2018 – 2019",
-      firm: "Foster + Partners",
-      role: "Design Systems Coordinator",
-      city: ["London, United Kingdom", "Londres, Royaume-Uni", "Londra, Regno Unito", "London, Vereinigtes Königreich"],
-      description: [
-        "I set up Revit models and coordinated exchanges with consultants. On SANY Cloud City, 20 people worked across more than 40 models. For The Tulip, I led production of the planning drawings, coordinated with structural and MEP engineers and developed workflows to exchange data between design tools.",
-        "À Londres, j’ai configuré les fichiers Revit et coordonné les échanges avec les mandataires. Pour SANY Cloud City, 20 personnes travaillaient sur plus de 40 maquettes. Pour The Tulip, j’ai dirigé la production des plans d’autorisation.",
-        "A Londra ho impostato i file Revit e coordinato gli scambi con i consulenti. Per SANY Cloud City, 20 persone lavoravano su oltre 40 modelli. Per The Tulip ho diretto la produzione dei disegni per la domanda di autorizzazione.",
-        "In London richtete ich Revit-Dateien ein und koordinierte den Austausch mit Fachplanern. Bei SANY Cloud City arbeiteten 20 Personen an über 40 Modellen. Für The Tulip leitete ich die Erstellung der Baugesuchspläne."
+      "years": "2018 – 2019",
+      "firm": "Foster + Partners",
+      "role": "Design Systems Coordinator",
+      "city": [
+        "London, United Kingdom",
+        "Londres, Royaume-Uni",
+        "Londra, Regno Unito",
+        "London, Vereinigtes Königreich"
       ],
-      dates: "03/2018 – 07/2019",
-      links: ["marseille", "tulip", "sany", "haymarket", "seven"]
+      "description": [
+        "Coordinated more than 40 Revit models for a team of 20 on SANY Cloud City. Led the production of planning drawings for The Tulip and automated recurring design tasks with Dynamo and Python.",
+        "Coordination de plus de 40 maquettes Revit pour 20 personnes sur SANY Cloud City. Pilotage des plans de permis pour The Tulip et automatisation de tâches de conception avec Dynamo et Python.",
+        "Coordinamento di oltre 40 modelli Revit per un gruppo di 20 persone su SANY Cloud City. Responsabilità delle tavole per la domanda di costruzione di The Tulip. Automazione di attività ricorrenti con Dynamo e Python.",
+        "Über 40 Revit-Modelle für das 20-köpfige Team von SANY Cloud City koordiniert. Die Erstellung der Baueingabepläne für The Tulip geleitet und wiederkehrende Planungsaufgaben mit Dynamo und Python automatisiert."
+      ],
+      "dates": "03/2018 – 07/2019",
+      "links": [
+        "marseille",
+        "tulip",
+        "sany",
+        "haymarket",
+        "seven"
+      ]
     },
     {
-      years: "2016 – 2018",
-      firm: "Ergon NV",
-      role: ["Structural Technician", "Technicien en structures", "Tecnico strutturista", "Bautechniker"],
-      city: ["Lier, Belgium", "Lier, Belgique", "Lier, Belgio", "Lier, Belgien"],
-      description: [
-        "I modelled precast structures in Tekla and prepared production files for standardised prestressed concrete components.",
-        "J’ai modélisé des structures préfabriquées dans Tekla et préparé les livrables numériques.",
-        "Ho modellato strutture prefabbricate in Tekla e preparato le consegne digitali.",
-        "Ich modellierte Fertigteilkonstruktionen in Tekla und erstellte digitale Planungsunterlagen."
+      "years": "2016 – 2018",
+      "firm": "Ergon NV",
+      "role": [
+        "Structural Technician",
+        "Technicien en structures",
+        "Tecnico strutturista",
+        "Bautechniker"
       ],
-      dates: "05/2016 – 03/2018",
-      links: []
+      "city": [
+        "Lier, Belgium",
+        "Lier, Belgique",
+        "Lier, Belgio",
+        "Lier, Belgien"
+      ],
+      "description": [
+        "Modelled precast concrete structures in Tekla and produced fabrication files for prestressed components.",
+        "Modélisation de structures en béton préfabriqué dans Tekla et production des fichiers de fabrication des éléments précontraints.",
+        "Modellazione di strutture prefabbricate in calcestruzzo con Tekla e preparazione dei file di produzione per elementi precompressi.",
+        "Tragwerke aus Betonfertigteilen in Tekla modelliert und Produktionsdaten für vorgespannte Bauteile erstellt."
+      ],
+      "dates": "05/2016 – 03/2018",
+      "links": []
     },
     {
-      years: "2011 – 2016",
-      firm: ["Early architectural roles", "Premières expériences en architecture", "Prime esperienze in architettura", "Erste Tätigkeiten in der Architektur"],
-      role: ["Architectural Assistant", "Assistant en architecture", "Assistente alla progettazione", "Architekturassistent"],
-      city: ["Italy and the Netherlands", "Italie et Pays-Bas", "Italia e Paesi Bassi", "Italien und Niederlande"],
-      description: [
-        "At Nüssli Italia, Studioschaeffer and DMV Architecten, I worked on temporary structures, 3D models, CAD drawings and architectural details.",
-        "Chez Nüssli Italia, Studioschaeffer et DMV Architecten, j’ai travaillé sur des structures temporaires, des maquettes 3D, des plans CAO et des détails architecturaux.",
-        "Da Nüssli Italia, Studioschaeffer e DMV Architecten mi sono occupato di strutture temporanee, modelli 3D, disegni CAD e dettagli architettonici.",
-        "Bei Nüssli Italia, Studioschaeffer und DMV Architecten arbeitete ich an temporären Bauten, 3D-Modellen, CAD-Plänen und Architekturdetails."
+      "years": "2011 – 2016",
+      "firm": [
+        "Early architectural roles",
+        "Premières expériences en architecture",
+        "Prime esperienze in architettura",
+        "Erste Tätigkeiten in der Architektur"
       ],
-      dates: "2011 – 2016",
-      links: []
+      "role": [
+        "Architectural Assistant",
+        "Assistant en architecture",
+        "Assistente alla progettazione",
+        "Architekturassistent"
+      ],
+      "city": [
+        "Italy and the Netherlands",
+        "Italie et Pays-Bas",
+        "Italia e Paesi Bassi",
+        "Italien und Niederlande"
+      ],
+      "description": [
+        "Produced 3D models, CAD drawings and architectural details for Nüssli Italia, Studioschaeffer and DMV Architecten, including work on temporary structures.",
+        "Réalisation de modèles 3D, de plans CAO et de détails de construction pour Nüssli Italia, Studioschaeffer et DMV Architecten, notamment pour des structures temporaires.",
+        "Modelli 3D, disegni CAD e dettagli costruttivi per Nüssli Italia, Studioschaeffer e DMV Architecten, anche per strutture temporanee.",
+        "Für Nüssli Italia, Studioschaeffer und DMV Architecten 3D-Modelle, CAD-Pläne und Ausführungsdetails erarbeitet, unter anderem für temporäre Bauten."
+      ],
+      "dates": "2011 – 2016",
+      "links": []
     }
+  ],
+  "toolGroups": [
+    [
+      "toolModel",
+      "Revit, Navisworks, Solibri, Tekla Structures, AutoCAD"
+    ],
+    [
+      "toolExchange",
+      "IFC, COBie, IDS, Autodesk Construction Cloud (ACC), Revizto"
+    ],
+    [
+      "toolCode",
+      "Dynamo, Python, Revit API, SQL (SQLite)"
+    ],
+    [
+      "toolIT",
+      "Linux, Proxmox VE"
+    ],
+    [
+      "toolExplore",
+      "Power BI"
+    ]
   ]
 }
-
 if (typeof module !== "undefined") module.exports = portfolio

@@ -433,3 +433,90 @@ figcaption a,.office-link a {text-decoration:underline;text-underline-offset:.24
   .tools {grid-column:3}
   .languages {grid-column:3}
 }
+
+/* Introduction */
+.intro {
+  display:grid;
+  grid-template-columns: minmax(0, 18fr) minmax(0, 12fr);
+  column-gap:var(--gutter);
+  row-gap:clamp(16px,1.5vw,30px);
+  padding:clamp(34px,3.4vw,65px) 0 clamp(38px,3.7vw,70px);
+}
+.intro>div {width:auto;margin:0;padding:0}
+.intro .profession {font-size:clamp(18px,1.55vw,28px);letter-spacing:-.04em;text-wrap:balance}
+.intro .lead {font-size:clamp(17px,1.33vw,23px);line-height:1.45;letter-spacing:-.027em;max-width:59ch;text-wrap:pretty}
+.intro .intro-links {display:flex;align-items:center;align-self:start;gap:3px 25px;flex-wrap:wrap;font-size:clamp(14px,1.06vw,18px);letter-spacing:-.018em}
+.intro-links a {display:inline-flex;gap:7px;align-items:center;line-height:1.5;min-height:36px;margin:-5px 0}
+.intro-links svg {width:1.04em;height:1.04em;color:var(--mark)}
+.summary, .story p, #about p, .description p {text-wrap:pretty}
+#automation {display:grid;grid-template-columns:22% 1fr;gap:0;margin-top:var(--air);padding-top:27px;border-top:1px solid}
+#automation h3 {font:400 clamp(35px,3.7vw,70px)/1.03 var(--serif);letter-spacing:-.048em;text-wrap:balance}
+#automation p {max-width:68ch;margin-top:1.15em;font-size:clamp(17px,1.33vw,23px);line-height:1.52;letter-spacing:-.022em;text-wrap:pretty}
+#automation+#experience {margin-top:clamp(50px,5vw,90px)}
+#about dl {display:block}
+#about dd+dt {margin-top:16px}
+@media (min-width:1101px) {
+  #work[data-mode=extended] .third .place {grid-column:2/-1;padding:0}
+  #work[data-mode=extended] .third .attribution {grid-area:4/2/5/-1;text-align:left;margin-top:3px}
+  #work[data-mode=extended] .third .summary {grid-row:5;margin-top:10px}
+  #work[data-mode=extended] .third {grid-template-rows:auto auto auto auto 1fr}
+}
+@media (max-width:1000px) {
+  #automation {grid-template-columns:26% 1fr}
+  .intro .lead {font-size:16px;padding-right:1rem}
+  .intro .intro-links {gap:8px 18px}
+}
+@media (max-width:850px) {
+  #automation {display:block}
+  #automation h3 {margin-top:18px}
+  .intro {grid-template-columns:1fr 1fr}
+  .intro h1 {font-size:7.85vw}
+  .intro .lead {grid-column:1/-1;max-width:68ch;padding:0}
+  .intro .intro-links {grid-column:1/-1}
+}
+@media (max-width:620px) {
+  .intro {display:block;padding:26px 0 27px}
+  .intro h1 {font-size:14.15vw}
+  .intro .profession {font-size:17px;margin-top:8px}
+  .intro .lead {margin:18px 0 16px}
+  .intro .intro-links {gap:10px 21px}
+  .intro-links a {min-height:42px;margin:-7px 0}
+  #automation {padding-top:18px}
+  #automation h3 {font-size:clamp(31px,8vw,40px)}
+  #automation p {font-size:16px}
+}
+@media (max-width:390px) {
+  #work .section-heading {align-items:baseline;gap:0 6px}
+  #work .section-heading h2 {font-size:clamp(18px,5.25vw,21px)}
+}
+@media print {
+  .cv details {padding:5pt 0}
+  .cv .description p {text-wrap:wrap}
+  .cv .byline {font-size:10.5pt}
+  .cv .byline .muted {white-space:nowrap}
+  .resume dl {grid-template-columns:1fr 1.18fr 1.25fr;gap:4pt 12pt}
+  .resume .languages {grid-area:2/1}
+  .resume .education {grid-area:1/1}
+  .resume .tools {grid-area:1/3/3/4}
+}
+
+/* The firm in the project record is the employer. The link may point to a different publisher. */
+.attribution .source-name {display:none}
+.place .employer-name {color:var(--secondary)}
+#work[data-mode=list] .employer-name {display:none}
+@media (min-width:621px) {
+  #work[data-mode=list] .source-label {display:none}
+  #work[data-mode=list] .source-name {display:inline}
+}
+@media (min-width:391px) and (max-width:620px) {
+  .place .employer-name {display:block}
+  #work[data-mode=extended] .place {grid-column:2/-1}
+  #work[data-mode=extended] .attribution {grid-area:4/2/5/-1;text-align:left;margin-top:3px}
+  #work[data-mode=extended] .summary {grid-row:5}
+  #work[data-mode=extended] .place .employer-name {display:inline}
+}
+.proficiency {display:inline-block;max-width:100%}
+.resume dd .proficiency {color:inherit;font-size:inherit}
+@media print {
+  .resume .proficiency {display:inline}
+}
