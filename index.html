@@ -58,10 +58,10 @@ function createPage(data, lang, cv) {
     return `<div class="section-heading"><h2>${t(label)}<sup>${num(n)}</sup></h2>
     <div class="switcher" role="group" aria-label="${t(label)}">${['list','extended'].map(view=>`<button type="button" data-view="${view}" aria-pressed="${mode===view}">${icon(view)}${t(view)}</button>`).join('')}</div></div>`
   }
-  const sourceLink = (p,label=p.source?.[0]) => p.source ? external(p.source[1],label,`${txt(p.name)} · ${t('projectPage')} · ${p.source[0]}`) : ''
+  const sourceLink = (p,label=p.source?.[0]) => p.source ? external(p.source[1],label,`${txt(p.name)} · ${p.sourceLabel ? txt(p.sourceLabel) : t('projectPage')} · ${p.source[0]}`) : ''
   function entry(p,i) {
     const slide = p.slides[0]
-    const size = ['wide','narrow','wide','narrow','narrow','wide','half','half','third','third','third'][i] || 'half'
+    const size = ['wide','narrow','wide','narrow','narrow','wide','half','half','half','half','half','half'][i] || 'half'
     return `<article class="entry ${size}" id="item-${p.id}">
         <span class="photo"><img src="img/${slide.file}" alt="${txt(p.name)} · ${txt(slide.caption)}" ${i===0?'fetchpriority="high"':i>1?'loading="lazy"':''} decoding="async"></span>
         <span class="number">${num(i+1)}</span>
@@ -69,7 +69,7 @@ function createPage(data, lang, cv) {
         <span class="place">${txt(p.city)}<span class="employer-name"> · ${txt(p.firm)}</span></span>
         <span class="position">${txt(p.role)}</span>
         <span class="plus">${icon('plus')}</span>
-      <div class="attribution">${sourceLink(p,`<span class="source-name">${txt(p.source[0])}</span><span class="source-label">${t('projectPage')}</span>`)}</div>
+      <div class="attribution">${sourceLink(p,`<span class="source-name">${txt(p.source[0])}</span><span class="source-label">${p.sourceLabel ? txt(p.sourceLabel) : t('projectPage')}</span>`)}</div>
       <p class="summary">${txt(p.summary)}</p>
     </article>`
   }
@@ -166,7 +166,7 @@ function createPage(data, lang, cv) {
         <h2 id="project-name">${txt(p.name)}</h2>
         <div class="facts">${txt(p.city)}<br>${t('employer')} · ${txt(p.firm)}<br>${txt(p.role)} · ${txt(p.period)}</div>
         <p>${txt(p.context)}</p><p>${txt(p.work||p.summary)}</p>
-        <div class="office-link"><span>${t('projectSource')}</span>${sourceLink(p)}${p.campusSource ? external(p.campusSource[1],t('campus')) : ''}</div>
+        <div class="office-link"><span>${t('projectSource')}</span>${sourceLink(p)}${p.gallery ? external(p.imageSource,txt(p.gallery)) : ''}${p.campusSource ? external(p.campusSource[1],t('campus')) : ''}</div>
         <button id="next">${t('next')}${icon('right')}</button>
       </div>
     </div>`
@@ -175,8 +175,8 @@ function createPage(data, lang, cv) {
 }
 if (typeof module !== 'undefined') module.exports = createPage
 </script>
-<script defer src="content.js?v=cc0965b60210"></script>
-<script defer src="app.js?v=6ed9667fb434"></script>
+<script defer src="content.js?v=943c9b35fd92"></script>
+<script defer src="app.js?v=2275f53340e2"></script>
 </head>
 <body id="top">
 <div id="page"><a class="skip" href="#main">Skip to content</a>
@@ -200,7 +200,7 @@ if (typeof module !== 'undefined') module.exports = createPage
         <p class="lead">I help architects, engineers and contractors coordinate complex projects. I develop tools that improve model quality, automate repetitive work and make construction data easier to use.</p>
         <div class="intro-links"><a href="cv.html?lang=en">View my CV<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M1 10h17M11 3l7 7-7 7"/></svg></a><a class="external" href="https://ch.linkedin.com/in/pierluigiciullo/en" target="_blank" rel="noopener" >LinkedIn<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
       </div>
-      <section id="work" data-mode="extended"><div class="section-heading"><h2>Selected projects<sup>11</sup></h2>
+      <section id="work" data-mode="extended"><div class="section-heading"><h2>Selected projects<sup>12</sup></h2>
     <div class="switcher" role="group" aria-label="Selected projects"><button type="button" data-view="list" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M1 4h18M1 10h18M1 16h18"/></svg>List</button><button type="button" data-view="extended" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M1 3h7v14H1zM12 3h7v14h-7z"/></svg>Extended</button></div></div>
       <div class="columns" aria-hidden="true"><span>№</span><span>Project</span><span>Location</span><span>Role</span><span>Project source</span></div>
       <div class="projects"><article class="entry wide" id="item-haymarket">
@@ -263,9 +263,19 @@ if (typeof module !== 'undefined') module.exports = createPage
       <div class="attribution"><a class="external" href="https://www.fosterandpartners.com/projects/marseille-provence-airport" target="_blank" rel="noopener" aria-label="Marseille Provence Airport · Project page · Foster + Partners"><span class="source-name">Foster + Partners</span><span class="source-label">Project page</span><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
       <p class="summary">Coordinated BIM models across disciplines during the detailed design of the Terminal 1 extension.</p>
     </article>
+<article class="entry half" id="item-ferring">
+        <span class="photo"><img src="img/ferring-dome.webp" alt="Ferring Pharmaceuticals Headquarters · Glazed dome seen from the atrium floor" loading="lazy" decoding="async"></span>
+        <span class="number">07</span>
+        <h3><a class="open" data-project="ferring" href="img/ferring-dome.webp" aria-label="View project · Ferring Pharmaceuticals Headquarters">Ferring Pharmaceuticals Headquarters</a></h3>
+        <span class="place">Kastrup, Denmark<span class="employer-name"> · Foster + Partners</span></span>
+        <span class="position">Parametric modelling</span>
+        <span class="plus"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M2 10h16M10 2v16"/></svg></span>
+      <div class="attribution"><a class="external" href="https://www.linkedin.com/posts/foster-%26-partners_architecture-design-construction-activity-7235225039233507329-PN8i" target="_blank" rel="noopener" aria-label="Ferring Pharmaceuticals Headquarters · Project post · Foster + Partners"><span class="source-name">Foster + Partners</span><span class="source-label">Project post</span><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
+      <p class="summary">Helped translate the parametric design of the glazed atrium dome into Revit using adaptive components.</p>
+    </article>
 <article class="entry half" id="item-coop">
         <span class="photo"><img src="img/coop-interior.webp" alt="Coop TH12 · Office floor" loading="lazy" decoding="async"></span>
-        <span class="number">07</span>
+        <span class="number">08</span>
         <h3><a class="open" data-project="coop" href="img/coop-interior.webp" aria-label="View project · Coop TH12">Coop TH12</a></h3>
         <span class="place">Basel, Switzerland<span class="employer-name"> · Burckhardt+Partner AG</span></span>
         <span class="position">VDC Quality Assurance</span>
@@ -275,7 +285,7 @@ if (typeof module !== 'undefined') module.exports = createPage
     </article>
 <article class="entry half" id="item-data">
         <span class="photo"><img src="img/gen02.jpg" alt="STACK GEN02 Data Centre · GEN02" loading="lazy" decoding="async"></span>
-        <span class="number">08</span>
+        <span class="number">09</span>
         <h3><a class="open" data-project="data" href="img/gen02.jpg" aria-label="View project · STACK GEN02 Data Centre">STACK GEN02 Data Centre</a></h3>
         <span class="place">Geneva, Switzerland<span class="employer-name"> · CSC Costruzioni SA</span></span>
         <span class="position">BIM Coordinator</span>
@@ -283,9 +293,9 @@ if (typeof module !== 'undefined') module.exports = createPage
       <div class="attribution"><a class="external" href="https://www.stackinfra.com/locations/emea/geneva/gen02/" target="_blank" rel="noopener" aria-label="STACK GEN02 Data Centre · Project page · STACK"><span class="source-name">STACK</span><span class="source-label">Project page</span><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
       <p class="summary">Coordinated clash resolution and tracked model revisions so the site team could see what had changed.</p>
     </article>
-<article class="entry third" id="item-seven">
+<article class="entry half" id="item-seven">
         <span class="photo"><img src="img/nanshan.avif" alt="China Resources Land, Tower 7 · Nanshan Technology Finance City, Shenzhen" loading="lazy" decoding="async"></span>
-        <span class="number">09</span>
+        <span class="number">10</span>
         <h3><a class="open" data-project="seven" href="img/nanshan.avif" aria-label="View project · China Resources Land, Tower 7">China Resources Land, Tower 7</a></h3>
         <span class="place">Shenzhen, China<span class="employer-name"> · Foster + Partners</span></span>
         <span class="position">BIM Technician</span>
@@ -293,9 +303,9 @@ if (typeof module !== 'undefined') module.exports = createPage
       <div class="attribution"><a class="external" href="https://www.fosterandpartners.com/projects/nanshan-technology-finance-city" target="_blank" rel="noopener" aria-label="China Resources Land, Tower 7 · Project page · Foster + Partners"><span class="source-name">Foster + Partners</span><span class="source-label">Project page</span><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
       <p class="summary">Modelled the façade, podium and landscaping for Tower 7 during detailed design.</p>
     </article>
-<article class="entry third" id="item-hagnau">
+<article class="entry half" id="item-hagnau">
         <span class="photo"><img src="img/hagnau.jpg" alt="Hagnau Ost · Riverside perspective" loading="lazy" decoding="async"></span>
-        <span class="number">10</span>
+        <span class="number">11</span>
         <h3><a class="open" data-project="hagnau" href="img/hagnau.jpg" aria-label="View project · Hagnau Ost">Hagnau Ost</a></h3>
         <span class="place">Muttenz, Switzerland<span class="employer-name"> · Burckhardt+Partner AG</span></span>
         <span class="position">VDC Quality Assurance</span>
@@ -303,9 +313,9 @@ if (typeof module !== 'undefined') module.exports = createPage
       <div class="attribution"><a class="external" href="https://burckhardt.swiss/en/project/site-development-hagnau-east-and-west-muttenz/" target="_blank" rel="noopener" aria-label="Hagnau Ost · Project page · Burckhardt"><span class="source-name">Burckhardt</span><span class="source-label">Project page</span><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
       <p class="summary">Prepared models and drawings for the three-tower planning submission and coached colleagues on Dynamo.</p>
     </article>
-<article class="entry third" id="item-lonza">
+<article class="entry half" id="item-lonza">
         <span class="photo"><img src="img/stuecki-campus.webp" alt="Lonza, Stücki Park · Research campus" loading="lazy" decoding="async"></span>
-        <span class="number">11</span>
+        <span class="number">12</span>
         <h3><a class="open" data-project="lonza" href="img/stuecki-campus.webp" aria-label="View project · Lonza, Stücki Park">Lonza, Stücki Park</a></h3>
         <span class="place">Basel, Switzerland<span class="employer-name"> · Burckhardt+Partner AG</span></span>
         <span class="position">BIM quality assurance &amp; technical documentation</span>
@@ -339,7 +349,7 @@ if (typeof module !== 'undefined') module.exports = createPage
     </details>
 <details >
       <summary><span class="years">2018 – 2019</span><strong>Foster + Partners</strong><span class="role">Design Systems Coordinator</span><span class="plus"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M2 10h16M10 2v16"/></svg></span></summary>
-      <div class="description"><span>London, United Kingdom</span><div><p>Coordinated more than 40 Revit models for a team of 20 on SANY Cloud City. Led the production of planning drawings for The Tulip and automated recurring design tasks with Dynamo and Python.</p><div class="related"><a data-project="marseille" href="#item-marseille">Marseille Provence Airport</a><a data-project="tulip" href="#item-tulip">The Tulip</a><a data-project="sany" href="#item-sany">SANY Cloud City</a><a data-project="haymarket" href="#item-haymarket">Haymarket Square</a><a data-project="seven" href="#item-seven">China Resources Land, Tower 7</a></div></div></div>
+      <div class="description"><span>London, United Kingdom</span><div><p>Coordinated more than 40 Revit models for a team of 20 on SANY Cloud City. Led the production of planning drawings for The Tulip and automated recurring design tasks with Dynamo and Python.</p><div class="related"><a data-project="marseille" href="#item-marseille">Marseille Provence Airport</a><a data-project="tulip" href="#item-tulip">The Tulip</a><a data-project="sany" href="#item-sany">SANY Cloud City</a><a data-project="haymarket" href="#item-haymarket">Haymarket Square</a><a data-project="seven" href="#item-seven">China Resources Land, Tower 7</a><a data-project="ferring" href="#item-ferring">Ferring Pharmaceuticals Headquarters</a></div></div></div>
     </details>
 <details >
       <summary><span class="years">2016 – 2018</span><strong>Ergon NV</strong><span class="role">Structural Technician</span><span class="plus"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M2 10h16M10 2v16"/></svg></span></summary>

@@ -75,20 +75,20 @@
   const {projects} = portfolio
   const countries = {
     uk:['haymarket','tulip'], cn:['sany','seven'],
-    ch:['who','hospital','coop','data','hagnau','lonza'], fr:['marseille']
+    ch:['who','hospital','coop','data','hagnau','lonza'], fr:['marseille'], dk:['ferring']
   }
   const labels = {
-    en:['Country','All','UK','China','Switzerland','France'],
-    fr:['Pays','Tous','Royaume-Uni','Chine','Suisse','France'],
-    it:['Paese','Tutti','Regno Unito','Cina','Svizzera','Francia'],
-    de:['Land','Alle','UK','China','Schweiz','Frankreich']
+    en:['Country','All','UK','China','Switzerland','France','Denmark'],
+    fr:['Pays','Tous','Royaume-Uni','Chine','Suisse','France','Danemark'],
+    it:['Paese','Tutti','Regno Unito','Cina','Svizzera','Francia','Danimarca'],
+    de:['Land','Alle','UK','China','Schweiz','Frankreich','Dänemark']
   }[lang]
   const filter = document.createElement('div')
   filter.className = 'country-filter'
   filter.setAttribute('role','group')
   filter.setAttribute('aria-label', labels[0])
   const cards = Array.from(document.querySelectorAll('#work .entry'))
-  const sizes = ['wide','narrow','wide','narrow','narrow','wide','half','half','third','third','third']
+  const sizes = ['wide','narrow','wide','narrow','narrow','wide','half','half','half','half','half','half']
   const ids = ['all',...Object.keys(countries)]
   let active = projects
   function selectCountry(key) {

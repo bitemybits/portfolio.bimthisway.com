@@ -859,6 +859,91 @@ const portfolio = {
       ]
     },
     {
+      "id": "ferring",
+      "name": [
+        "Ferring Pharmaceuticals Headquarters",
+        "Siège de Ferring Pharmaceuticals",
+        "Sede di Ferring Pharmaceuticals",
+        "Hauptsitz von Ferring Pharmaceuticals"
+      ],
+      "city": [
+        "Kastrup, Denmark",
+        "Kastrup, Danemark",
+        "Kastrup, Danimarca",
+        "Kastrup, Dänemark"
+      ],
+      "firm": "Foster + Partners",
+      "role": [
+        "Parametric modelling",
+        "Modélisation paramétrique",
+        "Modellazione parametrica",
+        "Parametrische Modellierung"
+      ],
+      "period": [
+        "Glazed atrium dome",
+        "Coupole vitrée de l’atrium",
+        "Cupola vetrata dell’atrio",
+        "Glaskuppel über dem Atrium"
+      ],
+      "summary": [
+        "Helped translate the parametric design of the glazed atrium dome into Revit using adaptive components.",
+        "J’ai contribué à la modélisation paramétrique de la coupole vitrée de l’atrium dans Revit à l’aide de composants adaptatifs.",
+        "Ho contribuito a modellare in Revit la cupola vetrata dell’atrio partendo dal progetto parametrico e usando componenti adattivi.",
+        "Mit adaptiven Bauteilen habe ich an der Umsetzung des parametrischen Entwurfs der gläsernen Atriumkuppel in Revit mitgearbeitet."
+      ],
+      "context": [
+        "Soundport, Ferring’s headquarters near Copenhagen Airport, brings offices and laboratories together around a central atrium. A dome of cold-bent glass panels brings daylight into the heart of the building.",
+        "À proximité de l’aéroport de Copenhague, Soundport, le siège de Ferring, réunit bureaux et laboratoires autour d’un atrium central. Une coupole en verre cintré à froid apporte la lumière naturelle au cœur du bâtiment.",
+        "Soundport, la sede di Ferring vicino all’aeroporto di Copenaghen, riunisce uffici e laboratori intorno a un atrio centrale. Una cupola in vetro curvato a freddo porta la luce naturale al centro dell’edificio.",
+        "Soundport, der Hauptsitz von Ferring am Flughafen Kopenhagen, vereint Büros und Labore rund um ein zentrales Atrium. Eine Kuppel aus kalt gebogenen Glasscheiben bringt Tageslicht ins Gebäudeinnere."
+      ],
+      "work": [
+        "I helped the team implement the dome’s parametric design in Revit. I used adaptive components so that the modelled elements could follow the changing curvature of the dome.",
+        "J’ai aidé l’équipe à transposer la géométrie paramétrique de la coupole dans Revit. J’ai utilisé des composants adaptatifs pour que les éléments de la maquette suivent les variations de courbure.",
+        "Ho affiancato il team nella trasposizione in Revit del progetto parametrico della cupola. Ho usato componenti adattivi per far seguire agli elementi del modello le variazioni di curvatura della superficie.",
+        "Ich unterstützte das Team dabei, den parametrischen Entwurf der Kuppel in Revit umzusetzen. Mit adaptiven Bauteilen konnte ich die wechselnde Krümmung der Kuppel im Modell abbilden."
+      ],
+      "slides": [
+        {
+          "file": "ferring-dome.webp",
+          "caption": [
+            "Glazed dome seen from the atrium floor",
+            "Coupole vitrée vue depuis l’atrium",
+            "Cupola vetrata vista dal piano terra dell’atrio",
+            "Blick vom Atrium in die Glaskuppel"
+          ],
+          "credit": "© Nigel Young / Foster + Partners"
+        },
+        {
+          "file": "ferring-atrium.webp",
+          "caption": [
+            "The atrium beneath the dome",
+            "L’atrium sous la coupole",
+            "L’atrio sotto la cupola",
+            "Das Atrium unter der Kuppel"
+          ],
+          "credit": "© Nigel Young / Foster + Partners"
+        }
+      ],
+      "imageSource": "https://en.mikkelsengroup.dk/projekt/ferring-soundport-projekt-kontorer-og-laboratorier-ma",
+      "source": [
+        "Foster + Partners",
+        "https://www.linkedin.com/posts/foster-%26-partners_architecture-design-construction-activity-7235225039233507329-PN8i"
+      ],
+      "sourceLabel": [
+        "Project post",
+        "Publication",
+        "Post sul progetto",
+        "Projektbeitrag"
+      ],
+      "gallery": [
+        "Project gallery",
+        "Galerie du projet",
+        "Galleria del progetto",
+        "Projektgalerie"
+      ]
+    },
+    {
       "name": "Coop TH12",
       "city": [
         "Basel, Switzerland",
@@ -1339,7 +1424,8 @@ const portfolio = {
         "tulip",
         "sany",
         "haymarket",
-        "seven"
+        "seven",
+        "ferring"
       ]
     },
     {

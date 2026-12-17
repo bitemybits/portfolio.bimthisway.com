@@ -15,6 +15,7 @@ The portfolio and printable CV are static pages. Serve the repository root direc
 Credits appear beneath the images in the viewer. The project links are part of the catalogue.
 
 - Marseille, Haymarket and Nanshan photography comes from Foster + Partners project pages. The Tulip visualisations were published via designboom.
+- Soundport, Ferring Pharmaceuticals A/S. Dome and atrium photographs (FP822669 and FP822671) © Nigel Young / Foster + Partners, via [Mikkelsen Arkitekter](https://en.mikkelsengroup.dk/projekt/ferring-soundport-projekt-kontorer-og-laboratorier-ma). The project link goes to [Foster + Partners’ own post](https://www.linkedin.com/posts/foster-%26-partners_architecture-design-construction-activity-7235225039233507329-PN8i).
 - The three views of the WHO headquarters (Building A) in Geneva are from [B+S Ingénieurs SA](https://bs-ingenieurs.ch/projets/oms-batiment-a.html). The gallery links to the image source and [Itten+Brechbühl’s renovation project](https://www.ittenbrechbuehl.ch/fr/projets/siege-organisation-internationale-geneve/). Photo dates and individual photographer credits are not listed. The dates on the project describe Pierluigi’s involvement.
 - Mark Niedermann photographed Coop TH12 for Burckhardt.
 - The Stücki Park campus and street views are from [Swiss Prime Site](https://sps.swiss/de/stories/story-detail/stuecki-park-ii-ein-stueck-mehr-labor).

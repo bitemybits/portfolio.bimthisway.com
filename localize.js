@@ -46,10 +46,10 @@ function createPage(data, lang, cv) {
     return `<div class="section-heading"><h2>${t(label)}<sup>${num(n)}</sup></h2>
     <div class="switcher" role="group" aria-label="${t(label)}">${['list','extended'].map(view=>`<button type="button" data-view="${view}" aria-pressed="${mode===view}">${icon(view)}${t(view)}</button>`).join('')}</div></div>`
   }
-  const sourceLink = (p,label=p.source?.[0]) => p.source ? external(p.source[1],label,`${txt(p.name)} · ${t('projectPage')} · ${p.source[0]}`) : ''
+  const sourceLink = (p,label=p.source?.[0]) => p.source ? external(p.source[1],label,`${txt(p.name)} · ${p.sourceLabel ? txt(p.sourceLabel) : t('projectPage')} · ${p.source[0]}`) : ''
   function entry(p,i) {
     const slide = p.slides[0]
-    const size = ['wide','narrow','wide','narrow','narrow','wide','half','half','third','third','third'][i] || 'half'
+    const size = ['wide','narrow','wide','narrow','narrow','wide','half','half','half','half','half','half'][i] || 'half'
     return `<article class="entry ${size}" id="item-${p.id}">
         <span class="photo"><img src="img/${slide.file}" alt="${txt(p.name)} · ${txt(slide.caption)}" ${i===0?'fetchpriority="high"':i>1?'loading="lazy"':''} decoding="async"></span>
         <span class="number">${num(i+1)}</span>
@@ -57,7 +57,7 @@ function createPage(data, lang, cv) {
         <span class="place">${txt(p.city)}<span class="employer-name"> · ${txt(p.firm)}</span></span>
         <span class="position">${txt(p.role)}</span>
         <span class="plus">${icon('plus')}</span>
-      <div class="attribution">${sourceLink(p,`<span class="source-name">${txt(p.source[0])}</span><span class="source-label">${t('projectPage')}</span>`)}</div>
+      <div class="attribution">${sourceLink(p,`<span class="source-name">${txt(p.source[0])}</span><span class="source-label">${p.sourceLabel ? txt(p.sourceLabel) : t('projectPage')}</span>`)}</div>
       <p class="summary">${txt(p.summary)}</p>
     </article>`
   }
@@ -154,7 +154,7 @@ function createPage(data, lang, cv) {
         <h2 id="project-name">${txt(p.name)}</h2>
         <div class="facts">${txt(p.city)}<br>${t('employer')} · ${txt(p.firm)}<br>${txt(p.role)} · ${txt(p.period)}</div>
         <p>${txt(p.context)}</p><p>${txt(p.work||p.summary)}</p>
-        <div class="office-link"><span>${t('projectSource')}</span>${sourceLink(p)}${p.campusSource ? external(p.campusSource[1],t('campus')) : ''}</div>
+        <div class="office-link"><span>${t('projectSource')}</span>${sourceLink(p)}${p.gallery ? external(p.imageSource,txt(p.gallery)) : ''}${p.campusSource ? external(p.campusSource[1],t('campus')) : ''}</div>
         <button id="next">${t('next')}${icon('right')}</button>
       </div>
     </div>`
