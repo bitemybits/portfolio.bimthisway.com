@@ -3,6 +3,11 @@ const {readFileSync, writeFileSync, existsSync} = require('node:fs')
 const {createHash} = require('node:crypto')
 const data = require('./content.js')
 const createPage = require('./localize.js')
+const drawLab = require('./lab-diagram.cjs')
+for (const lang of ['en','fr','it','de']) {
+  const page = createPage(data,lang,false)
+  writeFileSync(`img/home-lab-mesh-${lang}.svg`,drawLab(data,page,lang))
+}
 const asset = file => file+'?v='+createHash('sha256').update(readFileSync(file)).digest('hex').slice(0,12)
 for (const p of data.projects) {
   if (!p.slides.length || ((!p.category || p.category==='professional' || p.source) && !p.source?.[1]?.startsWith('https://'))) throw Error('Incomplete project '+p.id)

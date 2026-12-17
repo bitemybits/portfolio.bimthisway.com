@@ -95,81 +95,101 @@
 // Localised fields follow the order English, French, Italian, German.
 const portfolio = {
   "lab": {
+    "category": [
+      "Home Lab / Personal projects",
+      "Home Lab / Projets personnels",
+      "Home Lab / Progetti personali",
+      "Home Lab / Persönliche Projekte"
+    ],
     "title": [
-      "From server to model",
-      "Du serveur à la maquette",
-      "Dal server al modello",
-      "Vom Server zum Modell"
+      "Three sites, one private network",
+      "Trois sites, un seul réseau privé",
+      "Tre sedi, una sola rete privata",
+      "Drei Standorte, ein privates Netzwerk"
     ],
     "intro": [
-      "I run microservices for my personal projects on several Proxmox servers. My lab includes nearly 50 virtual machines and LXC containers.",
-      "J’héberge les microservices de mes projets personnels sur plusieurs serveurs Proxmox. Mon labo compte près de 50 machines virtuelles et conteneurs LXC.",
-      "Per i miei progetti personali gestisco microservizi su più server Proxmox. In tutto, quasi 50 ambienti tra macchine virtuali e container LXC.",
-      "Für meine privaten Projekte betreibe ich Microservices auf mehreren Proxmox-Servern. Mein Labor umfasst knapp 50 virtuelle Maschinen und LXC-Container."
+      "I run microservices for my personal projects across five Proxmox VE hosts. Together, they support nearly 50 virtual machines and Linux containers.",
+      "Pour mes projets personnels, j’héberge des microservices sur cinq hôtes Proxmox VE. Ils accueillent au total près de 50 machines virtuelles et conteneurs Linux.",
+      "Per i miei progetti personali gestisco microservizi su cinque server Proxmox VE. Insieme ospitano quasi 50 ambienti tra macchine virtuali e container Linux.",
+      "Für meine persönlichen Projekte betreibe ich Microservices auf fünf Proxmox-VE-Hosts. Zusammen beherbergen sie knapp 50 virtuelle Maschinen und Linux-Container."
+    ],
+    "network": [
+      "Tailscale lets me reach services at all three sites from any authorised device. Two Proxmox Backup Servers synchronise backups in both directions.",
+      "Avec Tailscale, je peux accéder aux services des trois sites depuis tout appareil autorisé. Deux serveurs Proxmox Backup Server synchronisent leurs sauvegardes dans les deux sens.",
+      "Con Tailscale accedo ai servizi delle tre sedi da qualsiasi dispositivo autorizzato. I due Proxmox Backup Server sincronizzano i backup in entrambe le direzioni.",
+      "Über Tailscale kann ich von jedem autorisierten Gerät aus auf die Dienste an allen drei Standorten zugreifen. Zwei Proxmox Backup Server synchronisieren ihre Sicherungen in beide Richtungen."
+    ],
+    "work": [
+      "I use the lab to automate data collection with Python and APIs, experiment with local language models and develop IFSee, a prototype that checks which Revit properties carry over into an IFC file.",
+      "Dans mon laboratoire, j’automatise la collecte de données avec Python et des API, je teste des modèles de langage en local et je développe IFSee. Ce prototype vérifie quelles propriétés de Revit sont conservées lors de l’export IFC.",
+      "Uso il laboratorio per automatizzare la raccolta di dati con Python e API, sperimentare con modelli linguistici locali e sviluppare IFSee, un prototipo che verifica quali proprietà di Revit vengono trasferite nel file IFC.",
+      "In meinem Home Lab automatisiere ich die Datenerfassung mit Python und APIs, teste lokale Sprachmodelle und entwickle IFSee. Dieser Prototyp prüft, welche Revit-Eigenschaften beim IFC-Export erhalten bleiben."
+    ],
+    "key": [
+      "Diagram key",
+      "Légende",
+      "Legenda",
+      "Legende"
+    ],
+    "pve": [
+      "Virtualisation host",
+      "Hôte de virtualisation",
+      "Server di virtualizzazione",
+      "Virtualisierungshost"
+    ],
+    "pbs": [
+      "Backup server",
+      "Serveur de sauvegarde",
+      "Server di backup",
+      "Backup-Server"
+    ],
+    "links": [
+      "Tailscale connections",
+      "Connexions Tailscale",
+      "Connessioni Tailscale",
+      "Tailscale-Verbindungen"
+    ],
+    "arrows": [
+      "Two-way backup sync",
+      "Synchronisation bidirectionnelle des sauvegardes",
+      "Sincronizzazione bidirezionale dei backup",
+      "Bidirektionaler Backup-Abgleich"
+    ],
+    "caption": [
+      "The layout is illustrative. Site names and device labels are anonymised.",
+      "Schéma de principe. Les noms des sites et des appareils sont anonymisés.",
+      "Schema illustrativo. I nomi delle sedi e dei dispositivi sono anonimizzati.",
+      "Schematische Darstellung. Die Bezeichnungen der Standorte und Geräte sind anonymisiert."
+    ],
+    "site": [
+      "Site",
+      "Site",
+      "Sede",
+      "Standort"
+    ],
+    "access": [
+      "Any-to-any access",
+      "Accès entre les trois sites",
+      "Accesso tra le tre sedi",
+      "Zugriff zwischen allen Standorten"
+    ],
+    "sync": [
+      "PBS sync",
+      "Synchro PBS",
+      "Sincronizzazione PBS",
+      "PBS-Abgleich"
     ],
     "alt": [
-      "Exploded view of a building model, graphics card, computer and storage server",
-      "Vue éclatée d’une maquette, d’une carte graphique, d’un ordinateur et d’un serveur de stockage",
-      "Esploso assonometrico di un modello di edificio, una scheda grafica, un computer e un server di archiviazione",
-      "Explosionszeichnung mit Gebäudemodell, Grafikkarte, Rechner und Speicherserver"
+      "Three sites connected by Tailscale. Sites A and B each show two PVE hosts and one PBS server. Site C shows one PVE host. Arrows indicate two-way sync between the PBS servers.",
+      "Trois sites reliés par Tailscale. Les sites A et B comptent chacun deux hôtes PVE et un serveur PBS. Le site C compte un hôte PVE. Les flèches indiquent la synchronisation dans les deux sens entre les serveurs PBS.",
+      "Tre sedi collegate tramite Tailscale. Le sedi A e B hanno ciascuna due host PVE e un server PBS. La sede C ha un host PVE. Le frecce indicano la sincronizzazione bidirezionale tra i due server PBS.",
+      "Drei über Tailscale verbundene Standorte. A und B zeigen jeweils zwei PVE-Hosts und einen PBS-Server. C zeigt einen PVE-Host. Die Pfeile stehen für die Synchronisation der PBS-Server in beide Richtungen."
     ],
-    "notes": [
-      {
-        "name": [
-          "IFC checks",
-          "Contrôle IFC",
-          "Verifica IFC",
-          "IFC-Prüfung"
-        ],
-        "body": [
-          "With IFSee, my prototype, I check which Revit properties make it into the exported IFC file.",
-          "Mon prototype IFSee me permet de vérifier quelles propriétés de Revit se retrouvent dans le fichier IFC.",
-          "Ho sviluppato IFSee, un prototipo per controllare quali dati passano da Revit al file IFC.",
-          "Mit meinem Prototyp IFSee prüfe ich, welche Revit-Eigenschaften beim IFC-Export erhalten bleiben."
-        ]
-      },
-      {
-        "name": [
-          "Local AI",
-          "IA locale",
-          "IA in locale",
-          "Lokale KI"
-        ],
-        "body": [
-          "I’m testing how to run small language models on a local GPU.",
-          "Je teste de petits modèles de langage sur ma propre carte graphique.",
-          "Studio come eseguire piccoli modelli linguistici sulla scheda grafica del laboratorio.",
-          "Ich teste kleine Sprachmodelle auf der eigenen Grafikkarte."
-        ]
-      },
-      {
-        "name": [
-          "Data and automation",
-          "Données et automatisation",
-          "Dati e automazione",
-          "Daten und Automatisierung"
-        ],
-        "body": [
-          "I use Python to query APIs and SQLite to compare data from different sources.",
-          "J’interroge des API avec Python et je compare les données de plusieurs sources dans SQLite.",
-          "Uso Python per interrogare le API e SQLite per confrontare dati di fonti diverse.",
-          "Mit Python frage ich APIs ab. In SQLite vergleiche ich Daten aus verschiedenen Quellen."
-        ]
-      },
-      {
-        "name": [
-          "Storage and recovery",
-          "Sauvegarde et restauration",
-          "Backup e ripristino",
-          "Datensicherung"
-        ],
-        "body": [
-          "I mirror disks with ZFS and keep incremental backups on separate servers for recovery.",
-          "J’utilise des disques en miroir avec ZFS et je conserve des sauvegardes incrémentales sur des serveurs dédiés.",
-          "Uso dischi in mirroring con ZFS e conservo backup incrementali su server separati.",
-          "Ich spiegle Festplatten mit ZFS und speichere inkrementelle Sicherungen auf separaten Servern."
-        ]
-      }
+    "enlarge": [
+      "Open full-size diagram",
+      "Agrandir le schéma",
+      "Apri lo schema a piena risoluzione",
+      "Diagramm vergrössern"
     ]
   },
   "words": {
@@ -2062,24 +2082,27 @@ function createPage(data, lang, cv) {
     </article>`
   }
   function labSection() {
-    const {title,intro,alt,notes} = data.lab
-    const image = 'img/home-lab-axon.webp'
-    const annotations = notes.map((note,i) => `
-      <li class="lab-note">
-        <h4><span aria-hidden="true">${num(i+1)}</span>${txt(note.name)}</h4>
-        <p>${txt(note.body)}</p>
-      </li>`).join('')
+    const lab = key => txt(data.lab[key])
+    const image = `img/home-lab-mesh-${lang}.svg`
     return `<div class="lab-intro">
-        <h3>${txt(title)}</h3>
-        <p>${txt(intro)}</p>
+        <div><p class="lab-category">${lab('category')}</p><h3>${lab('title')}</h3></div>
+        <div class="lab-summary"><p>${lab('intro')}</p><p>${lab('network')}</p></div>
       </div>
       <figure class="lab-plate">
-        <a href="${image}" class="lab-drawing" target="_blank" rel="noopener">
-          <img src="${image}" width="1254" height="1254" alt="${txt(alt)}" decoding="async">
-          ${notes.map((_,i)=>`<span aria-hidden="true">${num(i+1)}</span>`).join('')}
+        <a class="lab-drawing" href="${image}" target="_blank" rel="noopener" title="${lab('enlarge')}">
+          <img src="${image}" width="1600" height="570" alt="${lab('alt')}" decoding="async">
         </a>
-        <figcaption><ol>${annotations}</ol></figcaption>
-      </figure>`
+        <figcaption>
+          <dl aria-label="${lab('key')}">
+            <div><dt>PVE</dt><dd>${lab('pve')}</dd></div>
+            <div><dt>PBS</dt><dd>${lab('pbs')}</dd></div>
+            <div><dt><svg width="44" height="14" viewBox="0 0 44 14" aria-hidden="true"><path d="M4 7H40 M1 7a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M37 7a3 3 0 1 0 6 0a3 3 0 1 0-6 0" fill="var(--paper)" stroke="currentColor" stroke-width="1.8"/></svg></dt><dd>${lab('links')}</dd></div>
+            <div><dt><svg width="44" height="14" viewBox="0 0 44 14" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 7H42" stroke-dasharray="4 2"/><path d="M8 2L2 7l6 5m28-10 6 5-6 5"/></g></svg></dt><dd>${lab('arrows')}</dd></div>
+          </dl>
+          <p>${lab('caption')}</p>
+        </figcaption>
+      </figure>
+      <p class="lab-work">${lab('work')}</p>`
   }
   function work() {
     return `<section id="work" data-mode="extended" data-section="professional">${sectionHeading('work',collection('professional').length,'extended')}

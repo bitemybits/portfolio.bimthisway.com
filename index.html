@@ -84,70 +84,47 @@ figure:has(.render-note) + .story p:last-of-type {margin-bottom:24px}
 }
 @media print {#work :is(.project-tabs,.previews) {display:none}}
 
-/* Home Lab — numbered callouts follow the exploded drawing from top to bottom. */
+/* Home Lab: the drawing scales independently of its legend and body text. */
 .lab-case {
-  padding:clamp(24px,2.9vw,50px) 0 clamp(22px,2.7vw,46px);
+  --mesh-blue:#275ba9; --mesh-orange:#c53919;
+  padding:clamp(18px,2vw,40px) 0 clamp(32px,3.5vw,65px);
   border-bottom:1px solid var(--line);
 }
+:root[data-theme=dark] .lab-case {--mesh-orange:#ff8c6b;--mesh-blue:#94beff}
 .lab-intro {
   display:grid; grid-template-columns:1fr 1fr; align-items:center;
-  gap:var(--gutter); margin-bottom:clamp(28px,3.25vw,64px);
+  gap:var(--gutter); margin-bottom:clamp(18px,2vw,40px);
 }
+.lab-case .lab-category {font:clamp(12px,.95vw,16px)/1.3 var(--mono); color:var(--secondary); margin-bottom:1em}
 #work .lab-case .lab-intro h3 {
-  grid-area:auto; padding:0; margin:0 0 0 -.03em;
-  font:400 clamp(38px,4.65vw,92px)/1.01 var(--serif); letter-spacing:-.052em;
-  text-wrap:balance;
+  grid-area:auto; padding:0; margin:0 0 0 -.03em; max-width:15ch;
+  font:400 clamp(41px,4.5vw,88px)/1.01 var(--serif); letter-spacing:-.05em; text-wrap:balance
 }
-.lab-intro p {font-size:clamp(17px,1.48vw,26px); line-height:1.38; letter-spacing:-.035em; text-wrap:pretty}
-.lab-plate {position:relative; isolation:isolate; max-width:1700px; margin:auto}
-.lab-drawing {display:block; width:50%; margin:auto; cursor:zoom-in; position:relative}
-.lab-drawing img {display:block; width:100%; height:auto; mix-blend-mode:multiply}
-.lab-plate {background:var(--paper)}
-:root[data-theme=dark] .lab-drawing img {filter:invert(1) hue-rotate(180deg); mix-blend-mode:screen}
-.lab-plate ol {margin:0; padding:0; list-style:none}
-.lab-note,.lab-drawing span {position:absolute; top:var(--level)}
-.lab-note:nth-child(1),.lab-drawing span:nth-of-type(1) {--level:16%; --arm:34%}
-.lab-note:nth-child(2),.lab-drawing span:nth-of-type(2) {--level:40%; --arm:43%}
-.lab-note:nth-child(3),.lab-drawing span:nth-of-type(3) {--level:60%; --arm:33%}
-.lab-note:nth-child(4),.lab-drawing span:nth-of-type(4) {--level:82%; --arm:30%}
-.lab-note {width:29.5%; margin-top:-.94em; font-size:clamp(15px,1.18vw,21px)}
-.lab-note:nth-child(odd) {left:0}
-.lab-note:nth-child(even) {right:0}
-.lab-note::before,.lab-note::after {content:""; position:absolute; top:.94em; pointer-events:none}
-.lab-note::before {width:var(--arm); height:1px; background:var(--secondary)}
-.lab-note::after {background:var(--mark); width:7px; height:7px; border-radius:50%; margin-top:-3px}
-.lab-note:nth-child(odd)::before {left:101%}
-.lab-note:nth-child(odd)::after {left:calc(101% + var(--arm) - 3px)}
-.lab-note:nth-child(even)::before {right:101%}
-.lab-note:nth-child(even)::after {right:calc(101% + var(--arm) - 3px)}
-.lab-note h4 {
-  margin:0 0 .35em; display:flex; gap:.65em; align-items:baseline; color:var(--ink);
-  font:400 clamp(24px,2.2vw,44px)/1.08 var(--serif); letter-spacing:-.038em;
+.lab-summary,.lab-work {
+  font-size:clamp(16px,1.33vw,24px); line-height:1.42; letter-spacing:-.025em; text-wrap:pretty;
 }
-.lab-note h4 span,.lab-drawing span {color:var(--mark); font:400 clamp(12px,1vw,17px)/1 var(--mono); letter-spacing:0}
-.lab-note p {max-width:35ch; letter-spacing:-.015em; line-height:1.43; text-wrap:pretty}
-.lab-drawing span {display:none}
-@media (min-width:981px) and (max-width:1250px) {.lab-case {padding-bottom:54px}}
-@media (max-width:980px) {
-  .lab-intro {display:block; margin-bottom:24px}
-  #work .lab-case .lab-intro h3 {font-size:clamp(36px,8vw,56px); margin-bottom:14px}
-  .lab-intro p {max-width:60ch}
-  .lab-drawing {width:min(100%,480px)}
-  .lab-drawing span {display:block; margin-top:-.5em; font-size:14px}
-  .lab-drawing span:nth-of-type(odd) {left:3%}
-  .lab-drawing span:nth-of-type(even) {right:3%}
-  .lab-drawing span::before {content:"";position:absolute;top:50%;width:clamp(28px,11vw,54px);height:1px;background:var(--secondary)}
-  .lab-drawing span:nth-of-type(odd)::before {left:145%}
-  .lab-drawing span:nth-of-type(even)::before {right:145%}
-  .lab-note::before,.lab-note::after {display:none}
-  .lab-plate ol {display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:32px}
-  .lab-note {position:static; width:auto; margin:0; font-size:16px}
-  .lab-note p {max-width:48ch}
+.lab-summary p+p {margin-top:.65em}
+.lab-drawing {display:block;cursor:zoom-in;background:#fcfcfa}
+.lab-drawing img {width:100%;height:auto;display:block;max-height:610px;object-fit:contain}
+.lab-plate figcaption {padding:18px 0 0; border-top:1px solid var(--line);font-size:clamp(13px,1vw,17px)}
+.lab-plate dl {display:flex;gap:14px 4%;align-items:baseline;flex-wrap:wrap;color:var(--ink)}
+.lab-plate dl div {display:flex;align-items:center;gap:10px}
+.lab-plate dt {font:500 1.04em/1 var(--mono)}
+.lab-plate dl div:nth-child(even) dt {color:var(--mesh-orange)}
+.lab-plate dl div:nth-child(3) dt {color:var(--mesh-blue)}
+.lab-plate figcaption p {margin-top:14px}
+.lab-case .lab-work {margin-top:clamp(22px,2.45vw,46px);max-width:79ch}
+@media(max-width:940px) {
+  .lab-intro {grid-template-columns:1fr;gap:20px}
+  #work .lab-case .lab-intro h3 {max-width:none;font-size:clamp(37px,6.1vw,57px)}
+  .lab-summary {max-width:70ch}
+  .lab-plate dl {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .lab-plate dt {min-width:44px}
 }
-@media (max-width:600px) {
-  .lab-plate ol {grid-template-columns:1fr}
-  .lab-note h4 {margin-bottom:6px}
-  .lab-note p {padding-left:30px}
+@media(max-width:600px) {
+  .lab-plate dl {grid-template-columns:1fr;gap:10px}
+  .lab-plate figcaption {font-size:14px}
+  .lab-drawing {margin:0 -10px}
 }
 </style>
 </head>
@@ -384,81 +361,101 @@ figure:has(.render-note) + .story p:last-of-type {margin-bottom:24px}
 // Localised fields follow the order English, French, Italian, German.
 const portfolio = {
   "lab": {
+    "category": [
+      "Home Lab / Personal projects",
+      "Home Lab / Projets personnels",
+      "Home Lab / Progetti personali",
+      "Home Lab / Persönliche Projekte"
+    ],
     "title": [
-      "From server to model",
-      "Du serveur à la maquette",
-      "Dal server al modello",
-      "Vom Server zum Modell"
+      "Three sites, one private network",
+      "Trois sites, un seul réseau privé",
+      "Tre sedi, una sola rete privata",
+      "Drei Standorte, ein privates Netzwerk"
     ],
     "intro": [
-      "I run microservices for my personal projects on several Proxmox servers. My lab includes nearly 50 virtual machines and LXC containers.",
-      "J’héberge les microservices de mes projets personnels sur plusieurs serveurs Proxmox. Mon labo compte près de 50 machines virtuelles et conteneurs LXC.",
-      "Per i miei progetti personali gestisco microservizi su più server Proxmox. In tutto, quasi 50 ambienti tra macchine virtuali e container LXC.",
-      "Für meine privaten Projekte betreibe ich Microservices auf mehreren Proxmox-Servern. Mein Labor umfasst knapp 50 virtuelle Maschinen und LXC-Container."
+      "I run microservices for my personal projects across five Proxmox VE hosts. Together, they support nearly 50 virtual machines and Linux containers.",
+      "Pour mes projets personnels, j’héberge des microservices sur cinq hôtes Proxmox VE. Ils accueillent au total près de 50 machines virtuelles et conteneurs Linux.",
+      "Per i miei progetti personali gestisco microservizi su cinque server Proxmox VE. Insieme ospitano quasi 50 ambienti tra macchine virtuali e container Linux.",
+      "Für meine persönlichen Projekte betreibe ich Microservices auf fünf Proxmox-VE-Hosts. Zusammen beherbergen sie knapp 50 virtuelle Maschinen und Linux-Container."
+    ],
+    "network": [
+      "Tailscale lets me reach services at all three sites from any authorised device. Two Proxmox Backup Servers synchronise backups in both directions.",
+      "Avec Tailscale, je peux accéder aux services des trois sites depuis tout appareil autorisé. Deux serveurs Proxmox Backup Server synchronisent leurs sauvegardes dans les deux sens.",
+      "Con Tailscale accedo ai servizi delle tre sedi da qualsiasi dispositivo autorizzato. I due Proxmox Backup Server sincronizzano i backup in entrambe le direzioni.",
+      "Über Tailscale kann ich von jedem autorisierten Gerät aus auf die Dienste an allen drei Standorten zugreifen. Zwei Proxmox Backup Server synchronisieren ihre Sicherungen in beide Richtungen."
+    ],
+    "work": [
+      "I use the lab to automate data collection with Python and APIs, experiment with local language models and develop IFSee, a prototype that checks which Revit properties carry over into an IFC file.",
+      "Dans mon laboratoire, j’automatise la collecte de données avec Python et des API, je teste des modèles de langage en local et je développe IFSee. Ce prototype vérifie quelles propriétés de Revit sont conservées lors de l’export IFC.",
+      "Uso il laboratorio per automatizzare la raccolta di dati con Python e API, sperimentare con modelli linguistici locali e sviluppare IFSee, un prototipo che verifica quali proprietà di Revit vengono trasferite nel file IFC.",
+      "In meinem Home Lab automatisiere ich die Datenerfassung mit Python und APIs, teste lokale Sprachmodelle und entwickle IFSee. Dieser Prototyp prüft, welche Revit-Eigenschaften beim IFC-Export erhalten bleiben."
+    ],
+    "key": [
+      "Diagram key",
+      "Légende",
+      "Legenda",
+      "Legende"
+    ],
+    "pve": [
+      "Virtualisation host",
+      "Hôte de virtualisation",
+      "Server di virtualizzazione",
+      "Virtualisierungshost"
+    ],
+    "pbs": [
+      "Backup server",
+      "Serveur de sauvegarde",
+      "Server di backup",
+      "Backup-Server"
+    ],
+    "links": [
+      "Tailscale connections",
+      "Connexions Tailscale",
+      "Connessioni Tailscale",
+      "Tailscale-Verbindungen"
+    ],
+    "arrows": [
+      "Two-way backup sync",
+      "Synchronisation bidirectionnelle des sauvegardes",
+      "Sincronizzazione bidirezionale dei backup",
+      "Bidirektionaler Backup-Abgleich"
+    ],
+    "caption": [
+      "The layout is illustrative. Site names and device labels are anonymised.",
+      "Schéma de principe. Les noms des sites et des appareils sont anonymisés.",
+      "Schema illustrativo. I nomi delle sedi e dei dispositivi sono anonimizzati.",
+      "Schematische Darstellung. Die Bezeichnungen der Standorte und Geräte sind anonymisiert."
+    ],
+    "site": [
+      "Site",
+      "Site",
+      "Sede",
+      "Standort"
+    ],
+    "access": [
+      "Any-to-any access",
+      "Accès entre les trois sites",
+      "Accesso tra le tre sedi",
+      "Zugriff zwischen allen Standorten"
+    ],
+    "sync": [
+      "PBS sync",
+      "Synchro PBS",
+      "Sincronizzazione PBS",
+      "PBS-Abgleich"
     ],
     "alt": [
-      "Exploded view of a building model, graphics card, computer and storage server",
-      "Vue éclatée d’une maquette, d’une carte graphique, d’un ordinateur et d’un serveur de stockage",
-      "Esploso assonometrico di un modello di edificio, una scheda grafica, un computer e un server di archiviazione",
-      "Explosionszeichnung mit Gebäudemodell, Grafikkarte, Rechner und Speicherserver"
+      "Three sites connected by Tailscale. Sites A and B each show two PVE hosts and one PBS server. Site C shows one PVE host. Arrows indicate two-way sync between the PBS servers.",
+      "Trois sites reliés par Tailscale. Les sites A et B comptent chacun deux hôtes PVE et un serveur PBS. Le site C compte un hôte PVE. Les flèches indiquent la synchronisation dans les deux sens entre les serveurs PBS.",
+      "Tre sedi collegate tramite Tailscale. Le sedi A e B hanno ciascuna due host PVE e un server PBS. La sede C ha un host PVE. Le frecce indicano la sincronizzazione bidirezionale tra i due server PBS.",
+      "Drei über Tailscale verbundene Standorte. A und B zeigen jeweils zwei PVE-Hosts und einen PBS-Server. C zeigt einen PVE-Host. Die Pfeile stehen für die Synchronisation der PBS-Server in beide Richtungen."
     ],
-    "notes": [
-      {
-        "name": [
-          "IFC checks",
-          "Contrôle IFC",
-          "Verifica IFC",
-          "IFC-Prüfung"
-        ],
-        "body": [
-          "With IFSee, my prototype, I check which Revit properties make it into the exported IFC file.",
-          "Mon prototype IFSee me permet de vérifier quelles propriétés de Revit se retrouvent dans le fichier IFC.",
-          "Ho sviluppato IFSee, un prototipo per controllare quali dati passano da Revit al file IFC.",
-          "Mit meinem Prototyp IFSee prüfe ich, welche Revit-Eigenschaften beim IFC-Export erhalten bleiben."
-        ]
-      },
-      {
-        "name": [
-          "Local AI",
-          "IA locale",
-          "IA in locale",
-          "Lokale KI"
-        ],
-        "body": [
-          "I’m testing how to run small language models on a local GPU.",
-          "Je teste de petits modèles de langage sur ma propre carte graphique.",
-          "Studio come eseguire piccoli modelli linguistici sulla scheda grafica del laboratorio.",
-          "Ich teste kleine Sprachmodelle auf der eigenen Grafikkarte."
-        ]
-      },
-      {
-        "name": [
-          "Data and automation",
-          "Données et automatisation",
-          "Dati e automazione",
-          "Daten und Automatisierung"
-        ],
-        "body": [
-          "I use Python to query APIs and SQLite to compare data from different sources.",
-          "J’interroge des API avec Python et je compare les données de plusieurs sources dans SQLite.",
-          "Uso Python per interrogare le API e SQLite per confrontare dati di fonti diverse.",
-          "Mit Python frage ich APIs ab. In SQLite vergleiche ich Daten aus verschiedenen Quellen."
-        ]
-      },
-      {
-        "name": [
-          "Storage and recovery",
-          "Sauvegarde et restauration",
-          "Backup e ripristino",
-          "Datensicherung"
-        ],
-        "body": [
-          "I mirror disks with ZFS and keep incremental backups on separate servers for recovery.",
-          "J’utilise des disques en miroir avec ZFS et je conserve des sauvegardes incrémentales sur des serveurs dédiés.",
-          "Uso dischi in mirroring con ZFS e conservo backup incrementali su server separati.",
-          "Ich spiegle Festplatten mit ZFS und speichere inkrementelle Sicherungen auf separaten Servern."
-        ]
-      }
+    "enlarge": [
+      "Open full-size diagram",
+      "Agrandir le schéma",
+      "Apri lo schema a piena risoluzione",
+      "Diagramm vergrössern"
     ]
   },
   "words": {
@@ -2351,24 +2348,27 @@ function createPage(data, lang, cv) {
     </article>`
   }
   function labSection() {
-    const {title,intro,alt,notes} = data.lab
-    const image = 'img/home-lab-axon.webp'
-    const annotations = notes.map((note,i) => `
-      <li class="lab-note">
-        <h4><span aria-hidden="true">${num(i+1)}</span>${txt(note.name)}</h4>
-        <p>${txt(note.body)}</p>
-      </li>`).join('')
+    const lab = key => txt(data.lab[key])
+    const image = `img/home-lab-mesh-${lang}.svg`
     return `<div class="lab-intro">
-        <h3>${txt(title)}</h3>
-        <p>${txt(intro)}</p>
+        <div><p class="lab-category">${lab('category')}</p><h3>${lab('title')}</h3></div>
+        <div class="lab-summary"><p>${lab('intro')}</p><p>${lab('network')}</p></div>
       </div>
       <figure class="lab-plate">
-        <a href="${image}" class="lab-drawing" target="_blank" rel="noopener">
-          <img src="${image}" width="1254" height="1254" alt="${txt(alt)}" decoding="async">
-          ${notes.map((_,i)=>`<span aria-hidden="true">${num(i+1)}</span>`).join('')}
+        <a class="lab-drawing" href="${image}" target="_blank" rel="noopener" title="${lab('enlarge')}">
+          <img src="${image}" width="1600" height="570" alt="${lab('alt')}" decoding="async">
         </a>
-        <figcaption><ol>${annotations}</ol></figcaption>
-      </figure>`
+        <figcaption>
+          <dl aria-label="${lab('key')}">
+            <div><dt>PVE</dt><dd>${lab('pve')}</dd></div>
+            <div><dt>PBS</dt><dd>${lab('pbs')}</dd></div>
+            <div><dt><svg width="44" height="14" viewBox="0 0 44 14" aria-hidden="true"><path d="M4 7H40 M1 7a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M37 7a3 3 0 1 0 6 0a3 3 0 1 0-6 0" fill="var(--paper)" stroke="currentColor" stroke-width="1.8"/></svg></dt><dd>${lab('links')}</dd></div>
+            <div><dt><svg width="44" height="14" viewBox="0 0 44 14" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 7H42" stroke-dasharray="4 2"/><path d="M8 2L2 7l6 5m28-10 6 5-6 5"/></g></svg></dt><dd>${lab('arrows')}</dd></div>
+          </dl>
+          <p>${lab('caption')}</p>
+        </figcaption>
+      </figure>
+      <p class="lab-work">${lab('work')}</p>`
   }
   function work() {
     return `<section id="work" data-mode="extended" data-section="professional">${sectionHeading('work',collection('professional').length,'extended')}

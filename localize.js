@@ -92,24 +92,27 @@ function createPage(data, lang, cv) {
     </article>`
   }
   function labSection() {
-    const {title,intro,alt,notes} = data.lab
-    const image = 'img/home-lab-axon.webp'
-    const annotations = notes.map((note,i) => `
-      <li class="lab-note">
-        <h4><span aria-hidden="true">${num(i+1)}</span>${txt(note.name)}</h4>
-        <p>${txt(note.body)}</p>
-      </li>`).join('')
+    const lab = key => txt(data.lab[key])
+    const image = `img/home-lab-mesh-${lang}.svg`
     return `<div class="lab-intro">
-        <h3>${txt(title)}</h3>
-        <p>${txt(intro)}</p>
+        <div><p class="lab-category">${lab('category')}</p><h3>${lab('title')}</h3></div>
+        <div class="lab-summary"><p>${lab('intro')}</p><p>${lab('network')}</p></div>
       </div>
       <figure class="lab-plate">
-        <a href="${image}" class="lab-drawing" target="_blank" rel="noopener">
-          <img src="${image}" width="1254" height="1254" alt="${txt(alt)}" decoding="async">
-          ${notes.map((_,i)=>`<span aria-hidden="true">${num(i+1)}</span>`).join('')}
+        <a class="lab-drawing" href="${image}" target="_blank" rel="noopener" title="${lab('enlarge')}">
+          <img src="${image}" width="1600" height="570" alt="${lab('alt')}" decoding="async">
         </a>
-        <figcaption><ol>${annotations}</ol></figcaption>
-      </figure>`
+        <figcaption>
+          <dl aria-label="${lab('key')}">
+            <div><dt>PVE</dt><dd>${lab('pve')}</dd></div>
+            <div><dt>PBS</dt><dd>${lab('pbs')}</dd></div>
+            <div><dt><svg width="44" height="14" viewBox="0 0 44 14" aria-hidden="true"><path d="M4 7H40 M1 7a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M37 7a3 3 0 1 0 6 0a3 3 0 1 0-6 0" fill="var(--paper)" stroke="currentColor" stroke-width="1.8"/></svg></dt><dd>${lab('links')}</dd></div>
+            <div><dt><svg width="44" height="14" viewBox="0 0 44 14" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 7H42" stroke-dasharray="4 2"/><path d="M8 2L2 7l6 5m28-10 6 5-6 5"/></g></svg></dt><dd>${lab('arrows')}</dd></div>
+          </dl>
+          <p>${lab('caption')}</p>
+        </figcaption>
+      </figure>
+      <p class="lab-work">${lab('work')}</p>`
   }
   function work() {
     return `<section id="work" data-mode="extended" data-section="professional">${sectionHeading('work',collection('professional').length,'extended')}
