@@ -1392,6 +1392,16 @@ const portfolio = {
             "Facciata residenziale e terrazze verdi",
             "Wohnfassade und begrünte Terrassen"
           ]
+        },
+        {
+          "file": "cusco-dusk.webp",
+          "credit": "Pierluigi Ciullo",
+          "caption": [
+            "Street view of the plaza at dusk",
+            "La place vue depuis la rue au crépuscule",
+            "La piazza vista dalla strada al crepuscolo",
+            "Blick von der Strasse auf den Platz in der Abenddämmerung"
+          ]
         }
       ]
     },
