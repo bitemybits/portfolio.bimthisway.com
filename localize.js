@@ -91,12 +91,67 @@ function createPage(data, lang, cv) {
       <p class="summary">${txt(p.summary)}</p>
     </article>`
   }
+  // Exploded views show the software layers, independent of the physical inventory.
+  function labDiagram(vm) {
+    const pieces = []
+    const point = (u,v,z) => [168+u-v, (137+(u+v)*.31-z).toFixed(2)]
+    const points = coords => coords.map(p=>point(...p)).join(' ')
+    function segment(p,q,stroke,width,dashed=false) {
+      pieces.push(`<polyline points="${points([p,q])}" stroke="${stroke}" stroke-width="${width}"${dashed?' stroke-dasharray="3 3"':''}/>`)
+    }
+    function slab(a,b,y,Y,z,Z,[top,left,right]) {
+      const face = (ps,color) => pieces.push(`<polygon points="${points(ps)}" fill="${color}" stroke="#262722" stroke-width="1.1" stroke-linejoin="round"/>`)
+      face([[a,Y,Z],[b,Y,Z],[b,Y,z],[a,Y,z]],left)
+      face([[b,y,Z],[b,Y,Z],[b,Y,z],[b,y,z]],right)
+      face([[a,y,Z],[b,y,Z],[b,Y,Z],[a,Y,Z]],top)
+    }
+    const pale = ['#fff','#e4e5df','#bfc2bb']
+    const starts = [8,116,224]
+    const guides = (bottom,top) => {
+      for (const a of starts) for (const u of [a,a+98]) for (const v of [9,121])
+        segment([u,v,bottom],[u,v,top],'#64675e',.8,true)
+    }
+    slab(0,330,0,130,0,19,['#e0e1dd','#8e918a','#5f625c'])
+    for (let j=8;j<329;j+=4) segment([j,130,3],[j,130,16],'#393b36',.7)
+    for (let j=10;j<120;j+=6) segment([330,j,4],[330,j,14],'#e8ebe5',.85)
+    guides(19,42)
+    const h = vm ? 69 : 59
+    if (!vm) slab(8,322,9,121,42,h,pale)
+    for (const a of starts) {
+      if (vm) slab(a,a+98,9,121,42,h,pale)
+      for (const z of [h-5,h-10]) segment([a+6,121,z],[a+92,121,z],'#7e807a',.7)
+    }
+    guides(h,96)
+    for (const a of starts) {
+      slab(a,a+98,9,121,96,119,['#ff9471','#ee5a30','#bd391c'])
+      for (let j=10;j<92;j+=6) segment([a+j,15,119],[a+j,115,119],'#c74624',.7)
+      for (const j of [12,19,26]) segment([a+j,121,104],[a+j,121,111],'#522616',1.6)
+    }
+    const labels = [['apps',322,9,108],[vm?'os':'kernel',322,9,53],['host',330,0,10]]
+    for (const [key,u,v,z] of labels) {
+      const [x,y] = point(u,v,z)
+      const label = txt(data.lab[key])
+      pieces.push(`<path d="M${x} ${y} H528" stroke="#4c4c45" stroke-width=".9"/><circle cx="${x}" cy="${y}" r="2.6" fill="#22231f"/><text x="536" y="${Number(y)+5}" font-size="${label.length>16?12:15}" font-family="Inter,Arial,sans-serif" fill="#33342e">${label}</text>`)
+    }
+    return `<svg viewBox="0 0 680 300" aria-hidden="true">${pieces.join('')}</svg>`
+  }
+  function labSection() {
+    const copy = key => txt(data.lab[key])
+    const figure = key => `<figure>${labDiagram(key==='vm')}<figcaption>
+      <h4><span class="lc-code">${key.toUpperCase()}</span>${copy(key)}</h4>
+      <p>${copy(key+'Text')}</p></figcaption></figure>`
+    return `<div class="lc-lead"><h3>${copy('title')}</h3><p>${copy('intro')}</p></div>
+      <div class="lc-sketches">${figure('vm')}${figure('lxc')}</div>
+      <div class="lc-close"><div><p class="lc-note">${copy('management')}</p>
+        <h4>${copy('example')}</h4></div><p>${copy('exampleText')}</p></div>`
+  }
   function work() {
     return `<section id="work" data-mode="extended" data-section="professional">${sectionHeading('work',collection('professional').length,'extended')}
       <div id="project-results">
       <p class="render-note">${t('personalRenders')}</p>
       <div class="columns" aria-hidden="true"><span>№</span><span>${t('project')}</span><span>${t('placeAndYears')}</span><span>${t('job')}</span><span>${t('projectSource')}</span></div>
       <div class="projects">${categories.map(key=>collection(key).map(entry).join('\n')).join('\n')}</div>
+      <div class="lab-case" hidden></div>
       <p class="empty-projects" role="status" hidden>${t('emptyProjects')}</p>
       </div>
     </section>`
@@ -199,6 +254,6 @@ function createPage(data, lang, cv) {
       </div>
     </div>`
   }
-  return {render, projectDetail, local, num, categoryOf, categories, collection, title:'Pierluigi Ciullo — '+(cv?local(data.words.cvTitle)+' · ':'')+local(data.words.role), description:local(data.words[cv?'profile':'intro'])}
+  return {render, labSection, projectDetail, local, num, categoryOf, categories, collection, title:'Pierluigi Ciullo — '+(cv?local(data.words.cvTitle)+' · ':'')+local(data.words.role), description:local(data.words[cv?'profile':'intro'])}
 }
 if (typeof module !== 'undefined') module.exports = createPage

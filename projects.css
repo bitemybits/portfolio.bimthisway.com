@@ -71,3 +71,21 @@ figure:has(.render-note) + .story p:last-of-type {margin-bottom:24px}
   #work .switcher button {font-size:11px}
 }
 @media print {#work :is(.project-tabs,.previews) {display:none}}
+
+.lab-case{--lc-rule:var(--line,#cdcec8);--lc-text:var(--secondary,#555650);font:400 clamp(16px,1.2vw,22px)/1.47 Inter,Arial,sans-serif;letter-spacing:-.021em;padding:clamp(24px,3.3vw,60px) 0;border-bottom:1px solid var(--lc-rule)}
+.lab-case *{box-sizing:border-box}
+.lab-case :is(h3,h4,p,figure){margin:0}
+.lab-case .lc-lead,.lab-case .lc-sketches,.lab-case .lc-close{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,58px)}
+.lab-case .lc-lead{align-items:center}
+#work .lab-case .lc-lead h3,.lab-case h4{font:400 clamp(44px,5.05vw,98px)/1.02 var(--serif,"Times New Roman",serif);grid-area:auto;padding:0;letter-spacing:-.05em;overflow-wrap:anywhere}
+.lab-case h4{font-size:clamp(29px,2.6vw,53px);letter-spacing:-.04em}
+.lab-case .lc-lead p{font-size:1.13em;letter-spacing:-.035em;max-width:57ch}
+.lab-case .lc-sketches{margin:clamp(26px,3vw,52px) 0}
+.lab-case svg{display:block;width:100%;height:auto;background:#f1f1ed}
+.lab-case figcaption{padding-top:1em}
+.lab-case figcaption p{margin-top:.55em;color:var(--lc-text);max-width:60ch}
+.lab-case .lc-code{font:400 .5em/1.4 var(--mono,monospace);color:var(--mark,#bc3718);letter-spacing:0;vertical-align:middle;margin-right:1.1em}
+.lab-case .lc-close{padding-top:1.5em;border-top:1px solid var(--lc-rule)}
+.lab-case .lc-note{color:var(--lc-text);font-size:.84em;margin:0 0 .6em}
+.lab-case .lc-close p{max-width:62ch}
+@media(max-width:800px){.lab-case .lc-lead,.lab-case .lc-sketches,.lab-case .lc-close{grid-template-columns:minmax(0,1fr);gap:18px}.lab-case .lc-sketches{gap:30px}#work .lab-case .lc-lead h3{font-size:clamp(36px,9vw,60px)}.lab-case .lc-lead p{font-size:1em}.lab-case h4{font-size:clamp(26px,6.6vw,38px)}}

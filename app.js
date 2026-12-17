@@ -103,13 +103,16 @@
     active = category!=='professional' ? page.collection(category) :
       key==='all' ? professional : professional.filter(p=>countries[key].includes(p.id))
     const count = active.length
-    $('#work h2 sup').textContent = page.num(count)
+    const lab = work.querySelector('.lab-case')
+    lab.hidden = category !== 'home-lab'
+    if (!lab.hidden && !lab.firstElementChild) lab.innerHTML = page.labSection()
+    $('#work h2 sup').textContent = page.num(lab.hidden ? count : count + 1)
     work.dataset.section = category
     filter.hidden = category!=='professional'
     work.querySelector('.switcher').hidden = !count
     work.querySelector('.columns').hidden = !count
     work.querySelector('.projects').hidden = !count
-    work.querySelector('.empty-projects').hidden = !!count
+    work.querySelector('.empty-projects').hidden = !!count || !lab.hidden
     const columns = work.querySelector('.columns').children
     columns[2].textContent = page.local(portfolio.words[category==='personal'?'place':'placeAndYears'])
     columns[3].textContent = page.local(portfolio.words[category==='personal'?'personalType':'job'])

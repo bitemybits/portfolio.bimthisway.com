@@ -1,5 +1,85 @@
 // Localised fields follow the order English, French, Italian, German.
 const portfolio = {
+  "lab": {
+    "title": [
+      "Virtual infrastructure",
+      "Infrastructure virtuelle",
+      "Infrastruttura virtuale",
+      "Virtuelle Infrastruktur"
+    ],
+    "intro": [
+      "I manage nearly 50 workloads across several servers in my home lab. About three quarters are Linux containers. The rest are virtual machines.",
+      "Je gère près de 50 environnements sur plusieurs serveurs dans mon laboratoire personnel. Environ trois quarts sont des conteneurs Linux et le reste, des machines virtuelles.",
+      "Nel mio laboratorio personale gestisco quasi 50 ambienti su più server. Circa tre quarti sono container Linux, gli altri sono macchine virtuali.",
+      "In meinem privaten IT-Labor verwalte ich knapp 50 Systeme auf mehreren Servern. Etwa drei Viertel davon sind Linux-Container, die übrigen sind virtuelle Maschinen."
+    ],
+    "vm": [
+      "Virtual machines",
+      "Machines virtuelles",
+      "Macchine virtuali",
+      "Virtuelle Maschinen"
+    ],
+    "vmText": [
+      "I use VMs for desktop environments and home automation. Each machine runs its own operating system.",
+      "J’utilise des machines virtuelles pour les postes de travail et la domotique. Chacune dispose de son propre système d’exploitation.",
+      "Uso le VM per gli ambienti desktop e la domotica. Ogni macchina ha il proprio sistema operativo.",
+      "Für Desktop-Systeme und Hausautomation nutze ich virtuelle Maschinen. Jede hat ihr eigenes Betriebssystem."
+    ],
+    "lxc": [
+      "Linux containers",
+      "Conteneurs Linux",
+      "Container Linux",
+      "Linux-Container"
+    ],
+    "lxcText": [
+      "I use lightweight LXC containers to host web applications and databases, and to test data workflows in notebooks. They share the host’s Linux kernel.",
+      "J’utilise des conteneurs LXC pour héberger des applications web et des bases de données et tester des flux de données dans des notebooks. Ils partagent le noyau Linux du serveur.",
+      "Uso i container LXC per ospitare applicazioni web e database e per testare flussi di dati nei notebook. Condividono il kernel Linux del server.",
+      "In LXC-Containern betreibe ich Webanwendungen und Datenbanken und teste Datenabläufe in Notebooks. Die Container teilen sich den Linux-Kernel des Servers."
+    ],
+    "example": [
+      "One ID, two records",
+      "Un identifiant, deux objets",
+      "Un ID, due elementi",
+      "Eine ID, zwei Einträge"
+    ],
+    "exampleText": [
+      "I track each workload’s host, status and assigned resources. Local IDs can repeat, so I pair each ID with its source environment. In BIM, I use the same approach to identify an element by its model and element ID.",
+      "Pour chaque machine ou conteneur, je relève le serveur hôte, l’état et les ressources allouées. Un identifiant local peut apparaître plusieurs fois. Je l’associe donc à son environnement d’origine, comme j’associe un élément BIM à sa maquette.",
+      "Per ogni macchina o container registro il server, lo stato e le risorse assegnate. Gli ID locali possono ripetersi, quindi associo ogni ID al suo ambiente di origine. Nel BIM applico lo stesso principio associando ogni elemento al suo modello.",
+      "Für jede VM und jeden Container erfasse ich Host, Status und zugewiesene Ressourcen. Da lokale IDs mehrfach vorkommen können, verknüpfe ich sie mit ihrer Umgebung. Im BIM ordne ich auf dieselbe Weise jede Element-ID ihrem Modell zu."
+    ],
+    "apps": [
+      "Applications",
+      "Applications",
+      "Applicazioni",
+      "Anwendungen"
+    ],
+    "os": [
+      "Separate OS",
+      "OS distincts",
+      "Sistemi distinti",
+      "Eigene Systeme"
+    ],
+    "kernel": [
+      "Shared kernel",
+      "Noyau commun",
+      "Kernel comune",
+      "Gemeinsamer Kernel"
+    ],
+    "host": [
+      "Host",
+      "Hôte",
+      "Server",
+      "Host"
+    ],
+    "management": [
+      "Information management",
+      "Gestion de l’information",
+      "Gestione delle informazioni",
+      "Informationsmanagement"
+    ]
+  },
   "words": {
     "language": [
       "Language",

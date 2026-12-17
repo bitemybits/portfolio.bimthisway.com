@@ -8,6 +8,11 @@ for (const job of data.jobs) for (const link of job.links) assert(unique.has(lin
 for (const lang of ['en','fr','it','de']) {
   const page = createPage(data, lang, false)
   const cv = createPage(data, lang, true)
+  const lab = page.labSection()
+  assert(lab.includes(page.local(data.lab.title)) && lab.includes(page.local(data.lab.exampleText)))
+  assert.equal((lab.match(/<svg /g)||[]).length,2)
+  assert(!/undefined|NaN|\[object Object\]/.test(lab))
+  assert(!cv.render().includes('class="lab-case"'))
   const html = page.render()
   const resume = cv.render()
   assert.equal((html.match(/<article /g)||[]).length,data.projects.length)
