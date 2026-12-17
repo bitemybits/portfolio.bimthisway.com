@@ -49,7 +49,7 @@ function createPage(data, lang, cv) {
   const sourceLink = (p,label=p.source?.[0]) => p.source ? external(p.source[1],label,`${txt(p.name)} · ${t('projectPage')} · ${p.source[0]}`) : ''
   function entry(p,i) {
     const slide = p.slides[0]
-    const size = ['wide','narrow','narrow','wide','wide','narrow','half','half','third','third','third'][i] || 'half'
+    const size = ['wide','narrow','wide','narrow','narrow','wide','half','half','third','third','third'][i] || 'half'
     return `<article class="entry ${size}" id="item-${p.id}">
         <span class="photo"><img src="img/${slide.file}" alt="${txt(p.name)} · ${txt(slide.caption)}" ${i===0?'fetchpriority="high"':i>1?'loading="lazy"':''} decoding="async"></span>
         <span class="number">${num(i+1)}</span>
@@ -136,7 +136,7 @@ function createPage(data, lang, cv) {
       ${work()}
       <section id="automation"><h2>${t('spotlight')}</h2><div><h3>${t('caseTitle')}</h3><p>${t('caseText')}</p></div></section>
       ${career()}
-      <section id="about"><h2>${t('about')}</h2><div><p>${t('bio1')}</p><p>${t('bio2')}</p></div>${background()}</section>`}
+      <section id="about"><h2>${t('about')}</h2><div><p>${t('bio1')}</p><p>${t('bio2')}</p><p>${t('bio3')}</p><p>${t('bio4')}</p></div>${background()}</section>`}
     </main>
     ${footer()}${cv?'':'<dialog aria-labelledby="project-name"></dialog>'}`
   }

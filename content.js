@@ -14,10 +14,10 @@ const portfolio = {
       "Dunkelmodus"
     ],
     "city": [
-      "Morges, Switzerland",
-      "Morges, Suisse",
-      "Morges, Svizzera",
-      "Morges, Schweiz"
+      "Switzerland",
+      "Suisse",
+      "Svizzera",
+      "Schweiz"
     ],
     "exp": [
       "Experience",
@@ -56,10 +56,10 @@ const portfolio = {
       "Drucken / Als PDF speichern"
     ],
     "role": [
-      "Architect & BIM Digital Solutions Specialist",
-      "Architecte et spécialiste des solutions numériques BIM",
-      "Architetto e specialista in soluzioni digitali per il BIM",
-      "Architekt & Spezialist für digitale BIM-Lösungen"
+      "Architect · BIM Coordination & Automation",
+      "Architecte · Coordination BIM et automatisation",
+      "Architetto · Coordinamento BIM e automazione",
+      "Architekt · BIM-Koordination & Automatisierung"
     ],
     "view": [
       "View project",
@@ -98,16 +98,16 @@ const portfolio = {
       "Bild anzeigen"
     ],
     "bio1": [
-      "I studied architecture at Politecnico di Torino. After detailing buildings in Italy and the Netherlands and modelling precast concrete in Belgium, I joined the design systems team at Foster + Partners in London.",
-      "J’ai étudié l’architecture au Politecnico di Torino. Après avoir dessiné des détails de construction en Italie et aux Pays-Bas, puis modélisé des structures en béton préfabriqué en Belgique, j’ai rejoint l’équipe Design Systems de Foster + Partners à Londres.",
-      "Ho studiato architettura al Politecnico di Torino. Dopo aver lavorato sui dettagli costruttivi in Italia e nei Paesi Bassi e sulla modellazione di strutture prefabbricate in calcestruzzo in Belgio, sono entrato nel gruppo Design Systems di Foster + Partners a Londra.",
-      "Ich habe am Politecnico di Torino Architektur studiert. In Italien und den Niederlanden arbeitete ich in der Detailplanung, in Belgien modellierte ich Betonfertigteile. Danach wechselte ich ins Team für Design Systems bei Foster + Partners in London."
+      "I’m an architect with over a decade of international experience in architectural design, structural detailing, BIM coordination and BIM management.",
+      "Je suis architecte et j’ai plus de dix ans d’expérience à l’international en conception architecturale, en dessin de détails de structure ainsi qu’en coordination et gestion BIM.",
+      "Sono un architetto con oltre dieci anni di esperienza internazionale nella progettazione architettonica, nel disegno di dettagli strutturali, nel coordinamento e nella gestione BIM.",
+      "Als Architekt habe ich über zehn Jahre internationale Erfahrung im Entwurf, in der Detailplanung von Tragwerken sowie in der BIM-Koordination und im BIM-Management."
     ],
     "bio2": [
-      "Based in Switzerland, I work with architects, engineers and IT teams. Sometimes a shared modelling rule is enough. When a task comes back with every revision, I write a Python or Dynamo tool. My job is to help teams define what goes into a model, check what comes out, and make both tasks easier to repeat.",
-      "En Suisse, je travaille avec des architectes, des ingénieurs et des équipes informatiques. Parfois, une règle de modélisation commune suffit. Quand une tâche revient à chaque révision, je développe un outil avec Python ou Dynamo. J’aide les équipes à définir les données à saisir dans la maquette, à vérifier celles qu’on en extrait et à simplifier ces deux tâches au fil du projet.",
-      "In Svizzera lavoro con architetti, ingegneri e specialisti IT. A volte basta concordare una regola di modellazione. Se la stessa operazione si ripete a ogni revisione, sviluppo uno strumento in Python o Dynamo. Aiuto i progettisti a decidere quali dati inserire nel modello, a verificare quelli che ne ricavano e a semplificare entrambe le operazioni.",
-      "In der Schweiz arbeite ich mit Fachleuten aus Architektur, Ingenieurwesen und IT zusammen. Oft reicht eine gemeinsame Modellierungsregel. Wiederholt sich eine Aufgabe bei jeder Revision, entwickle ich ein Werkzeug mit Python oder Dynamo. Mit dem Planungsteam kläre ich, welche Daten ins Modell gehören und wie wir die Ergebnisse prüfen. Dann vereinfachen wir beide Schritte für die nächsten Revisionen."
+      "My career has taken me from architectural practices in Italy and the Netherlands to precast concrete manufacturing in Belgium, Foster + Partners in London and multidisciplinary projects in Switzerland.",
+      "J’ai travaillé dans des bureaux d’architecture en Italie et aux Pays-Bas, puis dans la préfabrication d’éléments en béton en Belgique. Après Foster + Partners à Londres, j’ai rejoint des équipes pluridisciplinaires en Suisse.",
+      "Ho lavorato in studi di architettura in Italia e nei Paesi Bassi, nel settore dei prefabbricati in calcestruzzo in Belgio e da Foster + Partners a Londra. In Svizzera ho seguito progetti multidisciplinari.",
+      "Mein Weg führte mich von Architekturbüros in Italien und den Niederlanden über die Betonfertigteilproduktion in Belgien zu Foster + Partners in London. In der Schweiz arbeite ich an fachübergreifenden Bauprojekten."
     ],
     "education": [
       "Education",
@@ -158,10 +158,10 @@ const portfolio = {
       "Modellkoordination, Qualitätssicherung und Anlagendaten"
     ],
     "work": [
-      "Selected work",
-      "Projets choisis",
+      "Selected projects",
+      "Sélection de projets",
       "Progetti selezionati",
-      "Projektauswahl"
+      "Ausgewählte Projekte"
     ],
     "extended": [
       "Extended",
@@ -176,10 +176,10 @@ const portfolio = {
       "Liste"
     ],
     "intro": [
-      "I coordinate BIM across design teams and build Revit tools that turn model data into quantity take-offs, tender documents and handover records.",
-      "Je coordonne les maquettes BIM des différentes disciplines et développe des outils Revit pour en tirer les métrés, les dossiers d’appel d’offres et les données à remettre à l’exploitant.",
-      "Coordino il lavoro BIM tra le discipline e sviluppo strumenti per ricavare dai modelli Revit computi metrici, documenti d’appalto e dati per la consegna dell’opera.",
-      "Ich koordiniere Fachmodelle und entwickle Revit-Werkzeuge, mit denen Planungsteams Mengen ermitteln und Unterlagen für die Ausschreibung und die Übergabe an den Betrieb erstellen."
+      "I help architects, engineers and contractors coordinate complex projects. I develop tools that improve model quality, automate repetitive work and make construction data easier to use.",
+      "J’aide les architectes, les ingénieurs et les entreprises de construction à coordonner des projets complexes. Je développe des outils pour améliorer la qualité des maquettes, automatiser les tâches répétitives et faciliter l’exploitation des données du projet.",
+      "Aiuto architetti, ingegneri e imprese di costruzione a coordinare progetti complessi. Sviluppo strumenti per migliorare la qualità dei modelli, automatizzare le attività ripetitive e semplificare l’uso dei dati di progetto.",
+      "Ich unterstütze Architektur- und Ingenieurbüros sowie Bauunternehmen bei der Koordination komplexer Projekte. Ich entwickle Werkzeuge, die die Modellqualität verbessern, wiederkehrende Aufgaben automatisieren und die Arbeit mit Baudaten erleichtern."
     ],
     "office": [
       "Practice",
@@ -248,16 +248,16 @@ const portfolio = {
       "Architekt mit über zehn Jahren Erfahrung in Planung, Tragwerksmodellierung und BIM. Ich koordiniere interdisziplinäre Teams, übersetze die Vorgaben der Bauherrschaft in Prüfregeln für Modelle und entwickle Revit-Werkzeuge mit Dynamo und Python. Für zwölf Hochhäuser in Shenzhen koordinierte ich über 40 Modelle. Am WHO-Hauptsitz in Genf prüfte ich die Anlagendaten vor der Übergabe an den Betrieb."
     ],
     "viewCV": [
-      "View CV",
-      "Voir le CV",
-      "Vedi il CV",
-      "Zum Lebenslauf"
+      "View my CV",
+      "Voir mon CV",
+      "Vedi il mio CV",
+      "Lebenslauf ansehen"
     ],
     "viewLinkedin": [
-      "View LinkedIn",
-      "Profil LinkedIn",
-      "Profilo LinkedIn",
-      "Zum LinkedIn-Profil"
+      "LinkedIn",
+      "LinkedIn",
+      "LinkedIn",
+      "LinkedIn"
     ],
     "spotlight": [
       "Automation",
@@ -278,28 +278,28 @@ const portfolio = {
       "Mit jeder Änderung am Laborgrundriss musste das Planungsteam die Ausstattungslisten und die Ausschreibungsunterlagen nachführen. Bei Laborplaner Tonelli schrieb ich dafür Dynamo-Skripte. Sie aktualisierten Parameter und Bauteillisten in Revit und lasen die Daten für die Ausschreibung aus. Nach jeder Änderung konnte das Team die Skripte erneut ausführen, statt die Werte von Hand zu übertragen."
     ],
     "toolModel": [
-      "BIM & coordination",
-      "BIM et coordination",
-      "BIM e coordinamento",
-      "BIM & Koordination"
+      "BIM & Design Coordination",
+      "BIM et coordination des études",
+      "BIM e coordinamento della progettazione",
+      "BIM- und Planungskoordination"
     ],
     "toolExchange": [
-      "openBIM & collaboration",
-      "openBIM et collaboration",
-      "openBIM e collaborazione",
-      "openBIM & Zusammenarbeit"
+      "Information Management & openBIM",
+      "Gestion de l’information et openBIM",
+      "Gestione informativa e openBIM",
+      "Informationsmanagement & openBIM"
     ],
     "toolCode": [
-      "Automation & data",
-      "Automatisation et données",
-      "Automazione e dati",
-      "Automatisierung & Daten"
+      "Programming & Automation",
+      "Programmation et automatisation",
+      "Programmazione e automazione",
+      "Programmierung & Automatisierung"
     ],
     "toolExplore": [
-      "Currently learning",
-      "En cours d’apprentissage",
-      "In approfondimento",
-      "In Weiterbildung"
+      "Professional Development",
+      "Formation continue",
+      "Aggiornamento professionale",
+      "Weiterbildung"
     ],
     "navWork": [
       "Projects",
@@ -320,19 +320,195 @@ const portfolio = {
       "Projektquelle"
     ],
     "toolIT": [
-      "IT infrastructure",
-      "Infrastructure informatique",
-      "Infrastruttura IT",
-      "IT-Infrastruktur"
+      "Systems & Infrastructure",
+      "Systèmes et infrastructure",
+      "Sistemi e infrastrutture",
+      "Systeme & Infrastruktur"
     ],
     "campus": [
       "Campus extension",
       "Extension du campus",
       "Ampliamento del campus",
       "Campuserweiterung"
+    ],
+    "bio3": [
+      "Today, I focus on BIM coordination, data quality and automation. I enjoy understanding how people work, identifying recurring problems and developing practical solutions with Revit, Dynamo and Python.",
+      "Aujourd’hui, je me concentre sur la coordination BIM, la qualité des données et l’automatisation. J’aime comprendre comment les équipes travaillent, repérer les problèmes récurrents et trouver des solutions concrètes avec Revit, Dynamo et Python.",
+      "Oggi mi occupo di coordinamento BIM, qualità dei dati e automazione. Mi piace capire come lavorano le persone, individuare i problemi ricorrenti e sviluppare soluzioni pratiche con Revit, Dynamo e Python.",
+      "Heute konzentriere ich mich auf BIM-Koordination, Datenqualität und Automatisierung. Mich interessiert, wie Teams arbeiten und wo sie immer wieder auf Schwierigkeiten stossen. Dafür entwickle ich praktische Lösungen mit Revit, Dynamo und Python."
+    ],
+    "bio4": [
+      "Sometimes a shared modelling rule is enough. Sometimes it takes a few lines of code.",
+      "Parfois, une règle de modélisation commune suffit. Parfois, il faut quelques lignes de code.",
+      "A volte basta una regola di modellazione condivisa. Altre volte servono poche righe di codice.",
+      "Manchmal reicht eine gemeinsame Modellierungsregel. Manchmal braucht es ein paar Zeilen Code."
     ]
   },
   "projects": [
+    {
+      "name": "Haymarket Square",
+      "city": [
+        "Edinburgh, United Kingdom",
+        "Édimbourg, Royaume-Uni",
+        "Edimburgo, Regno Unito",
+        "Edinburgh, Vereinigtes Königreich"
+      ],
+      "role": [
+        "BIM Coordinator",
+        "Coordinateur BIM",
+        "Coordinatore BIM",
+        "BIM-Koordinator"
+      ],
+      "firm": "Foster + Partners",
+      "period": [
+        "Schematic design",
+        "Avant-projet",
+        "Progetto preliminare",
+        "Vorprojekt"
+      ],
+      "context": [
+        "For this mixed-use development, the team needed to compare floor areas across design options and share model updates with consultants.",
+        "Les concepteurs devaient comparer les surfaces des variantes et partager les maquettes avec les mandataires.",
+        "I progettisti dovevano confrontare le superfici delle varianti e condividere i modelli con i consulenti.",
+        "Das Team musste die Geschossflächen verschiedener Varianten vergleichen und die Modelle mit Fachplanern austauschen."
+      ],
+      "work": [
+        "Set up design options and view templates in Revit and coordinated model exchanges with consultants. A custom Dynamo script recalculated the floor area of each building mass so designers could compare schemes after every revision.",
+        "Paramétrage des variantes et des gabarits de vue dans Revit et coordination des échanges de maquettes avec les bureaux d’études. Un script Dynamo recalculait la surface de plancher de chaque volume pour comparer les variantes après chaque révision.",
+        "Ho impostato le varianti e i modelli di vista in Revit e coordinato gli scambi con i consulenti. Lo script Dynamo ricalcolava la superficie di ogni massa, permettendo ai progettisti di confrontare le soluzioni dopo ogni revisione.",
+        "Entwurfsoptionen und Ansichtsvorlagen in Revit eingerichtet und den Modellaustausch mit den Fachplanern koordiniert. Ein eigenes Dynamo-Skript berechnete die Geschossflächen je Baukörper neu, damit das Team die Varianten nach jeder Anpassung vergleichen konnte."
+      ],
+      "summary": [
+        "Automated floor area comparisons in Revit, helping the design team evaluate alternative building forms.",
+        "Automatisation de la comparaison des surfaces de plancher dans Revit pour aider l’équipe à évaluer différentes variantes de volumétrie.",
+        "Confronto automatizzato delle superfici in Revit per aiutare i progettisti a valutare diverse soluzioni volumetriche.",
+        "Den Vergleich der Geschossflächen in Revit automatisiert, damit das Planungsteam verschiedene Gebäudeformen bewerten konnte."
+      ],
+      "slides": [
+        {
+          "file": "haymarket-station.avif",
+          "caption": [
+            "View over Haymarket station",
+            "Vue sur la gare de Haymarket",
+            "Vista sulla stazione di Haymarket",
+            "Blick über den Bahnhof Haymarket"
+          ],
+          "credit": "Foster + Partners"
+        },
+        {
+          "file": "haymarket-square.avif",
+          "caption": [
+            "The public square",
+            "Place publique",
+            "Piazza pubblica",
+            "Öffentlicher Platz"
+          ],
+          "credit": "Foster + Partners"
+        },
+        {
+          "file": "haymarket.jpg",
+          "caption": [
+            "Schematic model",
+            "Maquette d’avant-projet",
+            "Modello preliminare",
+            "Vorprojektmodell"
+          ],
+          "credit": "Pierluigi Ciullo · Work Samples"
+        }
+      ],
+      "id": "haymarket",
+      "source": [
+        "Foster + Partners",
+        "https://www.fosterandpartners.com/projects/haymarket-square"
+      ]
+    },
+    {
+      "name": "The Tulip",
+      "city": [
+        "London, United Kingdom",
+        "Londres, Royaume-Uni",
+        "Londra, Regno Unito",
+        "London, Vereinigtes Königreich"
+      ],
+      "role": [
+        "BIM Coordinator",
+        "Coordinateur BIM",
+        "Coordinatore BIM",
+        "BIM-Koordinator"
+      ],
+      "firm": "Foster + Partners",
+      "period": [
+        "Schematic design",
+        "Avant-projet",
+        "Progetto preliminare",
+        "Vorprojekt"
+      ],
+      "context": [
+        "The Tulip was a proposal for a public viewing tower in the City of London. The design team needed to turn complex Rhino geometry into a coordinated set of planning drawings.",
+        "Pour ce projet de tour panoramique à Londres, l’équipe devait convertir des géométries complexes issues de Rhino en plans pour la demande d’autorisation.",
+        "Per questa proposta di torre panoramica a Londra, il gruppo doveva tradurre le geometrie complesse di Rhino in elaborati per la richiesta di autorizzazione.",
+        "Für diesen geplanten Aussichtsturm in London musste das Team komplexe Rhino-Geometrien in abgestimmte Baugesuchspläne überführen."
+      ],
+      "work": [
+        "Trained designers to bring the tower geometry into Revit and coordinated with structural and building services engineers. Led the production of drawings for the planning application.",
+        "Formation des concepteurs à l’intégration de la géométrie de la tour dans Revit. Coordination avec les ingénieurs en structure et en technique du bâtiment et pilotage de la production des plans pour la demande de permis de construire.",
+        "Ho formato i progettisti sull’importazione della geometria della torre in Revit. In collaborazione con strutturisti e impiantisti, ho diretto la preparazione delle tavole per la domanda di costruzione.",
+        "Das Planungsteam in der Übernahme der Turmgeometrie in Revit geschult, die Planung mit Tragwerks- und Gebäudetechnikingenieuren abgestimmt und die Planerstellung für das Baugesuch geleitet."
+      ],
+      "summary": [
+        "Coordinated complex geometry between Rhino and Revit and led the production of planning drawings.",
+        "Coordination des géométries complexes entre Rhino et Revit et pilotage de la production des plans pour le permis de construire.",
+        "Coordinamento del trasferimento di geometrie complesse da Rhino a Revit e direzione della produzione degli elaborati per la domanda di costruzione.",
+        "Die Übertragung komplexer Geometrien von Rhino nach Revit koordiniert und die Erstellung der Baueingabepläne geleitet."
+      ],
+      "slides": [
+        {
+          "file": "tulip-interior.webp",
+          "caption": [
+            "Viewing gallery",
+            "Galerie panoramique",
+            "Galleria panoramica",
+            "Aussichtsgalerie"
+          ],
+          "credit": "Foster + Partners / designboom"
+        },
+        {
+          "file": "tulip-overlook.webp",
+          "caption": [
+            "Observation deck",
+            "Plateforme vitrée",
+            "Piattaforma vetrata",
+            "Glasplattform"
+          ],
+          "credit": "Foster + Partners / designboom"
+        },
+        {
+          "file": "tulip-skyline.webp",
+          "caption": [
+            "London skyline",
+            "Vue sur Londres",
+            "Vista su Londra",
+            "Blick über London"
+          ],
+          "credit": "Foster + Partners / designboom"
+        },
+        {
+          "file": "tulip-gallery.jpg",
+          "caption": [
+            "Viewing gallery, proposal",
+            "Belvédère, projet",
+            "Belvedere, proposta",
+            "Aussichtsgalerie, Entwurf"
+          ],
+          "credit": "Pierluigi Ciullo · Work Samples"
+        }
+      ],
+      "id": "tulip",
+      "source": [
+        "Foster + Partners",
+        "https://www.fosterandpartners.com/projects/the-tulip"
+      ]
+    },
     {
       "name": "SANY Cloud City",
       "city": [
@@ -357,10 +533,10 @@ const portfolio = {
         "Den Modellaustausch für alle zwölf Hochhäuser koordiniert. Das 20-köpfige Team in London arbeitete mit mehr als 40 Revit-Modellen."
       ],
       "summary": [
-        "Coordinated more than 40 Revit models for a team of 20 across all 12 towers.",
-        "Coordination de plus de 40 maquettes Revit pour une équipe de 20 personnes sur les 12 tours du campus.",
-        "Coordinamento di oltre 40 modelli Revit per un gruppo di 20 persone su tutte le 12 torri del campus.",
-        "Für das 20-köpfige Team in London über 40 Revit-Modelle für alle zwölf Hochhäuser koordiniert."
+        "Coordinated 40+ Revit models across 12 towers, supporting a design team of 20.",
+        "Coordination de plus de 40 maquettes Revit pour les 12 tours du projet, au sein d’une équipe de 20 personnes.",
+        "Coordinamento di oltre 40 modelli Revit per 12 torri, a supporto di un gruppo di 20 progettisti.",
+        "Für ein 20-köpfiges Planungsteam über 40 Revit-Modelle der zwölf Hochhäuser koordiniert."
       ],
       "slides": [
         {
@@ -429,10 +605,10 @@ const portfolio = {
         "Die Anlagendaten mit den Anforderungen der Bauherrschaft abgeglichen und Abweichungen mit den Planungsteams geklärt, bevor die Daten an das Facility Management gingen."
       ],
       "summary": [
-        "Automated equipment updates in Revit and checked COBie records against WHO’s handover requirements.",
-        "Automatisation de la mise à jour des données d’équipements dans Revit et contrôle des fiches COBie selon les exigences de l’OMS.",
-        "Aggiornamento automatico dei dati delle apparecchiature in Revit e verifica dei dati COBie rispetto ai requisiti di consegna dell’OMS.",
-        "Aktualisierung der Anlagendaten in Revit automatisiert und COBie-Datensätze anhand der Übergabevorgaben der WHO geprüft."
+        "Populated Revit element parameters and validated COBie records for handover to WHO.",
+        "Saisie des données dans les paramètres des éléments Revit et validation des fiches COBie pour la remise à l’OMS.",
+        "Compilazione dei parametri degli elementi in Revit e validazione dei dati COBie per la consegna all’OMS.",
+        "Bauteilparameter in Revit mit Daten befüllt und die COBie-Datensätze für die Übergabe an die WHO validiert."
       ],
       "slides": [
         {
@@ -502,10 +678,10 @@ const portfolio = {
         "Revit-Modelle eingerichtet und die Projektparameter vereinheitlicht. Dynamo-Skripte zur Übertragung und Prüfung der Werte vor der Mengenermittlung entwickelt und rund 20 Teammitglieder in diesem Ablauf geschult."
       ],
       "summary": [
-        "Trained around 20 designers in Revit and automated checks on the data behind the hospital’s quantity take-offs.",
-        "Formation d’une vingtaine de concepteurs à Revit et automatisation du contrôle des données servant aux métrés de l’hôpital.",
-        "Formazione di circa 20 progettisti su Revit e automazione dei controlli sui dati per i computi metrici dell’ospedale.",
-        "Rund 20 Personen in Revit geschult und die Datenprüfung für die Mengenermittlung im Spitalneubau automatisiert."
+        "Defined the modelling strategy and set up the Revit models. Trained around 20 designers and automated data checks for quantity take-offs.",
+        "Définition de la stratégie de modélisation et mise en place des maquettes Revit. Formation d’une vingtaine de concepteurs et automatisation du contrôle des données pour les métrés.",
+        "Definizione della strategia di modellazione e impostazione dei modelli Revit. Formazione di circa 20 progettisti e automazione dei controlli sui dati per i computi metrici.",
+        "Die Modellierungsstrategie festgelegt und die Revit-Modelle eingerichtet. Rund 20 Planende in Revit geschult und die Datenprüfung für die Mengenermittlung automatisiert."
       ],
       "slides": [
         {
@@ -629,10 +805,10 @@ const portfolio = {
         "Projektdateien eingerichtet und den Modellaustausch mit den Fachplanern so abgestimmt, dass das Planungsteam jeweils mit dem aktuellen Stand arbeiten konnte."
       ],
       "summary": [
-        "Managed model exchanges between disciplines throughout detailed design for the Terminal 1 extension.",
-        "Coordination des échanges de maquettes entre disciplines pendant les études détaillées de l’extension du terminal 1.",
-        "Coordinamento degli scambi tra discipline durante la progettazione di dettaglio dell’ampliamento del Terminal 1.",
-        "Fachübergreifenden Modellaustausch während der gesamten Detailplanung für die Erweiterung von Terminal 1 koordiniert."
+        "Coordinated BIM models across disciplines during the detailed design of the Terminal 1 extension.",
+        "Coordination des maquettes BIM des différentes disciplines pendant les études détaillées de l’extension du terminal 1.",
+        "Coordinamento dei modelli BIM delle diverse discipline durante la progettazione di dettaglio dell’ampliamento del Terminal 1.",
+        "Während der Detailplanung für die Erweiterung von Terminal 1 die BIM-Modelle der verschiedenen Fachdisziplinen koordiniert."
       ],
       "slides": [
         {
@@ -680,170 +856,6 @@ const portfolio = {
       "source": [
         "Foster + Partners",
         "https://www.fosterandpartners.com/projects/marseille-provence-airport"
-      ]
-    },
-    {
-      "name": "Haymarket Square",
-      "city": [
-        "Edinburgh, United Kingdom",
-        "Édimbourg, Royaume-Uni",
-        "Edimburgo, Regno Unito",
-        "Edinburgh, Vereinigtes Königreich"
-      ],
-      "role": [
-        "BIM Coordinator",
-        "Coordinateur BIM",
-        "Coordinatore BIM",
-        "BIM-Koordinator"
-      ],
-      "firm": "Foster + Partners",
-      "period": [
-        "Schematic design",
-        "Avant-projet",
-        "Progetto preliminare",
-        "Vorprojekt"
-      ],
-      "context": [
-        "For this mixed-use development, the team needed to compare floor areas across design options and share model updates with consultants.",
-        "Les concepteurs devaient comparer les surfaces des variantes et partager les maquettes avec les mandataires.",
-        "I progettisti dovevano confrontare le superfici delle varianti e condividere i modelli con i consulenti.",
-        "Das Team musste die Geschossflächen verschiedener Varianten vergleichen und die Modelle mit Fachplanern austauschen."
-      ],
-      "work": [
-        "Set up design options and view templates in Revit and coordinated model exchanges with consultants. A custom Dynamo script recalculated the floor area of each building mass so designers could compare schemes after every revision.",
-        "Paramétrage des variantes et des gabarits de vue dans Revit et coordination des échanges de maquettes avec les bureaux d’études. Un script Dynamo recalculait la surface de plancher de chaque volume pour comparer les variantes après chaque révision.",
-        "Ho impostato le varianti e i modelli di vista in Revit e coordinato gli scambi con i consulenti. Lo script Dynamo ricalcolava la superficie di ogni massa, permettendo ai progettisti di confrontare le soluzioni dopo ogni revisione.",
-        "Entwurfsoptionen und Ansichtsvorlagen in Revit eingerichtet und den Modellaustausch mit den Fachplanern koordiniert. Ein eigenes Dynamo-Skript berechnete die Geschossflächen je Baukörper neu, damit das Team die Varianten nach jeder Anpassung vergleichen konnte."
-      ],
-      "summary": [
-        "Built a Dynamo script to compare floor areas across Revit design options as the building forms changed.",
-        "Développement d’un script Dynamo pour comparer les surfaces de plancher des variantes Revit au fil des modifications de la volumétrie.",
-        "Sviluppo di uno script Dynamo per confrontare le superfici delle varianti in Revit al variare delle volumetrie.",
-        "Ein Dynamo-Skript entwickelt, das die Geschossflächen der Revit-Entwurfsvarianten nach jeder Änderung vergleicht."
-      ],
-      "slides": [
-        {
-          "file": "haymarket-station.avif",
-          "caption": [
-            "View over Haymarket station",
-            "Vue sur la gare de Haymarket",
-            "Vista sulla stazione di Haymarket",
-            "Blick über den Bahnhof Haymarket"
-          ],
-          "credit": "Foster + Partners"
-        },
-        {
-          "file": "haymarket-square.avif",
-          "caption": [
-            "The public square",
-            "Place publique",
-            "Piazza pubblica",
-            "Öffentlicher Platz"
-          ],
-          "credit": "Foster + Partners"
-        },
-        {
-          "file": "haymarket.jpg",
-          "caption": [
-            "Schematic model",
-            "Maquette d’avant-projet",
-            "Modello preliminare",
-            "Vorprojektmodell"
-          ],
-          "credit": "Pierluigi Ciullo · Work Samples"
-        }
-      ],
-      "id": "haymarket",
-      "source": [
-        "Foster + Partners",
-        "https://www.fosterandpartners.com/projects/haymarket-square"
-      ]
-    },
-    {
-      "name": "The Tulip",
-      "city": [
-        "London, United Kingdom",
-        "Londres, Royaume-Uni",
-        "Londra, Regno Unito",
-        "London, Vereinigtes Königreich"
-      ],
-      "role": [
-        "BIM Coordinator",
-        "Coordinateur BIM",
-        "Coordinatore BIM",
-        "BIM-Koordinator"
-      ],
-      "firm": "Foster + Partners",
-      "period": [
-        "Schematic design",
-        "Avant-projet",
-        "Progetto preliminare",
-        "Vorprojekt"
-      ],
-      "context": [
-        "The Tulip was a proposal for a public viewing tower in the City of London. The design team needed to turn complex Rhino geometry into a coordinated set of planning drawings.",
-        "Pour ce projet de tour panoramique à Londres, l’équipe devait convertir des géométries complexes issues de Rhino en plans pour la demande d’autorisation.",
-        "Per questa proposta di torre panoramica a Londra, il gruppo doveva tradurre le geometrie complesse di Rhino in elaborati per la richiesta di autorizzazione.",
-        "Für diesen geplanten Aussichtsturm in London musste das Team komplexe Rhino-Geometrien in abgestimmte Baugesuchspläne überführen."
-      ],
-      "work": [
-        "Trained designers to bring the tower geometry into Revit and coordinated with structural and building services engineers. Led the production of drawings for the planning application.",
-        "Formation des concepteurs à l’intégration de la géométrie de la tour dans Revit. Coordination avec les ingénieurs en structure et en technique du bâtiment et pilotage de la production des plans pour la demande de permis de construire.",
-        "Ho formato i progettisti sull’importazione della geometria della torre in Revit. In collaborazione con strutturisti e impiantisti, ho diretto la preparazione delle tavole per la domanda di costruzione.",
-        "Das Planungsteam in der Übernahme der Turmgeometrie in Revit geschult, die Planung mit Tragwerks- und Gebäudetechnikingenieuren abgestimmt und die Planerstellung für das Baugesuch geleitet."
-      ],
-      "summary": [
-        "Managed geometry transfers from Rhino to Revit and led the production of planning drawings.",
-        "Gestion des transferts de géométrie de Rhino vers Revit et pilotage de la production des plans pour la demande de permis.",
-        "Gestione del passaggio delle geometrie da Rhino a Revit e coordinamento delle tavole per la domanda di costruzione.",
-        "Geometrieübertragung von Rhino nach Revit koordiniert und die Erstellung der Baueingabepläne geleitet."
-      ],
-      "slides": [
-        {
-          "file": "tulip-interior.webp",
-          "caption": [
-            "Viewing gallery",
-            "Galerie panoramique",
-            "Galleria panoramica",
-            "Aussichtsgalerie"
-          ],
-          "credit": "Foster + Partners / designboom"
-        },
-        {
-          "file": "tulip-overlook.webp",
-          "caption": [
-            "Observation deck",
-            "Plateforme vitrée",
-            "Piattaforma vetrata",
-            "Glasplattform"
-          ],
-          "credit": "Foster + Partners / designboom"
-        },
-        {
-          "file": "tulip-skyline.webp",
-          "caption": [
-            "London skyline",
-            "Vue sur Londres",
-            "Vista su Londra",
-            "Blick über London"
-          ],
-          "credit": "Foster + Partners / designboom"
-        },
-        {
-          "file": "tulip-gallery.jpg",
-          "caption": [
-            "Viewing gallery, proposal",
-            "Belvédère, projet",
-            "Belvedere, proposta",
-            "Aussichtsgalerie, Entwurf"
-          ],
-          "credit": "Pierluigi Ciullo · Work Samples"
-        }
-      ],
-      "id": "tulip",
-      "source": [
-        "Foster + Partners",
-        "https://www.fosterandpartners.com/projects/the-tulip"
       ]
     },
     {
@@ -1391,11 +1403,11 @@ const portfolio = {
     ],
     [
       "toolExchange",
-      "IFC, COBie, IDS, Autodesk Construction Cloud (ACC), Revizto"
+      "IFC, COBie, IDS, Autodesk Construction Cloud, Revizto"
     ],
     [
       "toolCode",
-      "Dynamo, Python, Revit API, SQL (SQLite)"
+      "Python, Dynamo, Revit API, SQL, SQLite"
     ],
     [
       "toolIT",
@@ -1403,7 +1415,12 @@ const portfolio = {
     ],
     [
       "toolExplore",
-      "Power BI"
+      [
+        "Power BI (currently learning)",
+        "Power BI (apprentissage en cours)",
+        "Power BI (in fase di apprendimento)",
+        "Power BI (in Einarbeitung)"
+      ]
     ]
   ]
 }

@@ -10,11 +10,6 @@
   if (!cv && ['#project-stuecki','#item-stuecki'].includes(url.hash)) {
     history.replaceState(history.state, '', url.hash.replace('stuecki','lonza'))
   }
-  if (!cv) {
-    const first = ['haymarket','tulip']
-    const rank = p => first.includes(p.id) ? first.indexOf(p.id) : first.length
-    portfolio.projects.sort((a,b)=>rank(a)-rank(b))
-  }
   const page = createPage(portfolio, lang, cv)
   const $ = selector => document.querySelector(selector)
   if (lang !== 'en') $('#page').innerHTML = page.render()

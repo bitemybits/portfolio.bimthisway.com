@@ -12,7 +12,7 @@
 :root {
   --paper: #fcfcfa;
   --ink: #191a18;
-  --secondary: #60615c;
+  --secondary: #555650;
   --line: #cdcec8;
   --mark: #d63e1d;
   --surface: #f1f1ed;
@@ -30,7 +30,7 @@
   color-scheme: dark;
   --paper: #171816;
   --ink: #f1f1eb;
-  --secondary: #babbb4;
+  --secondary: #c3c4be;
   --line: #464741;
   --mark: #ff785a;
   --surface: #222320;
@@ -85,6 +85,15 @@ sup {font-size:.48em;vertical-align:top;margin-left:.48em;display:inline-block;m
 .switcher [aria-pressed=true] svg {color:var(--mark);stroke-width:2}
 html:not(.js) :is(.settings,.switcher,#print,.open .plus) {display:none}
 
+/* Project filters */
+.country-filter{display:flex;align-items:center;flex-wrap:wrap;gap:0 20px;margin:-10px 0 16px}
+#work[data-mode=list] .country-filter{margin:4px 0 0}
+.country-filter button{font-size:14px;min-height:42px;color:var(--secondary)}
+.country-filter button[aria-pressed=true],.country-filter button:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--mark);text-underline-offset:6px;text-decoration-thickness:2px}
+#work .entry[hidden]{display:none!important}
+@media(max-width:620px){.country-filter{column-gap:14px}.country-filter button{font-size:13px;min-height:44px}}
+@media print{.country-filter{display:none}}
+
 /* Project plates */
 .projects {display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:clamp(45px,4.4vw,76px) var(--gutter);container-type:inline-size}
 .entry {position:relative;display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto auto 1fr;align-content:start;align-items:start;column-gap:14px}
@@ -112,7 +121,7 @@ h3 {grid-area:2 / 2;font-size:clamp(20px,1.65vw,32px);letter-spacing:-.047em;lin
 .position, .columns {display:none}
 .plus {grid-area:2 / 3;justify-self:end;align-self:center}
 .plus svg {width:21px;height:21px;stroke-width:1.3}
-.summary {grid-area:4 / 2 / 5 / -1;max-width:56ch;font-size:clamp(14px,1.06vw,18px);line-height:1.5;margin-top:14px;letter-spacing:-.01em}
+.summary {grid-area:4 / 2 / 5 / -1;max-width:64ch;font-size:clamp(17px,1.12vw,18px);line-height:1.5;margin-top:14px;letter-spacing:-.01em}
 @media (hover:hover) {
   a:hover, button:hover, #theme:hover, .switcher button:hover, summary:hover strong, .entry:has(.open:hover) .plus {color:var(--mark)}
   .entry:has(.open:hover) img {transform:scale(1.025)}
@@ -151,7 +160,8 @@ details[open] .plus svg {transform:rotate(45deg)}
 .related {display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:1em;font-size:.9em}
 .related a {text-decoration:underline;text-decoration-color:var(--secondary);text-underline-offset:4px}
 #about, footer>div:first-child {border-top:1px solid;padding-top:28px;display:grid;grid-template-columns:22% 47% 1fr}
-#about>div {font-size:clamp(18px,1.5vw,27px);line-height:1.46;letter-spacing:-.032em;padding-right:12%}
+#about>div {font-size:18px;line-height:1.5;letter-spacing:-.018em;padding-right:10%}
+#about p {max-width:65ch}
 #about p+p {margin-top:1em}
 dl {font-size:clamp(14px,1.05vw,18px);letter-spacing:-.012em}
 dt {color:var(--secondary);margin-bottom:5px}
@@ -444,7 +454,7 @@ figcaption a,.office-link a {text-decoration:underline;text-underline-offset:.24
 }
 .intro>div {width:auto;margin:0;padding:0}
 .intro .profession {font-size:clamp(18px,1.55vw,28px);letter-spacing:-.04em;text-wrap:balance}
-.intro .lead {font-size:clamp(17px,1.33vw,23px);line-height:1.45;letter-spacing:-.027em;max-width:59ch;text-wrap:pretty}
+.intro .lead {font-size:clamp(17px,1.33vw,23px);line-height:1.5;letter-spacing:-.02em;max-width:64ch;text-wrap:pretty}
 .intro .intro-links {display:flex;align-items:center;align-self:start;gap:3px 25px;flex-wrap:wrap;font-size:clamp(14px,1.06vw,18px);letter-spacing:-.018em}
 .intro-links a {display:inline-flex;gap:7px;align-items:center;line-height:1.5;min-height:36px;margin:-5px 0}
 .intro-links svg {width:1.04em;height:1.04em;color:var(--mark)}
@@ -453,7 +463,13 @@ figcaption a,.office-link a {text-decoration:underline;text-underline-offset:.24
 #automation h3 {font:400 clamp(35px,3.7vw,70px)/1.03 var(--serif);letter-spacing:-.048em;text-wrap:balance}
 #automation p {max-width:68ch;margin-top:1.15em;font-size:clamp(17px,1.33vw,23px);line-height:1.52;letter-spacing:-.022em;text-wrap:pretty}
 #automation+#experience {margin-top:clamp(50px,5vw,90px)}
-#about dl {display:block}
+#about dl {display:block;line-height:1.5;font-size:16px;overflow-wrap:anywhere}
+#about dt {font-weight:700;font-size:0.92em}
+#work .section-heading {flex-wrap:wrap;gap:4px 12px}
+#work .switcher {flex-shrink:0}
+@media (max-width:850px) {
+  .summary,#about>div {font-size:16px}
+}
 #about dd+dt {margin-top:16px}
 @media (min-width:1101px) {
   #work[data-mode=extended] .third .place {grid-column:2/-1;padding:0}
