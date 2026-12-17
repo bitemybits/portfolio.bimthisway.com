@@ -13,6 +13,9 @@
   .previews button:hover,.project-tabs button:hover {color:var(--mark)}
 }
 #work[data-mode=list] .previews, #work[data-mode=extended] .project-meta {display:none}
+.project-year {white-space:nowrap;font-variant-numeric:tabular-nums}
+#work[data-mode=list] .by-project {display:block;font-size:.93em;margin-top:.15em}
+#work[data-mode=list] .by-project .separator {display:none}
 .render-note {font-size:14px;line-height:1.45;color:var(--secondary);text-wrap:pretty}
 #project-results .render-note {margin:0 0 20px}
 #work:not([data-section=personal]) .render-note {display:none}

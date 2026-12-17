@@ -379,17 +379,23 @@ const portfolio = {
       "Tipo di progetto",
       "Projektart"
     ],
+    "placeAndYears": [
+      "Location and dates",
+      "Lieu et dates",
+      "Luogo e periodo",
+      "Ort und Zeitraum"
+    ],
     "projectDetails": [
-      "Details",
-      "Détails",
-      "Dettagli",
-      "Details"
+      "Year and software",
+      "Année et logiciel",
+      "Anno e software",
+      "Jahr und Software"
     ],
     "personalRenders": [
-      "These renders were generated with AI from my original project documents.",
-      "Ces rendus ont été générés par IA à partir des documents originaux de mes projets.",
-      "Questi render sono stati generati con l’IA a partire dai miei elaborati progettuali originali.",
-      "Diese Visualisierungen wurden mit KI auf Grundlage meiner ursprünglichen Projektunterlagen erstellt."
+      "I created these renders from my original project documents using AI.",
+      "J’ai utilisé l’IA pour créer ces rendus à partir des documents originaux de mes projets.",
+      "Ho realizzato questi render a partire dai miei elaborati originali usando l’IA.",
+      "Ich habe diese Visualisierungen mithilfe von KI auf Basis meiner ursprünglichen Projektunterlagen erstellt."
     ]
   },
   "projects": [
@@ -407,13 +413,14 @@ const portfolio = {
         "Coordinatore BIM",
         "BIM-Koordinator"
       ],
-      "firm": "Foster + Partners",
-      "period": [
+      "useEmployerYears": true,
+      "phase": [
         "Schematic design",
         "Avant-projet",
         "Progetto preliminare",
         "Vorprojekt"
       ],
+      "firm": "Foster + Partners",
       "context": [
         "For this mixed-use development, the team needed to compare floor areas across design options and share model updates with consultants.",
         "Les concepteurs devaient comparer les surfaces des variantes et partager les maquettes avec les mandataires.",
@@ -484,13 +491,14 @@ const portfolio = {
         "Coordinatore BIM",
         "BIM-Koordinator"
       ],
-      "firm": "Foster + Partners",
-      "period": [
+      "useEmployerYears": true,
+      "phase": [
         "Schematic design",
         "Avant-projet",
         "Progetto preliminare",
         "Vorprojekt"
       ],
+      "firm": "Foster + Partners",
       "context": [
         "The Tulip was a proposal for a public viewing tower in the City of London. The design team needed to turn complex Rhino geometry into a coordinated set of planning drawings.",
         "Pour ce projet de tour panoramique à Londres, l’équipe devait convertir des géométries complexes issues de Rhino en plans pour la demande d’autorisation.",
@@ -566,8 +574,8 @@ const portfolio = {
         "Shenzhen, China"
       ],
       "role": "Design Systems Coordinator",
+      "years": "2018–2019",
       "firm": "Foster + Partners",
-      "period": "2018 – 2019",
       "context": [
         "SANY Cloud City (三一云都) combines research facilities, offices, shops and staff apartments in Shenzhen’s Longhua district.",
         "SANY Cloud City (三一云都) réunit des centres de recherche, des bureaux, des commerces et des logements pour le personnel dans le district de Longhua à Shenzhen.",
@@ -638,8 +646,8 @@ const portfolio = {
         "Genf, Schweiz"
       ],
       "role": "BIM Master",
+      "years": "2024–2025",
       "firm": "Itten+Brechbühl SA",
-      "period": "2024 – 2025",
       "context": [
         "Jean Tschumi’s Building A opened in 1966. The renovation preserved its distinctive façades while upgrading the building services across 38,000 m².",
         "Inauguré en 1966, le bâtiment A est l’œuvre de Jean Tschumi. La rénovation a préservé ses façades caractéristiques et modernisé les installations techniques sur 38 000 m².",
@@ -711,8 +719,8 @@ const portfolio = {
         "Specialista BIM e Revit",
         "BIM- und Revit-Spezialist"
       ],
+      "years": "2020–2022",
       "firm": "Burckhardt+Partner AG",
-      "period": "2019 – 2022",
       "context": [
         "The new Dreiklang building brings several hospital departments together on the Aarau campus. The design team needed a consistent basis for measuring quantities across the project.",
         "Le nouveau bâtiment Dreiklang réunit plusieurs services hospitaliers sur le site d’Aarau. L’équipe de conception avait besoin d’une base commune pour établir les métrés de l’ensemble du projet.",
@@ -833,13 +841,14 @@ const portfolio = {
         "Coordinatore BIM",
         "BIM-Koordinator"
       ],
-      "firm": "Foster + Partners",
-      "period": [
+      "useEmployerYears": true,
+      "phase": [
         "Detailed design",
         "Études de détail",
         "Progetto esecutivo",
         "Detailplanung"
       ],
+      "firm": "Foster + Partners",
       "context": [
         "The Terminal 1 extension connects the existing halls with a shared check-in and departures space. A grid of skylights brings daylight into the centre of the terminal.",
         "Une nouvelle halle relie les espaces existants du terminal 1. Des puits de lumière éclairent les zones d’enregistrement et de départ.",
@@ -927,7 +936,8 @@ const portfolio = {
         "Modellazione parametrica",
         "Parametrische Modellierung"
       ],
-      "period": [
+      "useEmployerYears": true,
+      "phase": [
         "Glazed atrium dome",
         "Coupole vitrée de l’atrium",
         "Cupola vetrata dell’atrio",
@@ -1005,8 +1015,8 @@ const portfolio = {
         "Controllo qualità VDC",
         "VDC-Qualitätssicherung"
       ],
+      "years": "2019–2020",
       "firm": "Burckhardt+Partner AG",
-      "period": "2019 – 2020",
       "summary": [
         "Automated data transfers between related Revit elements for Coop’s facilities management team.",
         "Automatisation des transferts de données entre éléments Revit liés pour l’équipe d’exploitation de Coop.",
@@ -1077,8 +1087,8 @@ const portfolio = {
         "Coordinatore BIM",
         "BIM-Koordinator"
       ],
+      "years": "2022",
       "firm": "CSC Costruzioni SA",
-      "period": "2022",
       "context": [
         "On the Geneva data centre project, changes at the interfaces between disciplines had to reach the construction team on site.",
         "Pour ce centre de données à Genève, les équipes de chantier devaient être informées des modifications touchant les interfaces entre disciplines.",
@@ -1130,7 +1140,8 @@ const portfolio = {
         "Tecnico BIM",
         "BIM-Techniker"
       ],
-      "period": [
+      "useEmployerYears": true,
+      "phase": [
         "Detailed design",
         "Études de détail",
         "Progetto esecutivo",
@@ -1195,8 +1206,8 @@ const portfolio = {
         "Controllo qualità VDC",
         "VDC-Qualitätssicherung"
       ],
+      "years": "2019–2020",
       "firm": "Burckhardt+Partner AG",
-      "period": "2019 – 2020",
       "context": [
         "Hagnau Ost is the first phase of a wider development near the River Birs in Muttenz. The scheme combines three residential towers with shops and public spaces.",
         "Hagnau Ost constitue la première étape d’un projet urbain à Muttenz, près de la Birse. Le quartier associe trois tours de logements, des commerces et des espaces publics.",
@@ -1257,8 +1268,8 @@ const portfolio = {
         "Controllo qualità BIM e documentazione tecnica",
         "BIM-Qualitätssicherung und technische Dokumentation"
       ],
+      "years": "2019–2020",
       "firm": "Burckhardt+Partner AG",
-      "period": "2019 – 2020",
       "summary": [
         "Checked German element and material names across the campus extension and prepared drawings for Lonza’s fit-out.",
         "Vérification du nommage en allemand dans la maquette du Stücki Park et contribution aux plans d’exécution des bureaux et laboratoires de Lonza.",
@@ -1330,6 +1341,7 @@ const portfolio = {
         "Progetto universitario",
         "Studienprojekt"
       ],
+      "years": "2014",
       "school": "Politecnico di Torino",
       "software": "Revit",
       "summary": [
@@ -1404,6 +1416,7 @@ const portfolio = {
         "Studio di concept",
         "Konzeptstudie"
       ],
+      "years": "2022",
       "software": "Revit",
       "summary": [
         "A Revit concept study for a small villa on a wooded slope, with two contrasting façade options.",
@@ -1469,7 +1482,7 @@ const portfolio = {
         "Progetto delle scuole superiori",
         "Schulprojekt"
       ],
-      "period": "2007",
+      "years": "2007",
       "summary": [
         "I designed this library in 2007, while I was still in high school. The reading rooms look onto a courtyard shaded by an olive tree.",
         "J’ai conçu cette bibliothèque en 2007, lorsque j’étais au lycée. Les salles de lecture donnent sur une cour ombragée par un olivier.",

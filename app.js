@@ -111,6 +111,7 @@
     work.querySelector('.projects').hidden = !count
     work.querySelector('.empty-projects').hidden = !!count
     const columns = work.querySelector('.columns').children
+    columns[2].textContent = page.local(portfolio.words[category==='personal'?'place':'placeAndYears'])
     columns[3].textContent = page.local(portfolio.words[category==='personal'?'personalType':'job'])
     columns[4].textContent = page.local(portfolio.words[category==='personal'?'projectDetails':'projectSource'])
     cards.forEach((card,i)=>{

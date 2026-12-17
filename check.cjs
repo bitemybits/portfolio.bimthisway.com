@@ -29,10 +29,21 @@ for (const lang of ['en','fr','it','de']) {
     const detail = page.projectDetail(p,i)
     assert(!/undefined|NaN|\[object Object\]/.test(detail))
     assert(page.categories.includes(page.categoryOf(p)))
+    const job = data.jobs.find(j=>j.links.includes(p.id))
+    const years = p.useEmployerYears ? page.local(job.years).replace(/\s*–\s*/g,'–') : p.years
+    assert.match(years,/^\d{4}(?:–\d{4})?$/)
+    const date = `<span class="project-year">${years}</span>`
+    const entry = html.split(`id="item-${p.id}"`)[1].split('</article>')[0]
+    assert(entry.includes(date) && detail.includes(date))
+    if (p.useEmployerYears) {
+      assert.equal(job.firm,p.firm)
+      assert(entry.includes(p.firm+' ('+date+')') && detail.includes(p.firm+' ('+date+')'))
+    }
+    if (p.phase) assert(detail.includes(page.local(p.phase)))
     if (page.categoryOf(p)==='personal') {
       assert(!detail.includes('office-link') && !resume.includes('item-'+p.id))
       assert(detail.includes(page.local(data.words.personalRenders)))
-      assert(p.software || p.period)
+      assert(entry.includes('class="project-meta">'+date))
     } else if (page.categoryOf(p)==='professional') {
       assert(detail.includes(p.source[1]) && html.includes(p.source[1]))
       assert(!detail.includes('render-note'))

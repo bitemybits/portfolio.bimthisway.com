@@ -61,6 +61,21 @@ function createPage(data, lang, cv) {
       `<button type="button" aria-pressed="${n===0}" data-preview="${n}" aria-label="${t('show')} · ${txt(s.caption)}" title="${txt(s.caption)}">${s.option||num(n+1)}</button>`
     ).join('')}</div>`
   }
+  // When a project has no individual dates, keep the years attached to the employer.
+  function projectDate(p) {
+    const job = p.useEmployerYears && jobs.find(j=>j.links.includes(p.id))
+    const years = job ? txt(job.years).replace(/\s*–\s*/g,'–') : txt(p.years)
+    return `<span class="project-year">${years}</span>`
+  }
+  function locationLine(p,personal) {
+    const city = txt(p.city)
+    const date = projectDate(p)
+    if (personal) return `${city}<span class="employer-name"> · ${txt(p.role)} · ${date}</span>`
+    const label = p.useEmployerYears
+      ? `${txt(p.firm)} (${date})`
+      : `<span class="employer-name">${txt(p.firm)} · </span>${date}`
+    return `${city}<span class="by-project"><span class="separator"> · </span>${label}</span>`
+  }
   function entry(p,i) {
     const slide = p.slides[0]
     const personal = categoryOf(p)==='personal'
@@ -69,10 +84,10 @@ function createPage(data, lang, cv) {
         <span class="photo"><img src="img/${slide.file}" alt="${txt(p.name)} · ${txt(slide.caption)}" ${personal||i>1?'loading="lazy"':i===0?'fetchpriority="high"':''} decoding="async"></span>
         <span class="number">${num(i+1)}</span>
         <h3><a class="open" data-project="${p.id}" href="img/${slide.file}" aria-label="${t('view')} · ${txt(p.name)}">${txt(p.name)}</a></h3>
-        <span class="place">${txt(p.city)}<span class="employer-name"> · ${personal?txt(p.role):txt(p.firm)}</span></span>
+        <span class="place">${locationLine(p,personal)}</span>
         <span class="position">${txt(p.role)}</span>
         <span class="plus">${icon('plus')}</span>
-      <div class="attribution">${personal ? `<span class="project-meta">${txt(p.software || p.period)}</span>${previews(p)}` : sourceLink(p,`<span class="source-name">${txt(p.source[0])}</span><span class="source-label">${p.sourceLabel ? txt(p.sourceLabel) : t('projectPage')}</span>`)}</div>
+      <div class="attribution">${personal ? `<span class="project-meta">${[projectDate(p),p.software && txt(p.software)].filter(Boolean).join(' · ')}</span>${previews(p)}` : sourceLink(p,`<span class="source-name">${txt(p.source[0])}</span><span class="source-label">${p.sourceLabel ? txt(p.sourceLabel) : t('projectPage')}</span>`)}</div>
       <p class="summary">${txt(p.summary)}</p>
     </article>`
   }
@@ -80,7 +95,7 @@ function createPage(data, lang, cv) {
     return `<section id="work" data-mode="extended" data-section="professional">${sectionHeading('work',collection('professional').length,'extended')}
       <div id="project-results">
       <p class="render-note">${t('personalRenders')}</p>
-      <div class="columns" aria-hidden="true"><span>№</span><span>${t('project')}</span><span>${t('place')}</span><span>${t('job')}</span><span>${t('projectSource')}</span></div>
+      <div class="columns" aria-hidden="true"><span>№</span><span>${t('project')}</span><span>${t('placeAndYears')}</span><span>${t('job')}</span><span>${t('projectSource')}</span></div>
       <div class="projects">${categories.map(key=>collection(key).map(entry).join('\n')).join('\n')}</div>
       <p class="empty-projects" role="status" hidden>${t('emptyProjects')}</p>
       </div>
@@ -161,9 +176,10 @@ function createPage(data, lang, cv) {
   }
   function projectDetail(p, index, pool=collection(categoryOf(p))) {
     const personal = categoryOf(p)==='personal'
+    const date = projectDate(p)
     const facts = personal
-      ? [p.city,p.role,p.school,p.software,p.period].filter(Boolean).map(txt).join(' · ')
-      : `${txt(p.city)}<br>${t('employer')} · ${txt(p.firm)}<br>${txt(p.role)} · ${txt(p.period)}`
+      ? [txt(p.city),date,txt(p.role),p.school && txt(p.school),p.software && txt(p.software)].filter(Boolean).join(' · ')
+      : `${txt(p.city)}${p.useEmployerYears?'':' · '+date}<br>${t('employer')} · ${txt(p.firm)}${p.useEmployerYears?' ('+date+')':''}<br>${txt(p.role)}${p.phase?' · '+txt(p.phase):''}`
     return `<div class="sheet">
       <div class="sheetbar"><span>${t(categoryOf(p))} &nbsp; ${num(pool.indexOf(p)+1)} / ${num(pool.length)}</span>
         <button id="close" aria-label="${t('close')}" autofocus>${icon('close')}</button></div>
