@@ -10,6 +10,11 @@
   if (!cv && ['#project-stuecki','#item-stuecki'].includes(url.hash)) {
     history.replaceState(history.state, '', url.hash.replace('stuecki','lonza'))
   }
+  if (!cv) {
+    const first = ['haymarket','tulip']
+    const rank = p => first.includes(p.id) ? first.indexOf(p.id) : first.length
+    portfolio.projects.sort((a,b)=>rank(a)-rank(b))
+  }
   const page = createPage(portfolio, lang, cv)
   const $ = selector => document.querySelector(selector)
   if (lang !== 'en') $('#page').innerHTML = page.render()
@@ -73,6 +78,47 @@
   }
 
   const {projects} = portfolio
+  const countries = {
+    uk:['haymarket','tulip'], cn:['sany','seven'],
+    ch:['who','hospital','coop','data','hagnau','lonza'], fr:['marseille']
+  }
+  const labels = {
+    en:['Country','All','UK','China','Switzerland','France'],
+    fr:['Pays','Tous','Royaume-Uni','Chine','Suisse','France'],
+    it:['Paese','Tutti','Regno Unito','Cina','Svizzera','Francia'],
+    de:['Land','Alle','UK','China','Schweiz','Frankreich']
+  }[lang]
+  const filter = document.createElement('div')
+  filter.className = 'country-filter'
+  filter.setAttribute('role','group')
+  filter.setAttribute('aria-label', labels[0])
+  const cards = Array.from(document.querySelectorAll('#work .entry'))
+  const sizes = ['wide','narrow','wide','narrow','narrow','wide','half','half','third','third','third']
+  const ids = ['all',...Object.keys(countries)]
+  let active = projects
+  function selectCountry(key) {
+    active = key === 'all' ? projects : projects.filter(p=>countries[key].includes(p.id))
+    const shown = cards.filter(card=>active.some(p=>card.id==='item-'+p.id))
+    cards.forEach((card,i)=>{
+      const pos = shown.indexOf(card)
+      card.hidden = pos < 0
+      const size = key==='all' ? sizes[i] : shown.length===1 ? 'wide' :
+        shown.length===2 ? (key==='uk' ? sizes[pos] : 'half') : ['wide','narrow','narrow','wide','half','half'][pos]
+      card.classList.remove('wide','narrow','half','third')
+      card.classList.add(size || 'half')
+    })
+    Array.from(filter.children).forEach((button,i)=>button.setAttribute('aria-pressed',String(ids[i]===key)))
+  }
+  ids.forEach((key,i)=>{
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.textContent = labels[i+1]
+    button.onclick = ()=>selectCountry(key)
+    filter.append(button)
+  })
+  document.querySelector('#work .columns').before(filter)
+  selectCountry('all')
+
   const dialog = $('dialog')
   let opener
   let currentProject
@@ -108,7 +154,8 @@
     $('#close').focus({preventScroll:true})
     $('#close').onclick = dismiss
     $('#next').onclick = () => {
-      const next = (index+1)%projects.length
+      const pool = active.includes(project) ? active : projects
+      const next = projects.indexOf(pool[(pool.indexOf(project)+1)%pool.length])
       history.replaceState(history.state,'','#project-'+projects[next].id)
       display(next)
     }
