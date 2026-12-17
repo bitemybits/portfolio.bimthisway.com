@@ -11,7 +11,16 @@
 <link rel="stylesheet" href="style.css?v=12d5c6309679">
 <script defer src="content.js?v=50049947c2ec"></script>
 <script defer src="localize.js?v=fd1c189762da"></script>
-<script defer src="app.js?v=625eafede6f4"></script>
+<script defer src="app.js?v=country20261217"></script>
+<style>
+.country-filter{display:flex;align-items:center;flex-wrap:wrap;gap:0 20px;margin:-10px 0 16px}
+#work[data-mode=list] .country-filter{margin:4px 0 0}
+.country-filter button{font-size:14px;min-height:42px;color:var(--secondary)}
+.country-filter button[aria-pressed=true],.country-filter button:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--mark);text-underline-offset:6px;text-decoration-thickness:2px}
+#work .entry[hidden]{display:none!important}
+@media(max-width:620px){.country-filter{column-gap:14px}.country-filter button{font-size:13px;min-height:44px}}
+@media print{.country-filter{display:none}}
+</style>
 </head>
 <body id="top">
 <div id="page"><a class="skip" href="#main">Skip to content</a>
