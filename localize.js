@@ -42,29 +42,48 @@ function createPage(data, lang, cv) {
   </div>
 </header>`
   }
+  const categoryOf = p => p.category || 'professional'
+  const categories = ['professional','personal','home-lab']
+  const collection = key => projects.filter(p=>categoryOf(p)===key)
+  function categoryButtons() {
+    return `<div class="project-tabs" role="group" aria-label="${t('collection')}">${categories.map(key=>
+      `<button type="button" data-category="${key}" aria-controls="project-results" aria-pressed="${key==='professional'}">${t(key)}</button>`
+    ).join('')}</div>`
+  }
   function sectionHeading(label,n,mode) {
-    return `<div class="section-heading"><h2>${t(label)}<sup>${num(n)}</sup></h2>
+    return `<div class="section-heading"><h2>${t(label)}<sup${label==='work'?' aria-live="polite"':''}>${num(n)}</sup></h2>
+    ${label==='work'?categoryButtons():''}
     <div class="switcher" role="group" aria-label="${t(label)}">${['list','extended'].map(view=>`<button type="button" data-view="${view}" aria-pressed="${mode===view}">${icon(view)}${t(view)}</button>`).join('')}</div></div>`
   }
   const sourceLink = (p,label=p.source?.[0]) => p.source ? external(p.source[1],label,`${txt(p.name)} · ${p.sourceLabel ? txt(p.sourceLabel) : t('projectPage')} · ${p.source[0]}`) : ''
+  function previews(p) {
+    return `<div class="previews" role="group" aria-label="${t('images')} · ${txt(p.name)}">${p.slides.map((s,n)=>
+      `<button type="button" aria-pressed="${n===0}" data-preview="${n}" aria-label="${t('show')} · ${txt(s.caption)}" title="${txt(s.caption)}">${s.option||num(n+1)}</button>`
+    ).join('')}</div>`
+  }
   function entry(p,i) {
     const slide = p.slides[0]
-    const size = ['wide','narrow','wide','narrow','narrow','wide','half','half','half','half','half','half'][i] || 'half'
-    return `<article class="entry ${size}" id="item-${p.id}">
-        <span class="photo"><img src="img/${slide.file}" alt="${txt(p.name)} · ${txt(slide.caption)}" ${i===0?'fetchpriority="high"':i>1?'loading="lazy"':''} decoding="async"></span>
+    const personal = categoryOf(p)==='personal'
+    const size = personal ? 'half' : ['wide','narrow','wide','narrow','narrow','wide','half','half','half','half','half','half'][i] || 'half'
+    return `<article class="entry ${size}" id="item-${p.id}" data-section="${categoryOf(p)}">
+        <span class="photo"><img src="img/${slide.file}" alt="${txt(p.name)} · ${txt(slide.caption)}" ${personal||i>1?'loading="lazy"':i===0?'fetchpriority="high"':''} decoding="async"></span>
         <span class="number">${num(i+1)}</span>
         <h3><a class="open" data-project="${p.id}" href="img/${slide.file}" aria-label="${t('view')} · ${txt(p.name)}">${txt(p.name)}</a></h3>
-        <span class="place">${txt(p.city)}<span class="employer-name"> · ${txt(p.firm)}</span></span>
+        <span class="place">${txt(p.city)}<span class="employer-name"> · ${personal?txt(p.role):txt(p.firm)}</span></span>
         <span class="position">${txt(p.role)}</span>
         <span class="plus">${icon('plus')}</span>
-      <div class="attribution">${sourceLink(p,`<span class="source-name">${txt(p.source[0])}</span><span class="source-label">${p.sourceLabel ? txt(p.sourceLabel) : t('projectPage')}</span>`)}</div>
+      <div class="attribution">${personal ? `<span class="project-meta">${txt(p.software || p.period)}</span>${previews(p)}` : sourceLink(p,`<span class="source-name">${txt(p.source[0])}</span><span class="source-label">${p.sourceLabel ? txt(p.sourceLabel) : t('projectPage')}</span>`)}</div>
       <p class="summary">${txt(p.summary)}</p>
     </article>`
   }
   function work() {
-    return `<section id="work" data-mode="extended">${sectionHeading('work',projects.length,'extended')}
+    return `<section id="work" data-mode="extended" data-section="professional">${sectionHeading('work',collection('professional').length,'extended')}
+      <div id="project-results">
+      <p class="render-note">${t('personalRenders')}</p>
       <div class="columns" aria-hidden="true"><span>№</span><span>${t('project')}</span><span>${t('place')}</span><span>${t('job')}</span><span>${t('projectSource')}</span></div>
-      <div class="projects">${projects.map(entry).join('\n')}</div>
+      <div class="projects">${categories.map(key=>collection(key).map(entry).join('\n')).join('\n')}</div>
+      <p class="empty-projects" role="status" hidden>${t('emptyProjects')}</p>
+      </div>
     </section>`
   }
   function career() {
@@ -140,25 +159,30 @@ function createPage(data, lang, cv) {
     </main>
     ${footer()}${cv?'':'<dialog aria-labelledby="project-name"></dialog>'}`
   }
-  function projectDetail(p, index) {
+  function projectDetail(p, index, pool=collection(categoryOf(p))) {
+    const personal = categoryOf(p)==='personal'
+    const facts = personal
+      ? [p.city,p.role,p.school,p.software,p.period].filter(Boolean).map(txt).join(' · ')
+      : `${txt(p.city)}<br>${t('employer')} · ${txt(p.firm)}<br>${txt(p.role)} · ${txt(p.period)}`
     return `<div class="sheet">
-      <div class="sheetbar"><span>${t('work')} &nbsp; ${num(index+1)} / ${num(projects.length)}</span>
+      <div class="sheetbar"><span>${t(categoryOf(p))} &nbsp; ${num(pool.indexOf(p)+1)} / ${num(pool.length)}</span>
         <button id="close" aria-label="${t('close')}" autofocus>${icon('close')}</button></div>
       <figure>
         <a class="full" target="_blank" rel="noopener" aria-label="${t('full')}"><img alt=""></a>
         <div class="slideline"><figcaption aria-live="polite"></figcaption>
           ${p.slides.length>1?`<div class="arrows"><button data-step="-1" aria-label="${t('prevImg')}">${icon('left')}</button><span></span><button data-step="1" aria-label="${t('nextImg')}">${icon('right')}</button></div>`:''}
         </div>
+        ${personal ? `<p class="render-note">${t('personalRenders')}</p>` : ''}
       </figure>
       <div class="story">
         <h2 id="project-name">${txt(p.name)}</h2>
-        <div class="facts">${txt(p.city)}<br>${t('employer')} · ${txt(p.firm)}<br>${txt(p.role)} · ${txt(p.period)}</div>
+        <div class="facts">${facts}</div>
         <p>${txt(p.context)}</p><p>${txt(p.work||p.summary)}</p>
-        <div class="office-link"><span>${t('projectSource')}</span>${sourceLink(p)}${p.gallery ? external(p.imageSource,txt(p.gallery)) : ''}${p.campusSource ? external(p.campusSource[1],t('campus')) : ''}</div>
-        <button id="next">${t('next')}${icon('right')}</button>
+        ${p.source ? `<div class="office-link"><span>${t('projectSource')}</span>${sourceLink(p)}${p.gallery ? external(p.imageSource,txt(p.gallery)) : ''}${p.campusSource ? external(p.campusSource[1],t('campus')) : ''}</div>` : ''}
+        ${pool.length>1 ? `<button id="next">${t('next')}${icon('right')}</button>` : ''}
       </div>
     </div>`
   }
-  return {render, projectDetail, local, num, title:'Pierluigi Ciullo — '+(cv?local(data.words.cvTitle)+' · ':'')+local(data.words.role), description:local(data.words[cv?'profile':'intro'])}
+  return {render, projectDetail, local, num, categoryOf, categories, collection, title:'Pierluigi Ciullo — '+(cv?local(data.words.cvTitle)+' · ':'')+local(data.words.role), description:local(data.words[cv?'profile':'intro'])}
 }
 if (typeof module !== 'undefined') module.exports = createPage

@@ -28,13 +28,22 @@ for (const lang of ['en','fr','it','de']) {
   for (const [i,p] of data.projects.entries()) {
     const detail = page.projectDetail(p,i)
     assert(!/undefined|NaN|\[object Object\]/.test(detail))
-    assert(detail.includes(p.source[1]) && html.includes(p.source[1]))
+    assert(page.categories.includes(page.categoryOf(p)))
+    if (page.categoryOf(p)==='personal') {
+      assert(!detail.includes('office-link') && !resume.includes('item-'+p.id))
+      assert(detail.includes(page.local(data.words.personalRenders)))
+      assert(p.software || p.period)
+    } else if (page.categoryOf(p)==='professional') {
+      assert(detail.includes(p.source[1]) && html.includes(p.source[1]))
+      assert(!detail.includes('render-note'))
+    }
     for (const image of p.slides) {
       assert(page.local(image.caption) && image.credit)
       assert(fs.statSync('img/'+image.file).size>1000)
     }
   }
   if (lang==='en') {
+    assert(fs.readFileSync('index.html','utf8').includes(fs.readFileSync('projects.css','utf8')))
     assert(fs.readFileSync('index.html','utf8').includes(html))
     assert(fs.readFileSync('cv.html','utf8').includes(resume))
   }

@@ -342,6 +342,54 @@ const portfolio = {
       "Parfois, une règle de modélisation commune suffit. Parfois, il faut quelques lignes de code.",
       "A volte basta una regola di modellazione condivisa. Altre volte servono poche righe di codice.",
       "Manchmal reicht eine gemeinsame Modellierungsregel. Manchmal braucht es ein paar Zeilen Code."
+    ],
+    "collection": [
+      "Project category",
+      "Catégorie de projets",
+      "Categoria dei progetti",
+      "Projektkategorie"
+    ],
+    "professional": [
+      "Professional",
+      "Professionnels",
+      "Professionali",
+      "Beruflich"
+    ],
+    "personal": [
+      "Personal",
+      "Personnels",
+      "Personali",
+      "Persönlich"
+    ],
+    "home-lab": [
+      "Home Lab",
+      "Home Lab",
+      "Home Lab",
+      "Home Lab"
+    ],
+    "emptyProjects": [
+      "No projects here yet.",
+      "Aucun projet pour le moment.",
+      "Nessun progetto per ora.",
+      "Noch keine Projekte vorhanden."
+    ],
+    "personalType": [
+      "Project type",
+      "Type de projet",
+      "Tipo di progetto",
+      "Projektart"
+    ],
+    "projectDetails": [
+      "Details",
+      "Détails",
+      "Dettagli",
+      "Details"
+    ],
+    "personalRenders": [
+      "These renders were generated with AI from my original project documents.",
+      "Ces rendus ont été générés par IA à partir des documents originaux de mes projets.",
+      "Questi render sono stati generati con l’IA a partire dai miei elaborati progettuali originali.",
+      "Diese Visualisierungen wurden mit KI auf Grundlage meiner ursprünglichen Projektunterlagen erstellt."
     ]
   },
   "projects": [
@@ -1259,6 +1307,228 @@ const portfolio = {
       "campusSource": [
         "Blaser Architekten",
         "https://www.blaserarchitekten.ch/en/projects/extension-stucki-park"
+      ]
+    },
+    {
+      "id": "cusco",
+      "category": "personal",
+      "name": [
+        "Housing in Cusco",
+        "Logements à Cusco",
+        "Residenze a Cusco",
+        "Wohnüberbauung in Cusco"
+      ],
+      "city": [
+        "Cusco, Peru",
+        "Cusco, Pérou",
+        "Cusco, Perù",
+        "Cusco, Peru"
+      ],
+      "role": [
+        "Academic project",
+        "Projet universitaire",
+        "Progetto universitario",
+        "Studienprojekt"
+      ],
+      "school": "Politecnico di Torino",
+      "software": "Revit",
+      "summary": [
+        "I designed an urban masterplan and modelled a mixed-use residential development in Revit for my final-year master’s project.",
+        "Pour mon projet de dernière année de master, j’ai conçu un plan directeur urbain et modélisé un ensemble mixte à dominante résidentielle dans Revit.",
+        "Nell’ultimo anno di magistrale ho sviluppato un masterplan urbano e modellato in Revit un complesso a uso misto a prevalenza residenziale.",
+        "Im letzten Jahr meines Masterstudiums entwarf ich einen städtebaulichen Masterplan und modellierte eine gemischt genutzte Wohnüberbauung in Revit."
+      ],
+      "context": [
+        "Two towers and a lower residential block frame a series of stepped courtyards. Stairs and footbridges connect the buildings across the slope.",
+        "Deux tours et un immeuble d’habitation plus bas encadrent une série de cours en gradins. Des escaliers et des passerelles relient les bâtiments sur le terrain en pente.",
+        "Due torri e un edificio residenziale più basso delimitano una serie di corti terrazzate. Scale e passerelle pedonali collegano gli edifici lungo il pendio.",
+        "Zwei Türme und ein niedrigerer Wohnbau fassen eine Reihe terrassierter Innenhöfe ein. Treppen und Fussgängerbrücken verbinden die Gebäude am Hang."
+      ],
+      "work": [
+        "I developed the urban masterplan and the mixed-use housing proposal independently in Revit during the final year of my master’s in architecture at Politecnico di Torino.",
+        "En dernière année de master en architecture au Politecnico di Torino, j’ai réalisé seul dans Revit le plan directeur urbain et le projet d’ensemble mixte à dominante résidentielle.",
+        "Ho sviluppato in autonomia con Revit sia il masterplan urbano sia il progetto del complesso a uso misto a prevalenza residenziale, durante l’ultimo anno della laurea magistrale in architettura al Politecnico di Torino.",
+        "Im letzten Jahr meines Architekturmasters am Politecnico di Torino erarbeitete ich den städtebaulichen Masterplan und den Entwurf der gemischt genutzten Wohnüberbauung eigenständig in Revit."
+      ],
+      "slides": [
+        {
+          "file": "cusco-overview.webp",
+          "credit": "Pierluigi Ciullo",
+          "caption": [
+            "Overall view of the terraced courtyards",
+            "Vue d’ensemble des cours en gradins",
+            "Vista d’insieme delle corti terrazzate",
+            "Gesamtansicht der terrassierten Innenhöfe"
+          ]
+        },
+        {
+          "file": "cusco-bridges.webp",
+          "credit": "Pierluigi Ciullo",
+          "caption": [
+            "Footbridges between the buildings",
+            "Passerelles entre les bâtiments",
+            "Passerelle tra gli edifici",
+            "Fussgängerbrücken zwischen den Gebäuden"
+          ]
+        },
+        {
+          "file": "cusco-facade.webp",
+          "credit": "Pierluigi Ciullo",
+          "caption": [
+            "Residential façade and planted terraces",
+            "Façade des logements et terrasses végétalisées",
+            "Facciata residenziale e terrazze verdi",
+            "Wohnfassade und begrünte Terrassen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "turin-villa",
+      "category": "personal",
+      "name": [
+        "Villa in the Turin Hills",
+        "Villa sur les hauteurs de Turin",
+        "Villa sulla collina torinese",
+        "Villa in den Hügeln von Turin"
+      ],
+      "city": [
+        "Turin, Italy",
+        "Turin, Italie",
+        "Torino, Italia",
+        "Turin, Italien"
+      ],
+      "role": [
+        "Concept study",
+        "Étude de concept",
+        "Studio di concept",
+        "Konzeptstudie"
+      ],
+      "software": "Revit",
+      "summary": [
+        "A Revit concept study for a small villa on a wooded slope, with two contrasting façade options.",
+        "Étude dans Revit d’une petite villa sur un versant boisé, avec deux variantes de façade.",
+        "Studio in Revit per una piccola villa su un pendio boscoso, con due varianti di facciata.",
+        "Konzeptstudie in Revit für eine kleine Villa an einem bewaldeten Hang mit zwei Fassadenvarianten."
+      ],
+      "context": [
+        "The villa steps into the hillside. A terrace extends over the entrance, and the upper floor projects towards the trees.",
+        "La villa s’inscrit dans la pente. Une terrasse surplombe l’entrée et l’étage s’avance en porte-à-faux vers les arbres.",
+        "La villa segue la pendenza del terreno. Una terrazza copre l’ingresso e il piano superiore si protende verso gli alberi.",
+        "Die Villa fügt sich in den Hang ein. Eine Terrasse überspannt den Eingang, das Obergeschoss kragt in Richtung der Bäume aus."
+      ],
+      "work": [
+        "I developed the concept in Revit. The two views compare dark vertical cladding with a lighter, horizontally textured façade.",
+        "J’ai développé le concept dans Revit. Les deux vues comparent un bardage vertical sombre et une façade plus claire à relief horizontal.",
+        "Ho sviluppato il concept in Revit. Le due viste mettono a confronto un rivestimento scuro a doghe verticali e una facciata chiara con una trama orizzontale.",
+        "Ich entwickelte das Konzept in Revit. Die beiden Ansichten zeigen eine dunkle vertikale Verkleidung und eine helle, horizontal strukturierte Fassade im Vergleich."
+      ],
+      "slides": [
+        {
+          "file": "turin-villa-dark.webp",
+          "credit": "Pierluigi Ciullo",
+          "option": "A",
+          "caption": [
+            "A · Dark vertical cladding",
+            "A · Bardage vertical sombre",
+            "A · Rivestimento scuro verticale",
+            "A · Dunkle vertikale Verkleidung"
+          ]
+        },
+        {
+          "file": "turin-villa-light.webp",
+          "credit": "Pierluigi Ciullo",
+          "option": "B",
+          "caption": [
+            "B · Light horizontal finish",
+            "B · Façade claire à relief horizontal",
+            "B · Facciata chiara a trama orizzontale",
+            "B · Helle horizontale Struktur"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lecce-library",
+      "category": "personal",
+      "name": [
+        "Lecce Library",
+        "Bibliothèque de Lecce",
+        "Biblioteca di Lecce",
+        "Bibliothek in Lecce"
+      ],
+      "city": [
+        "Lecce, Italy",
+        "Lecce, Italie",
+        "Lecce, Italia",
+        "Lecce, Italien"
+      ],
+      "role": [
+        "High school project",
+        "Projet de lycée",
+        "Progetto delle scuole superiori",
+        "Schulprojekt"
+      ],
+      "period": "2007",
+      "summary": [
+        "I designed this library in 2007, while I was still in high school. The reading rooms look onto a courtyard shaded by an olive tree.",
+        "J’ai conçu cette bibliothèque en 2007, lorsque j’étais au lycée. Les salles de lecture donnent sur une cour ombragée par un olivier.",
+        "Ho progettato questa biblioteca nel 2007, quando frequentavo le scuole superiori. Le sale di lettura si affacciano su una corte ombreggiata da un ulivo.",
+        "Ich entwarf diese Bibliothek 2007 während meiner Schulzeit. Die Lesesäle blicken auf einen Innenhof, in dem ein Olivenbaum Schatten spendet."
+      ],
+      "context": [
+        "A curved glass façade marks the entrance. Inside, a broad staircase rises alongside the courtyard, with views through to the reading rooms.",
+        "Une façade vitrée incurvée marque l’entrée. À l’intérieur, un large escalier longe la cour et offre des vues sur les salles de lecture.",
+        "Una facciata vetrata curva segna l’ingresso. All’interno, un’ampia scala costeggia la corte e lascia intravedere le sale di lettura.",
+        "Eine geschwungene Glasfassade markiert den Eingang. Im Inneren führt eine breite Treppe am Hof entlang und gibt den Blick auf die Lesesäle frei."
+      ],
+      "work": [
+        "I designed the library at high school in 2007. Years later, I revisited the project using my original documents to visualise the building from the entrance square to the reading desks.",
+        "J’ai conçu cette bibliothèque au lycée en 2007. Des années plus tard, j’ai repris mes documents d’origine pour visualiser le parcours du parvis aux tables de lecture.",
+        "Ho progettato la biblioteca nel 2007, alle superiori. Anni dopo ho ripreso gli elaborati originali per visualizzare il percorso dalla piazza d’ingresso ai tavoli di lettura.",
+        "Ich entwarf die Bibliothek 2007 während meiner Schulzeit. Jahre später nutzte ich meine ursprünglichen Unterlagen, um den Weg vom Vorplatz bis zu den Lesetischen zu visualisieren."
+      ],
+      "slides": [
+        {
+          "file": "lecce-entrance.webp",
+          "credit": "Pierluigi Ciullo",
+          "caption": [
+            "Entrance square and curved glass façade",
+            "Parvis et façade vitrée incurvée",
+            "Piazza d’ingresso e vetrata curva",
+            "Vorplatz und geschwungene Glasfassade"
+          ]
+        },
+        {
+          "file": "lecce-overview.webp",
+          "credit": "Pierluigi Ciullo",
+          "caption": [
+            "View from above the square",
+            "Vue en hauteur depuis le parvis",
+            "Vista dall’alto della piazza e dell’edificio",
+            "Blick über den Vorplatz auf das Gebäude"
+          ]
+        },
+        {
+          "file": "lecce-stair.webp",
+          "credit": "Pierluigi Ciullo",
+          "caption": [
+            "Main staircase beside the courtyard",
+            "Escalier principal le long de la cour",
+            "Scala principale lungo la corte",
+            "Haupttreppe am Innenhof"
+          ]
+        },
+        {
+          "file": "lecce-courtyard.webp",
+          "credit": "Pierluigi Ciullo",
+          "caption": [
+            "Reading desks overlooking the olive tree",
+            "Tables de lecture donnant sur l’olivier",
+            "Tavoli di lettura affacciati sull’ulivo",
+            "Lesetische mit Blick auf den Olivenbaum"
+          ]
+        }
       ]
     }
   ],

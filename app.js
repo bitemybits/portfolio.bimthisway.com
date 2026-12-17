@@ -87,22 +87,45 @@
   filter.className = 'country-filter'
   filter.setAttribute('role','group')
   filter.setAttribute('aria-label', labels[0])
-  const cards = Array.from(document.querySelectorAll('#work .entry'))
-  const sizes = ['wide','narrow','wide','narrow','narrow','wide','half','half','half','half','half','half']
+  const work = $('#work')
+  const categoryButtons = [...work.querySelectorAll('[data-category]')]
   const ids = ['all',...Object.keys(countries)]
-  let active = projects
+  const byID = new Map(projects.map(p=>[p.id,p]))
+  const cards = projects.map(p => document.getElementById('item-'+p.id))
+  const originalSizes = cards.map(card=>card.classList[1])
+  const professional = page.collection('professional')
+  let category = 'professional'
+  let country = 'all'
+  let active = professional
+
   function selectCountry(key) {
-    active = key === 'all' ? projects : projects.filter(p=>countries[key].includes(p.id))
-    const shown = cards.filter(card=>active.some(p=>card.id==='item-'+p.id))
+    country = key
+    active = category!=='professional' ? page.collection(category) :
+      key==='all' ? professional : professional.filter(p=>countries[key].includes(p.id))
+    const count = active.length
+    $('#work h2 sup').textContent = page.num(count)
+    work.dataset.section = category
+    filter.hidden = category!=='professional'
+    work.querySelector('.switcher').hidden = !count
+    work.querySelector('.columns').hidden = !count
+    work.querySelector('.projects').hidden = !count
+    work.querySelector('.empty-projects').hidden = !!count
+    const columns = work.querySelector('.columns').children
+    columns[3].textContent = page.local(portfolio.words[category==='personal'?'personalType':'job'])
+    columns[4].textContent = page.local(portfolio.words[category==='personal'?'projectDetails':'projectSource'])
     cards.forEach((card,i)=>{
-      const pos = shown.indexOf(card)
+      const pos = active.indexOf(projects[i])
       card.hidden = pos < 0
-      const size = key==='all' ? sizes[i] : shown.length===1 ? 'wide' :
-        shown.length===2 ? (key==='uk' ? sizes[pos] : 'half') : ['wide','narrow','narrow','wide','half','half'][pos]
+      if (pos < 0) return
+      const size = category==='personal' || key==='all' ? originalSizes[i] :
+        count===1 ? 'wide' : count===2 ? (key==='uk' ? originalSizes[pos] : 'half') :
+        ['wide','narrow','narrow','wide','half','half'][pos]
       card.classList.remove('wide','narrow','half','third')
       card.classList.add(size || 'half')
+      card.querySelector('.number').textContent = page.num(pos+1)
     })
-    Array.from(filter.children).forEach((button,i)=>button.setAttribute('aria-pressed',String(ids[i]===key)))
+    categoryButtons.forEach(b=>b.setAttribute('aria-pressed',String(category===b.dataset.category)))
+    Array.from(filter.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(ids[i]===key)))
   }
   ids.forEach((key,i)=>{
     const button = document.createElement('button')
@@ -111,9 +134,36 @@
     button.onclick = ()=>selectCountry(key)
     filter.append(button)
   })
-  document.querySelector('#work .columns').before(filter)
-  selectCountry('all')
+  $('#project-results').before(filter)
 
+  // Section links are shareable. A project link takes precedence over a stale section.
+  function setCategory(key, writeURL = false) {
+    category = page.categories.includes(key) ? key : 'professional'
+    selectCountry(country)
+    if (!writeURL) return
+    const next = new URL(location.href)
+    if (category==='professional') next.searchParams.delete('section')
+    else next.searchParams.set('section',category)
+    next.hash = 'work'
+    history.replaceState(null,'',next)
+  }
+  categoryButtons.forEach(button=>button.onclick=()=>setCategory(button.dataset.category,true))
+
+  // Preview a rendering in place. Opening the gallery starts at that view.
+  for (const card of cards) {
+    const controls = [...card.querySelectorAll('[data-preview]')]
+    if (!controls.length) continue
+    const link = card.querySelector('.open')
+    const project = byID.get(link.dataset.project)
+    controls.forEach((button,i)=>button.onclick=()=>{
+      const slide = project.slides[i]
+      const image = card.querySelector('img')
+      image.alt = page.local(project.name)+' · '+page.local(slide.caption)
+      image.src = 'img/'+slide.file
+      link.dataset.start = i
+      controls.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+    })
+  }
   const dialog = $('dialog')
   let opener
   let currentProject
@@ -139,19 +189,19 @@
     } else captionEl.append(credit)
     if (photos.length > 1) $('.arrows span').textContent = page.num(currentImage+1)+' / '+page.num(photos.length)
   }
-  function display(index) {
+  function display(index, startImage=0) {
     currentProject = index
     const project = projects[index]
-    dialog.innerHTML = page.projectDetail(project,index)
-    slide(0)
+    const pool = active.includes(project) ? active : page.collection(page.categoryOf(project))
+    dialog.innerHTML = page.projectDetail(project,index,pool)
+    slide(startImage)
     if (!dialog.open) dialog.showModal()
     dialog.scrollTop = 0
     $('#close').focus({preventScroll:true})
     $('#close').onclick = dismiss
-    $('#next').onclick = () => {
-      const pool = active.includes(project) ? active : projects
+    if ($('#next')) $('#next').onclick = () => {
       const next = projects.indexOf(pool[(pool.indexOf(project)+1)%pool.length])
-      history.replaceState(history.state,'','#project-'+projects[next].id)
+      history.replaceState({...history.state, startImage:0},'','#project-'+projects[next].id)
       display(next)
     }
     dialog.querySelectorAll('[data-step]').forEach(btn => {
@@ -171,14 +221,18 @@
   function dismiss() {
     if (history.state?.gallery) history.back()
     else {
-      history.replaceState(null,'',location.pathname+location.search+'#work')
+      setCategory(category,true)
       sync()
+      work.scrollIntoView()
     }
   }
   function sync() {
-    const i = projects.findIndex(p => '#project-'+p.id===location.hash)
-    if (i>=0) display(i)
-    else if (dialog.open) {
+    const target = byID.get(location.hash.replace(/^#(?:item|project)-/,''))
+    const section = new URL(location.href).searchParams.get('section')
+    setCategory(target ? page.categoryOf(target) : section)
+    if (target && location.hash==='#project-'+target.id) {
+      display(projects.indexOf(target),history.state?.startImage || 0)
+    } else if (dialog.open) {
       dialog.close()
       opener?.focus({preventScroll:true})
       opener = null
@@ -191,7 +245,7 @@
       if (event.metaKey||event.ctrlKey||event.shiftKey||event.altKey) return
       event.preventDefault()
       opener=link
-      history.pushState({gallery:true},'',link.href)
+      history.pushState({gallery:true,startImage:Number(link.dataset.start)||0},'',link.href)
       sync()
     }
   })
@@ -203,6 +257,6 @@
       slide(currentImage+(event.key==='ArrowRight'?1:-1))
     }
   }
-  window.addEventListener('hashchange',sync)
+  window.addEventListener('popstate',sync)
   sync()
 })()

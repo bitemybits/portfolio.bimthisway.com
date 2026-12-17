@@ -5,7 +5,7 @@ const data = require('./content.js')
 const createPage = require('./localize.js')
 const asset = file => file+'?v='+createHash('sha256').update(readFileSync(file)).digest('hex').slice(0,12)
 for (const p of data.projects) {
-  if (!p.slides.length || !p.source?.[1]?.startsWith('https://')) throw Error('Incomplete project '+p.id)
+  if (!p.slides.length || ((!p.category || p.category==='professional' || p.source) && !p.source?.[1]?.startsWith('https://'))) throw Error('Incomplete project '+p.id)
   for (const s of p.slides) if (!existsSync('img/'+s.file)) throw Error('Missing '+s.file)
 }
 // Keep the template, project data and controls on the same release, even when
@@ -29,6 +29,8 @@ for (const cv of [false,true]) {
 <link rel="icon" href="${asset('mark.svg')}">
 <link rel="preload" href="fonts/inter-400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="${asset('style.css')}">
+${cv?'':`<style>
+${readFileSync('projects.css','utf8')}</style>`}
 </head>
 <body id="top"${cv?' class="cv"':''}>
 <div id="page">${page.render()}</div>

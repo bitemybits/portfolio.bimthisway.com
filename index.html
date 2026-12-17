@@ -9,6 +9,78 @@
 <link rel="icon" href="mark.svg?v=7b79eca7d45c">
 <link rel="preload" href="fonts/inter-400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="style.css?v=051505941a12">
+<style>
+/* Project categories sit between the heading and the view controls. */
+#work [hidden],html:not(.js) :is(.project-tabs,.previews) {display:none!important}
+.project-tabs {display:flex;gap:clamp(18px,2.2vw,38px);align-self:stretch}
+.project-tabs button {position:relative;min-height:44px;font-size:clamp(15px,1.13vw,18px);color:var(--secondary);letter-spacing:-.025em;white-space:nowrap}
+.project-tabs button[aria-pressed=true] {color:var(--ink)}
+.project-tabs [aria-pressed=true]::after {content:"";position:absolute;inset:auto 0 -10px;height:3px;background:var(--mark)}
+#work[data-section=home-lab] .switcher[hidden] {display:flex!important;visibility:hidden}
+.empty-projects {padding:clamp(35px,5.5vw,88px) 0;border-bottom:1px solid var(--line);font-size:clamp(17px,1.35vw,22px);color:var(--secondary);letter-spacing:-.025em}
+#work .previews {position:relative;z-index:2;display:inline-flex;gap:3px;vertical-align:middle;margin:-10px 0}
+.previews button {min-width:36px;min-height:40px;font:14px var(--mono);color:var(--secondary)}
+.previews [aria-pressed=true] {color:var(--ink);text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:2px;text-underline-offset:6px}
+@media (hover:hover) {
+  .previews button:hover,.project-tabs button:hover {color:var(--mark)}
+}
+#work[data-mode=list] .previews, #work[data-mode=extended] .project-meta {display:none}
+.render-note {font-size:14px;line-height:1.45;color:var(--secondary);text-wrap:pretty}
+#project-results .render-note {margin:0 0 20px}
+#work:not([data-section=personal]) .render-note {display:none}
+#work[data-mode=list] .render-note {padding-top:14px;margin-bottom:8px}
+figure .render-note {border-top:1px solid var(--line);padding-top:10px;font-size:13px}
+figure:has(.render-note) + .story p:last-of-type {margin-bottom:24px}
+#work[data-mode=extended] .entry[data-section=personal] .summary {max-width:60ch}
+#work[data-mode=extended] .entry[data-section=personal] .photo {height:auto;aspect-ratio:4/3}
+#work[data-mode=extended] #item-turin-villa .photo {aspect-ratio:16/9}
+#work[data-mode=extended] #item-lecce-library .photo {aspect-ratio:3/2}
+@media (min-width:851px) {
+  #work[data-mode=extended][data-section=personal] .projects {grid-template-columns:minmax(0,24fr) minmax(0,32fr) minmax(0,27fr)}
+  #work[data-mode=extended] .entry[data-section=personal] {grid-column:auto}
+}
+@media (min-width:621px) {
+  #work[data-mode=extended] .entry[data-section=personal] {grid-template-rows:auto auto auto auto 1fr}
+  #work[data-mode=extended] .entry[data-section=personal] .place {grid-column:2/-1;padding-right:0}
+  #work[data-mode=extended] .entry[data-section=personal] .attribution {grid-area:4/2/5/-1;margin:10px 0 0 -8px;text-align:left}
+  #work[data-mode=extended] .entry[data-section=personal] .summary {grid-row:5;margin-top:12px}
+}
+@media (max-width:950px) {
+  #work .section-heading {display:grid;grid-template-columns:minmax(0,1fr) auto;padding-bottom:0;align-items:center;row-gap:0}
+  #work .project-tabs {grid-row:2;grid-column:1/-1;justify-self:start}
+  .project-tabs [aria-pressed=true]::after {bottom:-1px}
+  #work .switcher {grid-area:1/2;justify-self:end}
+  #work .country-filter {margin-top:0}
+  #work[data-mode=extended][data-section=professional] .section-heading {margin-bottom:2px}
+}
+@media (min-width:621px) and (max-width:850px) {
+  #work[data-mode=extended] .entry[data-section=personal] .photo {height:32cqw;aspect-ratio:auto}
+  #work[data-mode=extended] #item-lecce-library .photo {height:auto}
+}
+@media (max-width:620px) {
+  .project-tabs {width:100%;gap:clamp(12px,4.6vw,24px);overflow-x:auto;scrollbar-width:thin}
+  .project-tabs button {font-size:clamp(13px,3.8vw,16px)}
+  .project-tabs [aria-pressed=true]::after {bottom:0}
+  .project-tabs button:focus-visible {outline-offset:-2px}
+  #work .switcher {gap:12px}
+  #work .section-heading h2 {font-size:clamp(17px,5vw,22px)}
+  #work[data-mode=extended] .entry[data-section=personal] .attribution {margin:10px 0 3px}
+  #work .previews {margin-left:-8px}
+  .previews button {min-width:42px;min-height:44px}
+  #work .country-filter {gap:0 13px}
+}
+@media (max-width:510px) {
+  #work .switcher svg {display:none}
+  #work .switcher button {font-size:12px}
+  #work .switcher [aria-pressed=true] {text-decoration:underline;text-decoration-color:var(--mark);text-underline-offset:5px}
+}
+@media (max-width:380px) {
+  #work .switcher {gap:8px}
+  #work .section-heading h2 {font-size:16px}
+  #work .switcher button {font-size:11px}
+}
+@media print {#work :is(.project-tabs,.previews) {display:none}}
+</style>
 </head>
 <body id="top">
 <div id="page"><a class="skip" href="#main">Skip to content</a>
@@ -32,10 +104,13 @@
         <p class="lead">I help architects, engineers and contractors coordinate complex projects. I develop tools that improve model quality, automate repetitive work and make construction data easier to use.</p>
         <div class="intro-links"><a href="cv.html?lang=en">View my CV<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M1 10h17M11 3l7 7-7 7"/></svg></a><a class="external" href="https://ch.linkedin.com/in/pierluigiciullo/en" target="_blank" rel="noopener" >LinkedIn<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
       </div>
-      <section id="work" data-mode="extended"><div class="section-heading"><h2>Selected projects<sup>12</sup></h2>
+      <section id="work" data-mode="extended" data-section="professional"><div class="section-heading"><h2>Selected projects<sup aria-live="polite">12</sup></h2>
+    <div class="project-tabs" role="group" aria-label="Project category"><button type="button" data-category="professional" aria-controls="project-results" aria-pressed="true">Professional</button><button type="button" data-category="personal" aria-controls="project-results" aria-pressed="false">Personal</button><button type="button" data-category="home-lab" aria-controls="project-results" aria-pressed="false">Home Lab</button></div>
     <div class="switcher" role="group" aria-label="Selected projects"><button type="button" data-view="list" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M1 4h18M1 10h18M1 16h18"/></svg>List</button><button type="button" data-view="extended" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M1 3h7v14H1zM12 3h7v14h-7z"/></svg>Extended</button></div></div>
+      <div id="project-results">
+      <p class="render-note">These renders were generated with AI from my original project documents.</p>
       <div class="columns" aria-hidden="true"><span>№</span><span>Project</span><span>Location</span><span>Role</span><span>Project source</span></div>
-      <div class="projects"><article class="entry wide" id="item-haymarket">
+      <div class="projects"><article class="entry wide" id="item-haymarket" data-section="professional">
         <span class="photo"><img src="img/haymarket-station.avif" alt="Haymarket Square · View over Haymarket station" fetchpriority="high" decoding="async"></span>
         <span class="number">01</span>
         <h3><a class="open" data-project="haymarket" href="img/haymarket-station.avif" aria-label="View project · Haymarket Square">Haymarket Square</a></h3>
@@ -45,7 +120,7 @@
       <div class="attribution"><a class="external" href="https://www.fosterandpartners.com/projects/haymarket-square" target="_blank" rel="noopener" aria-label="Haymarket Square · Project page · Foster + Partners"><span class="source-name">Foster + Partners</span><span class="source-label">Project page</span><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
       <p class="summary">Automated floor area comparisons in Revit, helping the design team evaluate alternative building forms.</p>
     </article>
-<article class="entry narrow" id="item-tulip">
+<article class="entry narrow" id="item-tulip" data-section="professional">
         <span class="photo"><img src="img/tulip-interior.webp" alt="The Tulip · Viewing gallery"  decoding="async"></span>
         <span class="number">02</span>
         <h3><a class="open" data-project="tulip" href="img/tulip-interior.webp" aria-label="View project · The Tulip">The Tulip</a></h3>
@@ -55,7 +130,7 @@
       <div class="attribution"><a class="external" href="https://www.fosterandpartners.com/projects/the-tulip" target="_blank" rel="noopener" aria-label="The Tulip · Project page · Foster + Partners"><span class="source-name">Foster + Partners</span><span class="source-label">Project page</span><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
       <p class="summary">Coordinated complex geometry between Rhino and Revit and led the production of planning drawings.</p>
     </article>
-<article class="entry wide" id="item-sany">
+<article class="entry wide" id="item-sany" data-section="professional">
         <span class="photo"><img src="img/sanymain.jpg" alt="SANY Cloud City · Aerial rendering" loading="lazy" decoding="async"></span>
         <span class="number">03</span>
         <h3><a class="open" data-project="sany" href="img/sanymain.jpg" aria-label="View project · SANY Cloud City">SANY Cloud City</a></h3>
@@ -65,7 +140,7 @@
       <div class="attribution"><a class="external" href="https://zsy.sany.com.cn/product_service/40.html" target="_blank" rel="noopener" aria-label="SANY Cloud City · Project page · SANY"><span class="source-name">SANY</span><span class="source-label">Project page</span><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
       <p class="summary">Coordinated 40+ Revit models across 12 towers, supporting a design team of 20.</p>
     </article>
-<article class="entry narrow" id="item-who">
+<article class="entry narrow" id="item-who" data-section="professional">
         <span class="photo"><img src="img/who-entrance.webp" alt="WHO Headquarters Renovation · Main entrance canopy" loading="lazy" decoding="async"></span>
         <span class="number">04</span>
         <h3><a class="open" data-project="who" href="img/who-entrance.webp" aria-label="View project · WHO Headquarters Renovation">WHO Headquarters Renovation</a></h3>
@@ -75,7 +150,7 @@
       <div class="attribution"><a class="external" href="https://www.ittenbrechbuehl.ch/fr/projets/siege-organisation-internationale-geneve/" target="_blank" rel="noopener" aria-label="WHO Headquarters Renovation · Project page · Itten+Brechbühl"><span class="source-name">Itten+Brechbühl</span><span class="source-label">Project page</span><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
       <p class="summary">Populated Revit element parameters and validated COBie records for handover to WHO.</p>
     </article>
-<article class="entry narrow" id="item-hospital">
+<article class="entry narrow" id="item-hospital" data-section="professional">
         <span class="photo"><img src="img/aarau-reception.webp" alt="Kantonsspital Aarau · Reception hall" loading="lazy" decoding="async"></span>
         <span class="number">05</span>
         <h3><a class="open" data-project="hospital" href="img/aarau-reception.webp" aria-label="View project · Kantonsspital Aarau">Kantonsspital Aarau</a></h3>
@@ -85,7 +160,7 @@
       <div class="attribution"><a class="external" href="https://burckhardt.swiss/en/project/cantonal-hospital-aarau-2/" target="_blank" rel="noopener" aria-label="Kantonsspital Aarau · Project page · Burckhardt"><span class="source-name">Burckhardt</span><span class="source-label">Project page</span><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
       <p class="summary">Defined the modelling strategy and set up the Revit models. Trained around 20 designers and automated data checks for quantity take-offs.</p>
     </article>
-<article class="entry wide" id="item-marseille">
+<article class="entry wide" id="item-marseille" data-section="professional">
         <span class="photo"><img src="img/marseille-hall.webp" alt="Marseille Provence Airport · Terminal 1, central hall" loading="lazy" decoding="async"></span>
         <span class="number">06</span>
         <h3><a class="open" data-project="marseille" href="img/marseille-hall.webp" aria-label="View project · Marseille Provence Airport">Marseille Provence Airport</a></h3>
@@ -95,7 +170,7 @@
       <div class="attribution"><a class="external" href="https://www.fosterandpartners.com/projects/marseille-provence-airport" target="_blank" rel="noopener" aria-label="Marseille Provence Airport · Project page · Foster + Partners"><span class="source-name">Foster + Partners</span><span class="source-label">Project page</span><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
       <p class="summary">Coordinated BIM models across disciplines during the detailed design of the Terminal 1 extension.</p>
     </article>
-<article class="entry half" id="item-ferring">
+<article class="entry half" id="item-ferring" data-section="professional">
         <span class="photo"><img src="img/ferring-dome-fp822669.webp" alt="Ferring Pharmaceuticals Headquarters · Glazed dome seen from the atrium floor" loading="lazy" decoding="async"></span>
         <span class="number">07</span>
         <h3><a class="open" data-project="ferring" href="img/ferring-dome-fp822669.webp" aria-label="View project · Ferring Pharmaceuticals Headquarters">Ferring Pharmaceuticals Headquarters</a></h3>
@@ -105,7 +180,7 @@
       <div class="attribution"><a class="external" href="https://www.linkedin.com/posts/foster-%26-partners_architecture-design-construction-activity-7235225039233507329-PN8i" target="_blank" rel="noopener" aria-label="Ferring Pharmaceuticals Headquarters · Project post · Foster + Partners"><span class="source-name">Foster + Partners</span><span class="source-label">Project post</span><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
       <p class="summary">Helped translate the parametric design of the glazed atrium dome into Revit using adaptive components.</p>
     </article>
-<article class="entry half" id="item-coop">
+<article class="entry half" id="item-coop" data-section="professional">
         <span class="photo"><img src="img/coop-interior.webp" alt="Coop TH12 · Office floor" loading="lazy" decoding="async"></span>
         <span class="number">08</span>
         <h3><a class="open" data-project="coop" href="img/coop-interior.webp" aria-label="View project · Coop TH12">Coop TH12</a></h3>
@@ -115,7 +190,7 @@
       <div class="attribution"><a class="external" href="https://burckhardt.swiss/en/project/coop-headquarters-th12-basel/" target="_blank" rel="noopener" aria-label="Coop TH12 · Project page · Burckhardt"><span class="source-name">Burckhardt</span><span class="source-label">Project page</span><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
       <p class="summary">Automated data transfers between related Revit elements for Coop’s facilities management team.</p>
     </article>
-<article class="entry half" id="item-data">
+<article class="entry half" id="item-data" data-section="professional">
         <span class="photo"><img src="img/gen02.jpg" alt="STACK GEN02 Data Centre · GEN02" loading="lazy" decoding="async"></span>
         <span class="number">09</span>
         <h3><a class="open" data-project="data" href="img/gen02.jpg" aria-label="View project · STACK GEN02 Data Centre">STACK GEN02 Data Centre</a></h3>
@@ -125,7 +200,7 @@
       <div class="attribution"><a class="external" href="https://www.stackinfra.com/locations/emea/geneva/gen02/" target="_blank" rel="noopener" aria-label="STACK GEN02 Data Centre · Project page · STACK"><span class="source-name">STACK</span><span class="source-label">Project page</span><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
       <p class="summary">Coordinated clash resolution and tracked model revisions so the site team could see what had changed.</p>
     </article>
-<article class="entry half" id="item-seven">
+<article class="entry half" id="item-seven" data-section="professional">
         <span class="photo"><img src="img/nanshan.avif" alt="China Resources Land, Tower 7 · Nanshan Technology Finance City, Shenzhen" loading="lazy" decoding="async"></span>
         <span class="number">10</span>
         <h3><a class="open" data-project="seven" href="img/nanshan.avif" aria-label="View project · China Resources Land, Tower 7">China Resources Land, Tower 7</a></h3>
@@ -135,7 +210,7 @@
       <div class="attribution"><a class="external" href="https://www.fosterandpartners.com/projects/nanshan-technology-finance-city" target="_blank" rel="noopener" aria-label="China Resources Land, Tower 7 · Project page · Foster + Partners"><span class="source-name">Foster + Partners</span><span class="source-label">Project page</span><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
       <p class="summary">Modelled the façade, podium and landscaping for Tower 7 during detailed design.</p>
     </article>
-<article class="entry half" id="item-hagnau">
+<article class="entry half" id="item-hagnau" data-section="professional">
         <span class="photo"><img src="img/hagnau.jpg" alt="Hagnau Ost · Riverside perspective" loading="lazy" decoding="async"></span>
         <span class="number">11</span>
         <h3><a class="open" data-project="hagnau" href="img/hagnau.jpg" aria-label="View project · Hagnau Ost">Hagnau Ost</a></h3>
@@ -145,7 +220,7 @@
       <div class="attribution"><a class="external" href="https://burckhardt.swiss/en/project/site-development-hagnau-east-and-west-muttenz/" target="_blank" rel="noopener" aria-label="Hagnau Ost · Project page · Burckhardt"><span class="source-name">Burckhardt</span><span class="source-label">Project page</span><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
       <p class="summary">Prepared models and drawings for the three-tower planning submission and coached colleagues on Dynamo.</p>
     </article>
-<article class="entry half" id="item-lonza">
+<article class="entry half" id="item-lonza" data-section="professional">
         <span class="photo"><img src="img/stuecki-campus.webp" alt="Lonza, Stücki Park · Research campus" loading="lazy" decoding="async"></span>
         <span class="number">12</span>
         <h3><a class="open" data-project="lonza" href="img/stuecki-campus.webp" aria-label="View project · Lonza, Stücki Park">Lonza, Stücki Park</a></h3>
@@ -154,10 +229,44 @@
         <span class="plus"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M2 10h16M10 2v16"/></svg></span>
       <div class="attribution"><a class="external" href="https://www.blaserarchitekten.ch/en/projects/lonza-ag-in-the-sp-extension-buildings" target="_blank" rel="noopener" aria-label="Lonza, Stücki Park · Project page · Blaser Architekten"><span class="source-name">Blaser Architekten</span><span class="source-label">Project page</span><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
       <p class="summary">Checked German element and material names across the campus extension and prepared drawings for Lonza’s fit-out.</p>
-    </article></div>
+    </article>
+<article class="entry half" id="item-cusco" data-section="personal">
+        <span class="photo"><img src="img/cusco-overview.webp" alt="Housing in Cusco · Overall view of the terraced courtyards" loading="lazy" decoding="async"></span>
+        <span class="number">01</span>
+        <h3><a class="open" data-project="cusco" href="img/cusco-overview.webp" aria-label="View project · Housing in Cusco">Housing in Cusco</a></h3>
+        <span class="place">Cusco, Peru<span class="employer-name"> · Academic project</span></span>
+        <span class="position">Academic project</span>
+        <span class="plus"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M2 10h16M10 2v16"/></svg></span>
+      <div class="attribution"><span class="project-meta">Revit</span><div class="previews" role="group" aria-label="Project images · Housing in Cusco"><button type="button" aria-pressed="true" data-preview="0" aria-label="Show image · Overall view of the terraced courtyards" title="Overall view of the terraced courtyards">01</button><button type="button" aria-pressed="false" data-preview="1" aria-label="Show image · Footbridges between the buildings" title="Footbridges between the buildings">02</button><button type="button" aria-pressed="false" data-preview="2" aria-label="Show image · Residential façade and planted terraces" title="Residential façade and planted terraces">03</button></div></div>
+      <p class="summary">I designed an urban masterplan and modelled a mixed-use residential development in Revit for my final-year master’s project.</p>
+    </article>
+<article class="entry half" id="item-turin-villa" data-section="personal">
+        <span class="photo"><img src="img/turin-villa-dark.webp" alt="Villa in the Turin Hills · A · Dark vertical cladding" loading="lazy" decoding="async"></span>
+        <span class="number">02</span>
+        <h3><a class="open" data-project="turin-villa" href="img/turin-villa-dark.webp" aria-label="View project · Villa in the Turin Hills">Villa in the Turin Hills</a></h3>
+        <span class="place">Turin, Italy<span class="employer-name"> · Concept study</span></span>
+        <span class="position">Concept study</span>
+        <span class="plus"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M2 10h16M10 2v16"/></svg></span>
+      <div class="attribution"><span class="project-meta">Revit</span><div class="previews" role="group" aria-label="Project images · Villa in the Turin Hills"><button type="button" aria-pressed="true" data-preview="0" aria-label="Show image · A · Dark vertical cladding" title="A · Dark vertical cladding">A</button><button type="button" aria-pressed="false" data-preview="1" aria-label="Show image · B · Light horizontal finish" title="B · Light horizontal finish">B</button></div></div>
+      <p class="summary">A Revit concept study for a small villa on a wooded slope, with two contrasting façade options.</p>
+    </article>
+<article class="entry half" id="item-lecce-library" data-section="personal">
+        <span class="photo"><img src="img/lecce-entrance.webp" alt="Lecce Library · Entrance square and curved glass façade" loading="lazy" decoding="async"></span>
+        <span class="number">03</span>
+        <h3><a class="open" data-project="lecce-library" href="img/lecce-entrance.webp" aria-label="View project · Lecce Library">Lecce Library</a></h3>
+        <span class="place">Lecce, Italy<span class="employer-name"> · High school project</span></span>
+        <span class="position">High school project</span>
+        <span class="plus"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M2 10h16M10 2v16"/></svg></span>
+      <div class="attribution"><span class="project-meta">2007</span><div class="previews" role="group" aria-label="Project images · Lecce Library"><button type="button" aria-pressed="true" data-preview="0" aria-label="Show image · Entrance square and curved glass façade" title="Entrance square and curved glass façade">01</button><button type="button" aria-pressed="false" data-preview="1" aria-label="Show image · View from above the square" title="View from above the square">02</button><button type="button" aria-pressed="false" data-preview="2" aria-label="Show image · Main staircase beside the courtyard" title="Main staircase beside the courtyard">03</button><button type="button" aria-pressed="false" data-preview="3" aria-label="Show image · Reading desks overlooking the olive tree" title="Reading desks overlooking the olive tree">04</button></div></div>
+      <p class="summary">I designed this library in 2007, while I was still in high school. The reading rooms look onto a courtyard shaded by an olive tree.</p>
+    </article>
+</div>
+      <p class="empty-projects" role="status" hidden>No projects here yet.</p>
+      </div>
     </section>
       <section id="automation"><h2>Automation</h2><div><h3>From Revit to tender documents</h3><p>When a lab layout changed, planners had to update the equipment schedules and the tender documents. At Laborplaner Tonelli, I wrote Dynamo scripts to update Revit parameters and schedules, then extract the data for tendering. Planners could rerun the scripts after each revision instead of copying values by hand.</p></div></section>
       <section id="experience" data-mode="list"><div class="section-heading"><h2>Experience<sup>08</sup></h2>
+    
     <div class="switcher" role="group" aria-label="Experience"><button type="button" data-view="list" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M1 4h18M1 10h18M1 16h18"/></svg>List</button><button type="button" data-view="extended" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M1 3h7v14H1zM12 3h7v14h-7z"/></svg>Extended</button></div></div>
     <div class="jobs"><details >
       <summary><span class="years">2025 – Present</span><strong>Independent projects</strong><span class="role">BIM automation and IT</span><span class="plus"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M2 10h16M10 2v16"/></svg></span></summary>
@@ -546,6 +655,54 @@ const portfolio = {
       "Parfois, une règle de modélisation commune suffit. Parfois, il faut quelques lignes de code.",
       "A volte basta una regola di modellazione condivisa. Altre volte servono poche righe di codice.",
       "Manchmal reicht eine gemeinsame Modellierungsregel. Manchmal braucht es ein paar Zeilen Code."
+    ],
+    "collection": [
+      "Project category",
+      "Catégorie de projets",
+      "Categoria dei progetti",
+      "Projektkategorie"
+    ],
+    "professional": [
+      "Professional",
+      "Professionnels",
+      "Professionali",
+      "Beruflich"
+    ],
+    "personal": [
+      "Personal",
+      "Personnels",
+      "Personali",
+      "Persönlich"
+    ],
+    "home-lab": [
+      "Home Lab",
+      "Home Lab",
+      "Home Lab",
+      "Home Lab"
+    ],
+    "emptyProjects": [
+      "No projects here yet.",
+      "Aucun projet pour le moment.",
+      "Nessun progetto per ora.",
+      "Noch keine Projekte vorhanden."
+    ],
+    "personalType": [
+      "Project type",
+      "Type de projet",
+      "Tipo di progetto",
+      "Projektart"
+    ],
+    "projectDetails": [
+      "Details",
+      "Détails",
+      "Dettagli",
+      "Details"
+    ],
+    "personalRenders": [
+      "These renders were generated with AI from my original project documents.",
+      "Ces rendus ont été générés par IA à partir des documents originaux de mes projets.",
+      "Questi render sono stati generati con l’IA a partire dai miei elaborati progettuali originali.",
+      "Diese Visualisierungen wurden mit KI auf Grundlage meiner ursprünglichen Projektunterlagen erstellt."
     ]
   },
   "projects": [
@@ -1464,6 +1621,228 @@ const portfolio = {
         "Blaser Architekten",
         "https://www.blaserarchitekten.ch/en/projects/extension-stucki-park"
       ]
+    },
+    {
+      "id": "cusco",
+      "category": "personal",
+      "name": [
+        "Housing in Cusco",
+        "Logements à Cusco",
+        "Residenze a Cusco",
+        "Wohnüberbauung in Cusco"
+      ],
+      "city": [
+        "Cusco, Peru",
+        "Cusco, Pérou",
+        "Cusco, Perù",
+        "Cusco, Peru"
+      ],
+      "role": [
+        "Academic project",
+        "Projet universitaire",
+        "Progetto universitario",
+        "Studienprojekt"
+      ],
+      "school": "Politecnico di Torino",
+      "software": "Revit",
+      "summary": [
+        "I designed an urban masterplan and modelled a mixed-use residential development in Revit for my final-year master’s project.",
+        "Pour mon projet de dernière année de master, j’ai conçu un plan directeur urbain et modélisé un ensemble mixte à dominante résidentielle dans Revit.",
+        "Nell’ultimo anno di magistrale ho sviluppato un masterplan urbano e modellato in Revit un complesso a uso misto a prevalenza residenziale.",
+        "Im letzten Jahr meines Masterstudiums entwarf ich einen städtebaulichen Masterplan und modellierte eine gemischt genutzte Wohnüberbauung in Revit."
+      ],
+      "context": [
+        "Two towers and a lower residential block frame a series of stepped courtyards. Stairs and footbridges connect the buildings across the slope.",
+        "Deux tours et un immeuble d’habitation plus bas encadrent une série de cours en gradins. Des escaliers et des passerelles relient les bâtiments sur le terrain en pente.",
+        "Due torri e un edificio residenziale più basso delimitano una serie di corti terrazzate. Scale e passerelle pedonali collegano gli edifici lungo il pendio.",
+        "Zwei Türme und ein niedrigerer Wohnbau fassen eine Reihe terrassierter Innenhöfe ein. Treppen und Fussgängerbrücken verbinden die Gebäude am Hang."
+      ],
+      "work": [
+        "I developed the urban masterplan and the mixed-use housing proposal independently in Revit during the final year of my master’s in architecture at Politecnico di Torino.",
+        "En dernière année de master en architecture au Politecnico di Torino, j’ai réalisé seul dans Revit le plan directeur urbain et le projet d’ensemble mixte à dominante résidentielle.",
+        "Ho sviluppato in autonomia con Revit sia il masterplan urbano sia il progetto del complesso a uso misto a prevalenza residenziale, durante l’ultimo anno della laurea magistrale in architettura al Politecnico di Torino.",
+        "Im letzten Jahr meines Architekturmasters am Politecnico di Torino erarbeitete ich den städtebaulichen Masterplan und den Entwurf der gemischt genutzten Wohnüberbauung eigenständig in Revit."
+      ],
+      "slides": [
+        {
+          "file": "cusco-overview.webp",
+          "credit": "Pierluigi Ciullo",
+          "caption": [
+            "Overall view of the terraced courtyards",
+            "Vue d’ensemble des cours en gradins",
+            "Vista d’insieme delle corti terrazzate",
+            "Gesamtansicht der terrassierten Innenhöfe"
+          ]
+        },
+        {
+          "file": "cusco-bridges.webp",
+          "credit": "Pierluigi Ciullo",
+          "caption": [
+            "Footbridges between the buildings",
+            "Passerelles entre les bâtiments",
+            "Passerelle tra gli edifici",
+            "Fussgängerbrücken zwischen den Gebäuden"
+          ]
+        },
+        {
+          "file": "cusco-facade.webp",
+          "credit": "Pierluigi Ciullo",
+          "caption": [
+            "Residential façade and planted terraces",
+            "Façade des logements et terrasses végétalisées",
+            "Facciata residenziale e terrazze verdi",
+            "Wohnfassade und begrünte Terrassen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "turin-villa",
+      "category": "personal",
+      "name": [
+        "Villa in the Turin Hills",
+        "Villa sur les hauteurs de Turin",
+        "Villa sulla collina torinese",
+        "Villa in den Hügeln von Turin"
+      ],
+      "city": [
+        "Turin, Italy",
+        "Turin, Italie",
+        "Torino, Italia",
+        "Turin, Italien"
+      ],
+      "role": [
+        "Concept study",
+        "Étude de concept",
+        "Studio di concept",
+        "Konzeptstudie"
+      ],
+      "software": "Revit",
+      "summary": [
+        "A Revit concept study for a small villa on a wooded slope, with two contrasting façade options.",
+        "Étude dans Revit d’une petite villa sur un versant boisé, avec deux variantes de façade.",
+        "Studio in Revit per una piccola villa su un pendio boscoso, con due varianti di facciata.",
+        "Konzeptstudie in Revit für eine kleine Villa an einem bewaldeten Hang mit zwei Fassadenvarianten."
+      ],
+      "context": [
+        "The villa steps into the hillside. A terrace extends over the entrance, and the upper floor projects towards the trees.",
+        "La villa s’inscrit dans la pente. Une terrasse surplombe l’entrée et l’étage s’avance en porte-à-faux vers les arbres.",
+        "La villa segue la pendenza del terreno. Una terrazza copre l’ingresso e il piano superiore si protende verso gli alberi.",
+        "Die Villa fügt sich in den Hang ein. Eine Terrasse überspannt den Eingang, das Obergeschoss kragt in Richtung der Bäume aus."
+      ],
+      "work": [
+        "I developed the concept in Revit. The two views compare dark vertical cladding with a lighter, horizontally textured façade.",
+        "J’ai développé le concept dans Revit. Les deux vues comparent un bardage vertical sombre et une façade plus claire à relief horizontal.",
+        "Ho sviluppato il concept in Revit. Le due viste mettono a confronto un rivestimento scuro a doghe verticali e una facciata chiara con una trama orizzontale.",
+        "Ich entwickelte das Konzept in Revit. Die beiden Ansichten zeigen eine dunkle vertikale Verkleidung und eine helle, horizontal strukturierte Fassade im Vergleich."
+      ],
+      "slides": [
+        {
+          "file": "turin-villa-dark.webp",
+          "credit": "Pierluigi Ciullo",
+          "option": "A",
+          "caption": [
+            "A · Dark vertical cladding",
+            "A · Bardage vertical sombre",
+            "A · Rivestimento scuro verticale",
+            "A · Dunkle vertikale Verkleidung"
+          ]
+        },
+        {
+          "file": "turin-villa-light.webp",
+          "credit": "Pierluigi Ciullo",
+          "option": "B",
+          "caption": [
+            "B · Light horizontal finish",
+            "B · Façade claire à relief horizontal",
+            "B · Facciata chiara a trama orizzontale",
+            "B · Helle horizontale Struktur"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lecce-library",
+      "category": "personal",
+      "name": [
+        "Lecce Library",
+        "Bibliothèque de Lecce",
+        "Biblioteca di Lecce",
+        "Bibliothek in Lecce"
+      ],
+      "city": [
+        "Lecce, Italy",
+        "Lecce, Italie",
+        "Lecce, Italia",
+        "Lecce, Italien"
+      ],
+      "role": [
+        "High school project",
+        "Projet de lycée",
+        "Progetto delle scuole superiori",
+        "Schulprojekt"
+      ],
+      "period": "2007",
+      "summary": [
+        "I designed this library in 2007, while I was still in high school. The reading rooms look onto a courtyard shaded by an olive tree.",
+        "J’ai conçu cette bibliothèque en 2007, lorsque j’étais au lycée. Les salles de lecture donnent sur une cour ombragée par un olivier.",
+        "Ho progettato questa biblioteca nel 2007, quando frequentavo le scuole superiori. Le sale di lettura si affacciano su una corte ombreggiata da un ulivo.",
+        "Ich entwarf diese Bibliothek 2007 während meiner Schulzeit. Die Lesesäle blicken auf einen Innenhof, in dem ein Olivenbaum Schatten spendet."
+      ],
+      "context": [
+        "A curved glass façade marks the entrance. Inside, a broad staircase rises alongside the courtyard, with views through to the reading rooms.",
+        "Une façade vitrée incurvée marque l’entrée. À l’intérieur, un large escalier longe la cour et offre des vues sur les salles de lecture.",
+        "Una facciata vetrata curva segna l’ingresso. All’interno, un’ampia scala costeggia la corte e lascia intravedere le sale di lettura.",
+        "Eine geschwungene Glasfassade markiert den Eingang. Im Inneren führt eine breite Treppe am Hof entlang und gibt den Blick auf die Lesesäle frei."
+      ],
+      "work": [
+        "I designed the library at high school in 2007. Years later, I revisited the project using my original documents to visualise the building from the entrance square to the reading desks.",
+        "J’ai conçu cette bibliothèque au lycée en 2007. Des années plus tard, j’ai repris mes documents d’origine pour visualiser le parcours du parvis aux tables de lecture.",
+        "Ho progettato la biblioteca nel 2007, alle superiori. Anni dopo ho ripreso gli elaborati originali per visualizzare il percorso dalla piazza d’ingresso ai tavoli di lettura.",
+        "Ich entwarf die Bibliothek 2007 während meiner Schulzeit. Jahre später nutzte ich meine ursprünglichen Unterlagen, um den Weg vom Vorplatz bis zu den Lesetischen zu visualisieren."
+      ],
+      "slides": [
+        {
+          "file": "lecce-entrance.webp",
+          "credit": "Pierluigi Ciullo",
+          "caption": [
+            "Entrance square and curved glass façade",
+            "Parvis et façade vitrée incurvée",
+            "Piazza d’ingresso e vetrata curva",
+            "Vorplatz und geschwungene Glasfassade"
+          ]
+        },
+        {
+          "file": "lecce-overview.webp",
+          "credit": "Pierluigi Ciullo",
+          "caption": [
+            "View from above the square",
+            "Vue en hauteur depuis le parvis",
+            "Vista dall’alto della piazza e dell’edificio",
+            "Blick über den Vorplatz auf das Gebäude"
+          ]
+        },
+        {
+          "file": "lecce-stair.webp",
+          "credit": "Pierluigi Ciullo",
+          "caption": [
+            "Main staircase beside the courtyard",
+            "Escalier principal le long de la cour",
+            "Scala principale lungo la corte",
+            "Haupttreppe am Innenhof"
+          ]
+        },
+        {
+          "file": "lecce-courtyard.webp",
+          "credit": "Pierluigi Ciullo",
+          "caption": [
+            "Reading desks overlooking the olive tree",
+            "Tables de lecture donnant sur l’olivier",
+            "Tavoli di lettura affacciati sull’ulivo",
+            "Lesetische mit Blick auf den Olivenbaum"
+          ]
+        }
+      ]
     }
   ],
   "jobs": [
@@ -1761,29 +2140,48 @@ function createPage(data, lang, cv) {
   </div>
 </header>`
   }
+  const categoryOf = p => p.category || 'professional'
+  const categories = ['professional','personal','home-lab']
+  const collection = key => projects.filter(p=>categoryOf(p)===key)
+  function categoryButtons() {
+    return `<div class="project-tabs" role="group" aria-label="${t('collection')}">${categories.map(key=>
+      `<button type="button" data-category="${key}" aria-controls="project-results" aria-pressed="${key==='professional'}">${t(key)}</button>`
+    ).join('')}</div>`
+  }
   function sectionHeading(label,n,mode) {
-    return `<div class="section-heading"><h2>${t(label)}<sup>${num(n)}</sup></h2>
+    return `<div class="section-heading"><h2>${t(label)}<sup${label==='work'?' aria-live="polite"':''}>${num(n)}</sup></h2>
+    ${label==='work'?categoryButtons():''}
     <div class="switcher" role="group" aria-label="${t(label)}">${['list','extended'].map(view=>`<button type="button" data-view="${view}" aria-pressed="${mode===view}">${icon(view)}${t(view)}</button>`).join('')}</div></div>`
   }
   const sourceLink = (p,label=p.source?.[0]) => p.source ? external(p.source[1],label,`${txt(p.name)} · ${p.sourceLabel ? txt(p.sourceLabel) : t('projectPage')} · ${p.source[0]}`) : ''
+  function previews(p) {
+    return `<div class="previews" role="group" aria-label="${t('images')} · ${txt(p.name)}">${p.slides.map((s,n)=>
+      `<button type="button" aria-pressed="${n===0}" data-preview="${n}" aria-label="${t('show')} · ${txt(s.caption)}" title="${txt(s.caption)}">${s.option||num(n+1)}</button>`
+    ).join('')}</div>`
+  }
   function entry(p,i) {
     const slide = p.slides[0]
-    const size = ['wide','narrow','wide','narrow','narrow','wide','half','half','half','half','half','half'][i] || 'half'
-    return `<article class="entry ${size}" id="item-${p.id}">
-        <span class="photo"><img src="img/${slide.file}" alt="${txt(p.name)} · ${txt(slide.caption)}" ${i===0?'fetchpriority="high"':i>1?'loading="lazy"':''} decoding="async"></span>
+    const personal = categoryOf(p)==='personal'
+    const size = personal ? 'half' : ['wide','narrow','wide','narrow','narrow','wide','half','half','half','half','half','half'][i] || 'half'
+    return `<article class="entry ${size}" id="item-${p.id}" data-section="${categoryOf(p)}">
+        <span class="photo"><img src="img/${slide.file}" alt="${txt(p.name)} · ${txt(slide.caption)}" ${personal||i>1?'loading="lazy"':i===0?'fetchpriority="high"':''} decoding="async"></span>
         <span class="number">${num(i+1)}</span>
         <h3><a class="open" data-project="${p.id}" href="img/${slide.file}" aria-label="${t('view')} · ${txt(p.name)}">${txt(p.name)}</a></h3>
-        <span class="place">${txt(p.city)}<span class="employer-name"> · ${txt(p.firm)}</span></span>
+        <span class="place">${txt(p.city)}<span class="employer-name"> · ${personal?txt(p.role):txt(p.firm)}</span></span>
         <span class="position">${txt(p.role)}</span>
         <span class="plus">${icon('plus')}</span>
-      <div class="attribution">${sourceLink(p,`<span class="source-name">${txt(p.source[0])}</span><span class="source-label">${p.sourceLabel ? txt(p.sourceLabel) : t('projectPage')}</span>`)}</div>
+      <div class="attribution">${personal ? `<span class="project-meta">${txt(p.software || p.period)}</span>${previews(p)}` : sourceLink(p,`<span class="source-name">${txt(p.source[0])}</span><span class="source-label">${p.sourceLabel ? txt(p.sourceLabel) : t('projectPage')}</span>`)}</div>
       <p class="summary">${txt(p.summary)}</p>
     </article>`
   }
   function work() {
-    return `<section id="work" data-mode="extended">${sectionHeading('work',projects.length,'extended')}
+    return `<section id="work" data-mode="extended" data-section="professional">${sectionHeading('work',collection('professional').length,'extended')}
+      <div id="project-results">
+      <p class="render-note">${t('personalRenders')}</p>
       <div class="columns" aria-hidden="true"><span>№</span><span>${t('project')}</span><span>${t('place')}</span><span>${t('job')}</span><span>${t('projectSource')}</span></div>
-      <div class="projects">${projects.map(entry).join('\n')}</div>
+      <div class="projects">${categories.map(key=>collection(key).map(entry).join('\n')).join('\n')}</div>
+      <p class="empty-projects" role="status" hidden>${t('emptyProjects')}</p>
+      </div>
     </section>`
   }
   function career() {
@@ -1859,26 +2257,31 @@ function createPage(data, lang, cv) {
     </main>
     ${footer()}${cv?'':'<dialog aria-labelledby="project-name"></dialog>'}`
   }
-  function projectDetail(p, index) {
+  function projectDetail(p, index, pool=collection(categoryOf(p))) {
+    const personal = categoryOf(p)==='personal'
+    const facts = personal
+      ? [p.city,p.role,p.school,p.software,p.period].filter(Boolean).map(txt).join(' · ')
+      : `${txt(p.city)}<br>${t('employer')} · ${txt(p.firm)}<br>${txt(p.role)} · ${txt(p.period)}`
     return `<div class="sheet">
-      <div class="sheetbar"><span>${t('work')} &nbsp; ${num(index+1)} / ${num(projects.length)}</span>
+      <div class="sheetbar"><span>${t(categoryOf(p))} &nbsp; ${num(pool.indexOf(p)+1)} / ${num(pool.length)}</span>
         <button id="close" aria-label="${t('close')}" autofocus>${icon('close')}</button></div>
       <figure>
         <a class="full" target="_blank" rel="noopener" aria-label="${t('full')}"><img alt=""></a>
         <div class="slideline"><figcaption aria-live="polite"></figcaption>
           ${p.slides.length>1?`<div class="arrows"><button data-step="-1" aria-label="${t('prevImg')}">${icon('left')}</button><span></span><button data-step="1" aria-label="${t('nextImg')}">${icon('right')}</button></div>`:''}
         </div>
+        ${personal ? `<p class="render-note">${t('personalRenders')}</p>` : ''}
       </figure>
       <div class="story">
         <h2 id="project-name">${txt(p.name)}</h2>
-        <div class="facts">${txt(p.city)}<br>${t('employer')} · ${txt(p.firm)}<br>${txt(p.role)} · ${txt(p.period)}</div>
+        <div class="facts">${facts}</div>
         <p>${txt(p.context)}</p><p>${txt(p.work||p.summary)}</p>
-        <div class="office-link"><span>${t('projectSource')}</span>${sourceLink(p)}${p.gallery ? external(p.imageSource,txt(p.gallery)) : ''}${p.campusSource ? external(p.campusSource[1],t('campus')) : ''}</div>
-        <button id="next">${t('next')}${icon('right')}</button>
+        ${p.source ? `<div class="office-link"><span>${t('projectSource')}</span>${sourceLink(p)}${p.gallery ? external(p.imageSource,txt(p.gallery)) : ''}${p.campusSource ? external(p.campusSource[1],t('campus')) : ''}</div>` : ''}
+        ${pool.length>1 ? `<button id="next">${t('next')}${icon('right')}</button>` : ''}
       </div>
     </div>`
   }
-  return {render, projectDetail, local, num, title:'Pierluigi Ciullo — '+(cv?local(data.words.cvTitle)+' · ':'')+local(data.words.role), description:local(data.words[cv?'profile':'intro'])}
+  return {render, projectDetail, local, num, categoryOf, categories, collection, title:'Pierluigi Ciullo — '+(cv?local(data.words.cvTitle)+' · ':'')+local(data.words.role), description:local(data.words[cv?'profile':'intro'])}
 }
 if (typeof module !== 'undefined') module.exports = createPage
 </script>
@@ -1972,22 +2375,45 @@ if (typeof module !== 'undefined') module.exports = createPage
   filter.className = 'country-filter'
   filter.setAttribute('role','group')
   filter.setAttribute('aria-label', labels[0])
-  const cards = Array.from(document.querySelectorAll('#work .entry'))
-  const sizes = ['wide','narrow','wide','narrow','narrow','wide','half','half','half','half','half','half']
+  const work = $('#work')
+  const categoryButtons = [...work.querySelectorAll('[data-category]')]
   const ids = ['all',...Object.keys(countries)]
-  let active = projects
+  const byID = new Map(projects.map(p=>[p.id,p]))
+  const cards = projects.map(p => document.getElementById('item-'+p.id))
+  const originalSizes = cards.map(card=>card.classList[1])
+  const professional = page.collection('professional')
+  let category = 'professional'
+  let country = 'all'
+  let active = professional
+
   function selectCountry(key) {
-    active = key === 'all' ? projects : projects.filter(p=>countries[key].includes(p.id))
-    const shown = cards.filter(card=>active.some(p=>card.id==='item-'+p.id))
+    country = key
+    active = category!=='professional' ? page.collection(category) :
+      key==='all' ? professional : professional.filter(p=>countries[key].includes(p.id))
+    const count = active.length
+    $('#work h2 sup').textContent = page.num(count)
+    work.dataset.section = category
+    filter.hidden = category!=='professional'
+    work.querySelector('.switcher').hidden = !count
+    work.querySelector('.columns').hidden = !count
+    work.querySelector('.projects').hidden = !count
+    work.querySelector('.empty-projects').hidden = !!count
+    const columns = work.querySelector('.columns').children
+    columns[3].textContent = page.local(portfolio.words[category==='personal'?'personalType':'job'])
+    columns[4].textContent = page.local(portfolio.words[category==='personal'?'projectDetails':'projectSource'])
     cards.forEach((card,i)=>{
-      const pos = shown.indexOf(card)
+      const pos = active.indexOf(projects[i])
       card.hidden = pos < 0
-      const size = key==='all' ? sizes[i] : shown.length===1 ? 'wide' :
-        shown.length===2 ? (key==='uk' ? sizes[pos] : 'half') : ['wide','narrow','narrow','wide','half','half'][pos]
+      if (pos < 0) return
+      const size = category==='personal' || key==='all' ? originalSizes[i] :
+        count===1 ? 'wide' : count===2 ? (key==='uk' ? originalSizes[pos] : 'half') :
+        ['wide','narrow','narrow','wide','half','half'][pos]
       card.classList.remove('wide','narrow','half','third')
       card.classList.add(size || 'half')
+      card.querySelector('.number').textContent = page.num(pos+1)
     })
-    Array.from(filter.children).forEach((button,i)=>button.setAttribute('aria-pressed',String(ids[i]===key)))
+    categoryButtons.forEach(b=>b.setAttribute('aria-pressed',String(category===b.dataset.category)))
+    Array.from(filter.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(ids[i]===key)))
   }
   ids.forEach((key,i)=>{
     const button = document.createElement('button')
@@ -1996,9 +2422,36 @@ if (typeof module !== 'undefined') module.exports = createPage
     button.onclick = ()=>selectCountry(key)
     filter.append(button)
   })
-  document.querySelector('#work .columns').before(filter)
-  selectCountry('all')
+  $('#project-results').before(filter)
 
+  // Section links are shareable. A project link takes precedence over a stale section.
+  function setCategory(key, writeURL = false) {
+    category = page.categories.includes(key) ? key : 'professional'
+    selectCountry(country)
+    if (!writeURL) return
+    const next = new URL(location.href)
+    if (category==='professional') next.searchParams.delete('section')
+    else next.searchParams.set('section',category)
+    next.hash = 'work'
+    history.replaceState(null,'',next)
+  }
+  categoryButtons.forEach(button=>button.onclick=()=>setCategory(button.dataset.category,true))
+
+  // Preview a rendering in place. Opening the gallery starts at that view.
+  for (const card of cards) {
+    const controls = [...card.querySelectorAll('[data-preview]')]
+    if (!controls.length) continue
+    const link = card.querySelector('.open')
+    const project = byID.get(link.dataset.project)
+    controls.forEach((button,i)=>button.onclick=()=>{
+      const slide = project.slides[i]
+      const image = card.querySelector('img')
+      image.alt = page.local(project.name)+' · '+page.local(slide.caption)
+      image.src = 'img/'+slide.file
+      link.dataset.start = i
+      controls.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+    })
+  }
   const dialog = $('dialog')
   let opener
   let currentProject
@@ -2024,19 +2477,19 @@ if (typeof module !== 'undefined') module.exports = createPage
     } else captionEl.append(credit)
     if (photos.length > 1) $('.arrows span').textContent = page.num(currentImage+1)+' / '+page.num(photos.length)
   }
-  function display(index) {
+  function display(index, startImage=0) {
     currentProject = index
     const project = projects[index]
-    dialog.innerHTML = page.projectDetail(project,index)
-    slide(0)
+    const pool = active.includes(project) ? active : page.collection(page.categoryOf(project))
+    dialog.innerHTML = page.projectDetail(project,index,pool)
+    slide(startImage)
     if (!dialog.open) dialog.showModal()
     dialog.scrollTop = 0
     $('#close').focus({preventScroll:true})
     $('#close').onclick = dismiss
-    $('#next').onclick = () => {
-      const pool = active.includes(project) ? active : projects
+    if ($('#next')) $('#next').onclick = () => {
       const next = projects.indexOf(pool[(pool.indexOf(project)+1)%pool.length])
-      history.replaceState(history.state,'','#project-'+projects[next].id)
+      history.replaceState({...history.state, startImage:0},'','#project-'+projects[next].id)
       display(next)
     }
     dialog.querySelectorAll('[data-step]').forEach(btn => {
@@ -2056,14 +2509,18 @@ if (typeof module !== 'undefined') module.exports = createPage
   function dismiss() {
     if (history.state?.gallery) history.back()
     else {
-      history.replaceState(null,'',location.pathname+location.search+'#work')
+      setCategory(category,true)
       sync()
+      work.scrollIntoView()
     }
   }
   function sync() {
-    const i = projects.findIndex(p => '#project-'+p.id===location.hash)
-    if (i>=0) display(i)
-    else if (dialog.open) {
+    const target = byID.get(location.hash.replace(/^#(?:item|project)-/,''))
+    const section = new URL(location.href).searchParams.get('section')
+    setCategory(target ? page.categoryOf(target) : section)
+    if (target && location.hash==='#project-'+target.id) {
+      display(projects.indexOf(target),history.state?.startImage || 0)
+    } else if (dialog.open) {
       dialog.close()
       opener?.focus({preventScroll:true})
       opener = null
@@ -2076,7 +2533,7 @@ if (typeof module !== 'undefined') module.exports = createPage
       if (event.metaKey||event.ctrlKey||event.shiftKey||event.altKey) return
       event.preventDefault()
       opener=link
-      history.pushState({gallery:true},'',link.href)
+      history.pushState({gallery:true,startImage:Number(link.dataset.start)||0},'',link.href)
       sync()
     }
   })
@@ -2088,7 +2545,7 @@ if (typeof module !== 'undefined') module.exports = createPage
       slide(currentImage+(event.key==='ArrowRight'?1:-1))
     }
   }
-  window.addEventListener('hashchange',sync)
+  window.addEventListener('popstate',sync)
   sync()
 })()
 </script>
