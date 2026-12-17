@@ -40,3 +40,10 @@ for (const lang of ['en','fr','it','de']) {
   }
 }
 console.log('Checked both pages, all project details, links, image files and credits in four languages.')
+// A new entry must also reach the translated pages and country selector.
+for (const file of ['index.html','cv.html']) {
+  const html = fs.readFileSync(file, 'utf8')
+  for (const script of ['content.js','localize.js','app.js']) {
+    assert(html.includes('<script>\n'+fs.readFileSync(script,'utf8')+'</script>'), file+' needs regeneration for '+script)
+  }
+}

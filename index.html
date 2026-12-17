@@ -9,174 +9,6 @@
 <link rel="icon" href="mark.svg?v=7b79eca7d45c">
 <link rel="preload" href="fonts/inter-400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="style.css?v=051505941a12">
-<script>
-// This template runs in both the browser and the static HTML generator.
-function createPage(data, lang, cv) {
-  const languages = ['en', 'fr', 'it', 'de']
-  const languageNames = ['English','Français','Italiano','Deutsch']
-  const local = value => Array.isArray(value) ? value[languages.indexOf(lang)] : value
-  const escape = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
-  const txt = v => escape(local(v))
-  const t = key => txt(data.words[key])
-  const num = n => String(n).padStart(2,'0')
-  const {projects,jobs} = data
-  const email = 'pierluigi.ciullo@gmail.com'
-  const linkedin = 'https://ch.linkedin.com/in/pierluigiciullo/en'
-  const home = cv ? 'index.html?lang='+lang : ''
-  const cvPage = 'cv.html?lang='+lang
-  const external = (url,label,title='') => `<a class="external" href="${escape(url)}" target="_blank" rel="noopener" ${title ? `aria-label="${title}"` : ''}>${label}${icon('out')}</a>`
-  const shapes = {
-    out:'M4 16 16 4M5 4h11v11', down:'m5 8 5 5 5-5', up:'M10 18V2M3 9l7-7 7 7',
-    printer:'M5 7V2h10v5M5 15H2V7h16v8h-3M5 12h10v6H5zM14 9.5h1.5',
-    mail:'M1.5 3.5h17v13h-17zM2 4l8 6 8-6',
-    network:'M2 2h16v16H2zM6 8v6M6 5v1.5M9.5 8v6M9.5 10.5a2.4 2.4 0 0 1 4.8 0V14',
-    plus:'M2 10h16M10 2v16', close:'M3 3l14 14M17 3 3 17',
-    right:'M1 10h17M11 3l7 7-7 7', left:'M19 10H2M9 3l-7 7 7 7',
-    list:'M1 4h18M1 10h18M1 16h18', extended:'M1 3h7v14H1zM12 3h7v14h-7z'
-  }
-  function icon(name) {
-    return `<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="${shapes[name]}"/></svg>`
-  }
-  function header() {
-    const link = (id,label) => `<a href="${home}#${id}">${t(label)}</a>`
-    return `<a class="skip" href="#main">${t('skip')}</a>
-<header class="masthead wrap">
-  <a class="logo" href="${home}#top" aria-label="BIMTHISWAY">
-    <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="currentColor"><path d="M1 9 21 1v5L1 14zm0 8L31 5v5L1 22zm0 8 30-12v5L1 30z"/></svg>
-    BIMTHISWAY
-  </a>
-  <nav>${link('work','navWork')}<a href="#experience">${t('exp')}</a>${link('about','about')}<a href="${cvPage}"${cv?' aria-current="page"':''}>${t('cv')}</a><a href="#contact">${t('contact')}</a></nav>
-  <div class="settings">
-    <label class="language"><span aria-hidden="true">${lang.toUpperCase()}${icon('down')}</span>
-      <select aria-label="${t('language')}" id="language">${languages.map((l,i)=>`<option lang="${l}" value="${l}"${lang===l?' selected':''}>${languageNames[i]}</option>`).join('')}</select>
-    </label>
-    <button id="theme" type="button" role="switch" aria-checked="false" aria-label="${t('dark')}" title="${t('dark')}"><span></span></button>
-  </div>
-</header>`
-  }
-  function sectionHeading(label,n,mode) {
-    return `<div class="section-heading"><h2>${t(label)}<sup>${num(n)}</sup></h2>
-    <div class="switcher" role="group" aria-label="${t(label)}">${['list','extended'].map(view=>`<button type="button" data-view="${view}" aria-pressed="${mode===view}">${icon(view)}${t(view)}</button>`).join('')}</div></div>`
-  }
-  const sourceLink = (p,label=p.source?.[0]) => p.source ? external(p.source[1],label,`${txt(p.name)} · ${p.sourceLabel ? txt(p.sourceLabel) : t('projectPage')} · ${p.source[0]}`) : ''
-  function entry(p,i) {
-    const slide = p.slides[0]
-    const size = ['wide','narrow','wide','narrow','narrow','wide','half','half','half','half','half','half'][i] || 'half'
-    return `<article class="entry ${size}" id="item-${p.id}">
-        <span class="photo"><img src="img/${slide.file}" alt="${txt(p.name)} · ${txt(slide.caption)}" ${i===0?'fetchpriority="high"':i>1?'loading="lazy"':''} decoding="async"></span>
-        <span class="number">${num(i+1)}</span>
-        <h3><a class="open" data-project="${p.id}" href="img/${slide.file}" aria-label="${t('view')} · ${txt(p.name)}">${txt(p.name)}</a></h3>
-        <span class="place">${txt(p.city)}<span class="employer-name"> · ${txt(p.firm)}</span></span>
-        <span class="position">${txt(p.role)}</span>
-        <span class="plus">${icon('plus')}</span>
-      <div class="attribution">${sourceLink(p,`<span class="source-name">${txt(p.source[0])}</span><span class="source-label">${p.sourceLabel ? txt(p.sourceLabel) : t('projectPage')}</span>`)}</div>
-      <p class="summary">${txt(p.summary)}</p>
-    </article>`
-  }
-  function work() {
-    return `<section id="work" data-mode="extended">${sectionHeading('work',projects.length,'extended')}
-      <div class="columns" aria-hidden="true"><span>№</span><span>${t('project')}</span><span>${t('place')}</span><span>${t('job')}</span><span>${t('projectSource')}</span></div>
-      <div class="projects">${projects.map(entry).join('\n')}</div>
-    </section>`
-  }
-  function career() {
-    const mode = cv?'extended':'list'
-    const reference = id => {
-      const p = projects.find(item=>item.id===id)
-      return `<a data-project="${id}" href="${cv?'https://portfolio.bimthisway.com/'+home:''}#item-${id}">${txt(p.name)}</a>`
-    }
-    return `<section id="experience" data-mode="${mode}">${sectionHeading('exp', jobs.length,mode)}
-    <div class="jobs">${jobs.map(job=>`<details ${cv?'open':''}>
-      <summary><span class="years">${txt(cv?job.dates:job.years)}</span><strong>${txt(job.firm)}</strong><span class="role">${txt(job.role)}</span><span class="plus">${icon('plus')}</span></summary>
-      <div class="description"><span>${txt(job.city)}</span><div><p>${txt(job.description)}</p>${job.links.length?`<div class="related">${job.links.map(reference).join('')}</div>`:''}</div></div>
-    </details>`).join('\n')}</div></section>`
-  }
-  function background() {
-    const languages = t('spoken').split(', ').map(item=>`<span class="proficiency">${item}</span>`).join(', ')
-    const tools = data.toolGroups.map(([label,items]) => `<dt>${t(label)}</dt><dd>${txt(items)}</dd>`).join('')
-    const compact = data.toolGroups.filter(([key])=>key!=='toolExplore').map(([,items])=>txt(items)).join(', ')
-
-    if (cv) return `<dl>
-      <div class="education"><dt>${t('education')}</dt><dd>${t('degree')}<br><span>Politecnico di Torino<br>2008 – 2015</span></dd></div>
-      <div class="tools"><dt>${t('toolsTitle')}</dt><dd>${compact}</dd></div>
-      <div class="certifications"><dt>${t('cert')}</dt>
-        <dd>Effective Agile Project Manager<br><span>Romandie Formation, 2025</span></dd>
-        <dd>Parametric Design in BIM<br><span>Zigurat Institute of Technology, 2022</span></dd>
-      </div>
-      <div class="languages"><dt>${t('languages')}</dt><dd>${languages}</dd></div>
-    </dl>`
-    return `<dl>
-    <dt>${t('education')}</dt><dd>Politecnico di Torino<br>${t('degree')}</dd>
-    ${tools}
-    <dt>${t('languages')}</dt><dd>${languages}</dd>
-    </dl>`
-  }
-  function footer(){
-    return `<footer class="wrap" id="contact">
-      <div><h2>${t('contact')}</h2><a class="email" href="mailto:${email}">${email}${icon('out')}</a></div>
-      <div class="colophon"><span>© Pierluigi Ciullo</span>${external(linkedin,'LinkedIn')}${cv?'':external('https://github.com/bitemybits','GitHub')}<a href="#top">${t('top')} ${icon('up')}</a></div>
-    </footer>`
-  }
-  function resume() {
-    return `<div class="cv-intro">
-        <div>
-          <p class="cv-label">${t('cvTitle')}</p>
-          <h1>Pierluigi Ciullo</h1>
-          <div class="byline"><p>${t('role')}</p><p class="muted">${t('city')}</p></div>
-        </div>
-        <div class="cvbar">
-          <a href="mailto:${email}">${icon('mail')}${email}</a>
-          <a href="${linkedin}" target="_blank" rel="noopener">${icon('network')}LinkedIn</a>
-          <button id="print" type="button">${icon('printer')}${t('print')}</button>
-        </div>
-      </div>
-      <div class="resume">
-        <section class="profile"><h2>${t('profileTitle')}</h2><p>${t('profile')}</p></section>
-        ${career()}
-        <aside>${background()}</aside>
-      </div>`
-  }
-  function render() {
-    return `${header()}
-    <main id="main" class="wrap">
-      ${cv?resume():`<div class="intro">
-        <h1>Pierluigi Ciullo</h1>
-        <div class="profession"><p>${t('role')}</p><p class="muted">${t('city')}</p></div>
-        <p class="lead">${t('intro')}</p>
-        <div class="intro-links"><a href="${cvPage}">${t('viewCV')}${icon('right')}</a>${external(linkedin,t('viewLinkedin'))}</div>
-      </div>
-      ${work()}
-      <section id="automation"><h2>${t('spotlight')}</h2><div><h3>${t('caseTitle')}</h3><p>${t('caseText')}</p></div></section>
-      ${career()}
-      <section id="about"><h2>${t('about')}</h2><div><p>${t('bio1')}</p><p>${t('bio2')}</p><p>${t('bio3')}</p><p>${t('bio4')}</p></div>${background()}</section>`}
-    </main>
-    ${footer()}${cv?'':'<dialog aria-labelledby="project-name"></dialog>'}`
-  }
-  function projectDetail(p, index) {
-    return `<div class="sheet">
-      <div class="sheetbar"><span>${t('work')} &nbsp; ${num(index+1)} / ${num(projects.length)}</span>
-        <button id="close" aria-label="${t('close')}" autofocus>${icon('close')}</button></div>
-      <figure>
-        <a class="full" target="_blank" rel="noopener" aria-label="${t('full')}"><img alt=""></a>
-        <div class="slideline"><figcaption aria-live="polite"></figcaption>
-          ${p.slides.length>1?`<div class="arrows"><button data-step="-1" aria-label="${t('prevImg')}">${icon('left')}</button><span></span><button data-step="1" aria-label="${t('nextImg')}">${icon('right')}</button></div>`:''}
-        </div>
-      </figure>
-      <div class="story">
-        <h2 id="project-name">${txt(p.name)}</h2>
-        <div class="facts">${txt(p.city)}<br>${t('employer')} · ${txt(p.firm)}<br>${txt(p.role)} · ${txt(p.period)}</div>
-        <p>${txt(p.context)}</p><p>${txt(p.work||p.summary)}</p>
-        <div class="office-link"><span>${t('projectSource')}</span>${sourceLink(p)}${p.gallery ? external(p.imageSource,txt(p.gallery)) : ''}${p.campusSource ? external(p.campusSource[1],t('campus')) : ''}</div>
-        <button id="next">${t('next')}${icon('right')}</button>
-      </div>
-    </div>`
-  }
-  return {render, projectDetail, local, num, title:'Pierluigi Ciullo — '+(cv?local(data.words.cvTitle)+' · ':'')+local(data.words.role), description:local(data.words[cv?'profile':'intro'])}
-}
-if (typeof module !== 'undefined') module.exports = createPage
-</script>
-<script defer src="content.js?v=943c9b35fd92"></script>
-<script defer src="app.js?v=2275f53340e2"></script>
 </head>
 <body id="top">
 <div id="page"><a class="skip" href="#main">Skip to content</a>
@@ -369,5 +201,1896 @@ if (typeof module !== 'undefined') module.exports = createPage
       <div><h2>Contact</h2><a class="email" href="mailto:pierluigi.ciullo@gmail.com">pierluigi.ciullo@gmail.com<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
       <div class="colophon"><span>© Pierluigi Ciullo</span><a class="external" href="https://ch.linkedin.com/in/pierluigiciullo/en" target="_blank" rel="noopener" >LinkedIn<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M4 16 16 4M5 4h11v11"/></svg></a><a class="external" href="https://github.com/bitemybits" target="_blank" rel="noopener" >GitHub<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M4 16 16 4M5 4h11v11"/></svg></a><a href="#top">Back to top <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M10 18V2M3 9l7-7 7 7"/></svg></a></div>
     </footer><dialog aria-labelledby="project-name"></dialog></div>
+<script>
+// Localised fields follow the order English, French, Italian, German.
+const portfolio = {
+  "words": {
+    "language": [
+      "Language",
+      "Langue",
+      "Lingua",
+      "Sprache"
+    ],
+    "dark": [
+      "Dark mode",
+      "Mode sombre",
+      "Tema scuro",
+      "Dunkelmodus"
+    ],
+    "city": [
+      "Switzerland",
+      "Suisse",
+      "Svizzera",
+      "Schweiz"
+    ],
+    "exp": [
+      "Experience",
+      "Expérience",
+      "Esperienza",
+      "Erfahrung"
+    ],
+    "about": [
+      "About",
+      "Profil",
+      "Profilo",
+      "Profil"
+    ],
+    "contact": [
+      "Contact",
+      "Contact",
+      "Contatti",
+      "Kontakt"
+    ],
+    "cv": [
+      "CV",
+      "CV",
+      "CV",
+      "Lebenslauf"
+    ],
+    "cvTitle": [
+      "Curriculum vitae",
+      "Curriculum vitæ",
+      "Curriculum vitae",
+      "Lebenslauf"
+    ],
+    "print": [
+      "Print / Save PDF",
+      "Imprimer / Enregistrer en PDF",
+      "Stampa / Salva PDF",
+      "Drucken / Als PDF speichern"
+    ],
+    "role": [
+      "Architect · BIM Coordination & Automation",
+      "Architecte · Coordination BIM et automatisation",
+      "Architetto · Coordinamento BIM e automazione",
+      "Architekt · BIM-Koordination & Automatisierung"
+    ],
+    "view": [
+      "View project",
+      "Voir le projet",
+      "Vedi progetto",
+      "Zum Projekt"
+    ],
+    "next": [
+      "Next project",
+      "Projet suivant",
+      "Progetto successivo",
+      "Nächstes Projekt"
+    ],
+    "close": [
+      "Close project",
+      "Fermer le projet",
+      "Chiudi progetto",
+      "Projekt schliessen"
+    ],
+    "full": [
+      "Open full-size image in new tab",
+      "Ouvrir l’image en grand dans un nouvel onglet",
+      "Apri l’immagine originale in una nuova scheda",
+      "Bild in voller Grösse in neuem Tab öffnen"
+    ],
+    "images": [
+      "Project images",
+      "Images du projet",
+      "Immagini del progetto",
+      "Projektbilder"
+    ],
+    "show": [
+      "Show image",
+      "Afficher l’image",
+      "Mostra immagine",
+      "Bild anzeigen"
+    ],
+    "bio1": [
+      "I’m an architect with over a decade of international experience in architectural design, structural detailing, BIM coordination and BIM management.",
+      "Je suis architecte et j’ai plus de dix ans d’expérience à l’international en conception architecturale, en dessin de détails de structure ainsi qu’en coordination et gestion BIM.",
+      "Sono un architetto con oltre dieci anni di esperienza internazionale nella progettazione architettonica, nel disegno di dettagli strutturali, nel coordinamento e nella gestione BIM.",
+      "Als Architekt habe ich über zehn Jahre internationale Erfahrung im Entwurf, in der Detailplanung von Tragwerken sowie in der BIM-Koordination und im BIM-Management."
+    ],
+    "bio2": [
+      "My career has taken me from architectural practices in Italy and the Netherlands to precast concrete manufacturing in Belgium, Foster + Partners in London and multidisciplinary projects in Switzerland.",
+      "J’ai travaillé dans des bureaux d’architecture en Italie et aux Pays-Bas, puis dans la préfabrication d’éléments en béton en Belgique. Après Foster + Partners à Londres, j’ai rejoint des équipes pluridisciplinaires en Suisse.",
+      "Ho lavorato in studi di architettura in Italia e nei Paesi Bassi, nel settore dei prefabbricati in calcestruzzo in Belgio e da Foster + Partners a Londra. In Svizzera ho seguito progetti multidisciplinari.",
+      "Mein Weg führte mich von Architekturbüros in Italien und den Niederlanden über die Betonfertigteilproduktion in Belgien zu Foster + Partners in London. In der Schweiz arbeite ich an fachübergreifenden Bauprojekten."
+    ],
+    "education": [
+      "Education",
+      "Formation",
+      "Formazione",
+      "Ausbildung"
+    ],
+    "degree": [
+      "Master’s in Architecture (LM-4)",
+      "Master en architecture (LM-4)",
+      "Laurea magistrale in Architettura (LM-4)",
+      "Master in Architektur (LM-4)"
+    ],
+    "tools": [
+      "Tools",
+      "Logiciels et outils",
+      "Strumenti",
+      "Software und Werkzeuge"
+    ],
+    "languages": [
+      "Languages",
+      "Langues",
+      "Lingue",
+      "Sprachen"
+    ],
+    "spoken": [
+      "Italian (native), English C1, French B2, German A2",
+      "Italien (langue maternelle), anglais C1, français B2, allemand A2",
+      "Italiano (madrelingua), inglese C1, francese B2, tedesco A2",
+      "Italienisch (Muttersprache), Englisch C1, Französisch B2, Deutsch A2"
+    ],
+    "top": [
+      "Back to top",
+      "Haut de page",
+      "Torna in alto",
+      "Nach oben"
+    ],
+    "cert": [
+      "Certifications",
+      "Certifications",
+      "Certificazioni",
+      "Zertifikate"
+    ],
+    "skill": [
+      "Model coordination, quality assurance and asset data",
+      "Coordination BIM, contrôle qualité et données d’exploitation",
+      "Coordinamento BIM, controllo qualità e dati per la gestione",
+      "Modellkoordination, Qualitätssicherung und Anlagendaten"
+    ],
+    "work": [
+      "Selected projects",
+      "Sélection de projets",
+      "Progetti selezionati",
+      "Ausgewählte Projekte"
+    ],
+    "extended": [
+      "Extended",
+      "Détaillé",
+      "Estesa",
+      "Ausführlich"
+    ],
+    "list": [
+      "List",
+      "Liste",
+      "Elenco",
+      "Liste"
+    ],
+    "intro": [
+      "I help architects, engineers and contractors coordinate complex projects. I develop tools that improve model quality, automate repetitive work and make construction data easier to use.",
+      "J’aide les architectes, les ingénieurs et les entreprises de construction à coordonner des projets complexes. Je développe des outils pour améliorer la qualité des maquettes, automatiser les tâches répétitives et faciliter l’exploitation des données du projet.",
+      "Aiuto architetti, ingegneri e imprese di costruzione a coordinare progetti complessi. Sviluppo strumenti per migliorare la qualità dei modelli, automatizzare le attività ripetitive e semplificare l’uso dei dati di progetto.",
+      "Ich unterstütze Architektur- und Ingenieurbüros sowie Bauunternehmen bei der Koordination komplexer Projekte. Ich entwickle Werkzeuge, die die Modellqualität verbessern, wiederkehrende Aufgaben automatisieren und die Arbeit mit Baudaten erleichtern."
+    ],
+    "office": [
+      "Practice",
+      "Bureau",
+      "Studio",
+      "Büro"
+    ],
+    "project": [
+      "Project",
+      "Projet",
+      "Progetto",
+      "Projekt"
+    ],
+    "place": [
+      "Location",
+      "Lieu",
+      "Luogo",
+      "Ort"
+    ],
+    "job": [
+      "Role",
+      "Fonction",
+      "Ruolo",
+      "Funktion"
+    ],
+    "prevImg": [
+      "Previous image",
+      "Image précédente",
+      "Immagine precedente",
+      "Vorheriges Bild"
+    ],
+    "nextImg": [
+      "Next image",
+      "Image suivante",
+      "Immagine successiva",
+      "Nächstes Bild"
+    ],
+    "projectPage": [
+      "Project page",
+      "Page du projet",
+      "Pagina del progetto",
+      "Projektseite"
+    ],
+    "skip": [
+      "Skip to content",
+      "Aller au contenu",
+      "Vai al contenuto",
+      "Zum Inhalt"
+    ],
+    "profileTitle": [
+      "Profile",
+      "Profil",
+      "Profilo",
+      "Profil"
+    ],
+    "toolsTitle": [
+      "Tools and standards",
+      "Outils et normes",
+      "Strumenti e standard",
+      "Software und Standards"
+    ],
+    "profile": [
+      "Architect with over ten years in design, structural modelling and BIM. I coordinate multidisciplinary teams, translate client requirements into model checks and build Revit tools with Dynamo and Python. My work ranges from coordinating more than 40 models on a 12-tower campus to checking equipment data for handover at WHO headquarters.",
+      "Architecte avec plus de dix ans d’expérience en conception, modélisation de structures et BIM. Je coordonne des équipes pluridisciplinaires, traduis les exigences du maître d’ouvrage en contrôles de maquettes et développe des outils Revit avec Dynamo et Python. Mes missions vont de la coordination de plus de 40 maquettes pour un campus de 12 tours au contrôle des données d’équipements à remettre à l’exploitant du siège de l’OMS.",
+      "Architetto con oltre dieci anni di esperienza tra progettazione, modellazione strutturale e BIM. Coordino gruppi multidisciplinari, traduco le richieste del committente in controlli sui modelli e sviluppo strumenti per Revit con Dynamo e Python. Ho coordinato oltre 40 modelli per un campus di 12 torri e verificato i dati delle apparecchiature per la consegna della sede dell’OMS.",
+      "Architekt mit über zehn Jahren Erfahrung in Planung, Tragwerksmodellierung und BIM. Ich koordiniere interdisziplinäre Teams, übersetze die Vorgaben der Bauherrschaft in Prüfregeln für Modelle und entwickle Revit-Werkzeuge mit Dynamo und Python. Für zwölf Hochhäuser in Shenzhen koordinierte ich über 40 Modelle. Am WHO-Hauptsitz in Genf prüfte ich die Anlagendaten vor der Übergabe an den Betrieb."
+    ],
+    "viewCV": [
+      "View my CV",
+      "Voir mon CV",
+      "Vedi il mio CV",
+      "Lebenslauf ansehen"
+    ],
+    "viewLinkedin": [
+      "LinkedIn",
+      "LinkedIn",
+      "LinkedIn",
+      "LinkedIn"
+    ],
+    "spotlight": [
+      "Automation",
+      "Automatisation",
+      "Automazione",
+      "Automatisierung"
+    ],
+    "caseTitle": [
+      "From Revit to tender documents",
+      "De Revit au dossier d’appel d’offres",
+      "Da Revit ai documenti d’appalto",
+      "Von Revit zur Ausschreibung"
+    ],
+    "caseText": [
+      "When a lab layout changed, planners had to update the equipment schedules and the tender documents. At Laborplaner Tonelli, I wrote Dynamo scripts to update Revit parameters and schedules, then extract the data for tendering. Planners could rerun the scripts after each revision instead of copying values by hand.",
+      "Chaque modification de l’agencement d’un laboratoire obligeait les planificateurs à revoir les listes d’équipements et les pièces de l’appel d’offres. Chez Laborplaner Tonelli, j’ai développé des scripts Dynamo qui mettent à jour les paramètres et les nomenclatures Revit, puis extraient les données nécessaires aux soumissions. À chaque révision, l’équipe pouvait relancer les scripts sans ressaisir les valeurs.",
+      "Ogni modifica alla disposizione di un laboratorio richiedeva di aggiornare gli elenchi delle apparecchiature e i documenti d’appalto. Da Laborplaner Tonelli ho scritto script Dynamo per aggiornare parametri e abachi in Revit ed estrarre i dati per la gara. A ogni revisione, i progettisti potevano rieseguire gli script senza ricopiare i valori a mano.",
+      "Mit jeder Änderung am Laborgrundriss musste das Planungsteam die Ausstattungslisten und die Ausschreibungsunterlagen nachführen. Bei Laborplaner Tonelli schrieb ich dafür Dynamo-Skripte. Sie aktualisierten Parameter und Bauteillisten in Revit und lasen die Daten für die Ausschreibung aus. Nach jeder Änderung konnte das Team die Skripte erneut ausführen, statt die Werte von Hand zu übertragen."
+    ],
+    "toolModel": [
+      "BIM & Design Coordination",
+      "BIM et coordination des études",
+      "BIM e coordinamento della progettazione",
+      "BIM- und Planungskoordination"
+    ],
+    "toolExchange": [
+      "Information Management & openBIM",
+      "Gestion de l’information et openBIM",
+      "Gestione informativa e openBIM",
+      "Informationsmanagement & openBIM"
+    ],
+    "toolCode": [
+      "Programming & Automation",
+      "Programmation et automatisation",
+      "Programmazione e automazione",
+      "Programmierung & Automatisierung"
+    ],
+    "toolExplore": [
+      "Professional Development",
+      "Formation continue",
+      "Aggiornamento professionale",
+      "Weiterbildung"
+    ],
+    "navWork": [
+      "Projects",
+      "Projets",
+      "Progetti",
+      "Projekte"
+    ],
+    "employer": [
+      "Employer",
+      "Employeur",
+      "Datore di lavoro",
+      "Arbeitgeber"
+    ],
+    "projectSource": [
+      "Project source",
+      "Source du projet",
+      "Fonte del progetto",
+      "Projektquelle"
+    ],
+    "toolIT": [
+      "Systems & Infrastructure",
+      "Systèmes et infrastructure",
+      "Sistemi e infrastrutture",
+      "Systeme & Infrastruktur"
+    ],
+    "campus": [
+      "Campus extension",
+      "Extension du campus",
+      "Ampliamento del campus",
+      "Campuserweiterung"
+    ],
+    "bio3": [
+      "Today, I focus on BIM coordination, data quality and automation. I enjoy understanding how people work, identifying recurring problems and developing practical solutions with Revit, Dynamo and Python.",
+      "Aujourd’hui, je me concentre sur la coordination BIM, la qualité des données et l’automatisation. J’aime comprendre comment les équipes travaillent, repérer les problèmes récurrents et trouver des solutions concrètes avec Revit, Dynamo et Python.",
+      "Oggi mi occupo di coordinamento BIM, qualità dei dati e automazione. Mi piace capire come lavorano le persone, individuare i problemi ricorrenti e sviluppare soluzioni pratiche con Revit, Dynamo e Python.",
+      "Heute konzentriere ich mich auf BIM-Koordination, Datenqualität und Automatisierung. Mich interessiert, wie Teams arbeiten und wo sie immer wieder auf Schwierigkeiten stossen. Dafür entwickle ich praktische Lösungen mit Revit, Dynamo und Python."
+    ],
+    "bio4": [
+      "Sometimes a shared modelling rule is enough. Sometimes it takes a few lines of code.",
+      "Parfois, une règle de modélisation commune suffit. Parfois, il faut quelques lignes de code.",
+      "A volte basta una regola di modellazione condivisa. Altre volte servono poche righe di codice.",
+      "Manchmal reicht eine gemeinsame Modellierungsregel. Manchmal braucht es ein paar Zeilen Code."
+    ]
+  },
+  "projects": [
+    {
+      "name": "Haymarket Square",
+      "city": [
+        "Edinburgh, United Kingdom",
+        "Édimbourg, Royaume-Uni",
+        "Edimburgo, Regno Unito",
+        "Edinburgh, Vereinigtes Königreich"
+      ],
+      "role": [
+        "BIM Coordinator",
+        "Coordinateur BIM",
+        "Coordinatore BIM",
+        "BIM-Koordinator"
+      ],
+      "firm": "Foster + Partners",
+      "period": [
+        "Schematic design",
+        "Avant-projet",
+        "Progetto preliminare",
+        "Vorprojekt"
+      ],
+      "context": [
+        "For this mixed-use development, the team needed to compare floor areas across design options and share model updates with consultants.",
+        "Les concepteurs devaient comparer les surfaces des variantes et partager les maquettes avec les mandataires.",
+        "I progettisti dovevano confrontare le superfici delle varianti e condividere i modelli con i consulenti.",
+        "Das Team musste die Geschossflächen verschiedener Varianten vergleichen und die Modelle mit Fachplanern austauschen."
+      ],
+      "work": [
+        "Set up design options and view templates in Revit and coordinated model exchanges with consultants. A custom Dynamo script recalculated the floor area of each building mass so designers could compare schemes after every revision.",
+        "Paramétrage des variantes et des gabarits de vue dans Revit et coordination des échanges de maquettes avec les bureaux d’études. Un script Dynamo recalculait la surface de plancher de chaque volume pour comparer les variantes après chaque révision.",
+        "Ho impostato le varianti e i modelli di vista in Revit e coordinato gli scambi con i consulenti. Lo script Dynamo ricalcolava la superficie di ogni massa, permettendo ai progettisti di confrontare le soluzioni dopo ogni revisione.",
+        "Entwurfsoptionen und Ansichtsvorlagen in Revit eingerichtet und den Modellaustausch mit den Fachplanern koordiniert. Ein eigenes Dynamo-Skript berechnete die Geschossflächen je Baukörper neu, damit das Team die Varianten nach jeder Anpassung vergleichen konnte."
+      ],
+      "summary": [
+        "Automated floor area comparisons in Revit, helping the design team evaluate alternative building forms.",
+        "Automatisation de la comparaison des surfaces de plancher dans Revit pour aider l’équipe à évaluer différentes variantes de volumétrie.",
+        "Confronto automatizzato delle superfici in Revit per aiutare i progettisti a valutare diverse soluzioni volumetriche.",
+        "Den Vergleich der Geschossflächen in Revit automatisiert, damit das Planungsteam verschiedene Gebäudeformen bewerten konnte."
+      ],
+      "slides": [
+        {
+          "file": "haymarket-station.avif",
+          "caption": [
+            "View over Haymarket station",
+            "Vue sur la gare de Haymarket",
+            "Vista sulla stazione di Haymarket",
+            "Blick über den Bahnhof Haymarket"
+          ],
+          "credit": "Foster + Partners"
+        },
+        {
+          "file": "haymarket-square.avif",
+          "caption": [
+            "The public square",
+            "Place publique",
+            "Piazza pubblica",
+            "Öffentlicher Platz"
+          ],
+          "credit": "Foster + Partners"
+        },
+        {
+          "file": "haymarket.jpg",
+          "caption": [
+            "Schematic model",
+            "Maquette d’avant-projet",
+            "Modello preliminare",
+            "Vorprojektmodell"
+          ],
+          "credit": "Pierluigi Ciullo · Work Samples"
+        }
+      ],
+      "id": "haymarket",
+      "source": [
+        "Foster + Partners",
+        "https://www.fosterandpartners.com/projects/haymarket-square"
+      ]
+    },
+    {
+      "name": "The Tulip",
+      "city": [
+        "London, United Kingdom",
+        "Londres, Royaume-Uni",
+        "Londra, Regno Unito",
+        "London, Vereinigtes Königreich"
+      ],
+      "role": [
+        "BIM Coordinator",
+        "Coordinateur BIM",
+        "Coordinatore BIM",
+        "BIM-Koordinator"
+      ],
+      "firm": "Foster + Partners",
+      "period": [
+        "Schematic design",
+        "Avant-projet",
+        "Progetto preliminare",
+        "Vorprojekt"
+      ],
+      "context": [
+        "The Tulip was a proposal for a public viewing tower in the City of London. The design team needed to turn complex Rhino geometry into a coordinated set of planning drawings.",
+        "Pour ce projet de tour panoramique à Londres, l’équipe devait convertir des géométries complexes issues de Rhino en plans pour la demande d’autorisation.",
+        "Per questa proposta di torre panoramica a Londra, il gruppo doveva tradurre le geometrie complesse di Rhino in elaborati per la richiesta di autorizzazione.",
+        "Für diesen geplanten Aussichtsturm in London musste das Team komplexe Rhino-Geometrien in abgestimmte Baugesuchspläne überführen."
+      ],
+      "work": [
+        "Trained designers to bring the tower geometry into Revit and coordinated with structural and building services engineers. Led the production of drawings for the planning application.",
+        "Formation des concepteurs à l’intégration de la géométrie de la tour dans Revit. Coordination avec les ingénieurs en structure et en technique du bâtiment et pilotage de la production des plans pour la demande de permis de construire.",
+        "Ho formato i progettisti sull’importazione della geometria della torre in Revit. In collaborazione con strutturisti e impiantisti, ho diretto la preparazione delle tavole per la domanda di costruzione.",
+        "Das Planungsteam in der Übernahme der Turmgeometrie in Revit geschult, die Planung mit Tragwerks- und Gebäudetechnikingenieuren abgestimmt und die Planerstellung für das Baugesuch geleitet."
+      ],
+      "summary": [
+        "Coordinated complex geometry between Rhino and Revit and led the production of planning drawings.",
+        "Coordination des géométries complexes entre Rhino et Revit et pilotage de la production des plans pour le permis de construire.",
+        "Coordinamento del trasferimento di geometrie complesse da Rhino a Revit e direzione della produzione degli elaborati per la domanda di costruzione.",
+        "Die Übertragung komplexer Geometrien von Rhino nach Revit koordiniert und die Erstellung der Baueingabepläne geleitet."
+      ],
+      "slides": [
+        {
+          "file": "tulip-interior.webp",
+          "caption": [
+            "Viewing gallery",
+            "Galerie panoramique",
+            "Galleria panoramica",
+            "Aussichtsgalerie"
+          ],
+          "credit": "Foster + Partners / designboom"
+        },
+        {
+          "file": "tulip-overlook.webp",
+          "caption": [
+            "Observation deck",
+            "Plateforme vitrée",
+            "Piattaforma vetrata",
+            "Glasplattform"
+          ],
+          "credit": "Foster + Partners / designboom"
+        },
+        {
+          "file": "tulip-skyline.webp",
+          "caption": [
+            "London skyline",
+            "Vue sur Londres",
+            "Vista su Londra",
+            "Blick über London"
+          ],
+          "credit": "Foster + Partners / designboom"
+        },
+        {
+          "file": "tulip-gallery.jpg",
+          "caption": [
+            "Viewing gallery, proposal",
+            "Belvédère, projet",
+            "Belvedere, proposta",
+            "Aussichtsgalerie, Entwurf"
+          ],
+          "credit": "Pierluigi Ciullo · Work Samples"
+        }
+      ],
+      "id": "tulip",
+      "source": [
+        "Foster + Partners",
+        "https://www.fosterandpartners.com/projects/the-tulip"
+      ]
+    },
+    {
+      "name": "SANY Cloud City",
+      "city": [
+        "Shenzhen, China",
+        "Shenzhen, Chine",
+        "Shenzhen, Cina",
+        "Shenzhen, China"
+      ],
+      "role": "Design Systems Coordinator",
+      "firm": "Foster + Partners",
+      "period": "2018 – 2019",
+      "context": [
+        "SANY Cloud City (三一云都) combines research facilities, offices, shops and staff apartments in Shenzhen’s Longhua district.",
+        "SANY Cloud City (三一云都) réunit des centres de recherche, des bureaux, des commerces et des logements pour le personnel dans le district de Longhua à Shenzhen.",
+        "SANY Cloud City (三一云都), nel distretto di Longhua a Shenzhen, riunisce centri di ricerca, uffici, negozi e alloggi per il personale.",
+        "SANY Cloud City (三一云都) vereint Forschungseinrichtungen, Büros, Läden und Wohnungen für Mitarbeitende im Bezirk Longhua in Shenzhen."
+      ],
+      "work": [
+        "Coordinated model exchanges across all 12 towers. The London team of 20 worked in more than 40 Revit models.",
+        "Coordination des échanges de maquettes pour les 12 tours du projet. Les 20 membres de l’équipe londonienne travaillaient sur plus de 40 maquettes Revit.",
+        "Ho coordinato lo scambio dei modelli per tutte le 12 torri. A Londra, il nostro gruppo di 20 persone lavorava su oltre 40 modelli Revit.",
+        "Den Modellaustausch für alle zwölf Hochhäuser koordiniert. Das 20-köpfige Team in London arbeitete mit mehr als 40 Revit-Modellen."
+      ],
+      "summary": [
+        "Coordinated 40+ Revit models across 12 towers, supporting a design team of 20.",
+        "Coordination de plus de 40 maquettes Revit pour les 12 tours du projet, au sein d’une équipe de 20 personnes.",
+        "Coordinamento di oltre 40 modelli Revit per 12 torri, a supporto di un gruppo di 20 progettisti.",
+        "Für ein 20-köpfiges Planungsteam über 40 Revit-Modelle der zwölf Hochhäuser koordiniert."
+      ],
+      "slides": [
+        {
+          "file": "sanymain.jpg",
+          "caption": [
+            "Aerial rendering",
+            "Vue aérienne du projet",
+            "Rendering aereo",
+            "Visualisierung aus der Luft"
+          ],
+          "credit": "SANY"
+        },
+        {
+          "file": "sany1.jpg",
+          "caption": [
+            "Entrance",
+            "Entrée du campus",
+            "Ingresso del campus",
+            "Eingang zum Campus"
+          ],
+          "credit": "Guangtian"
+        },
+        {
+          "file": "sany2.jpg",
+          "caption": [
+            "Street perspective",
+            "Vue depuis la rue",
+            "Vista dalla strada",
+            "Strassenansicht"
+          ],
+          "credit": "SANY Cloud City"
+        }
+      ],
+      "id": "sany",
+      "source": [
+        "SANY",
+        "https://zsy.sany.com.cn/product_service/40.html"
+      ]
+    },
+    {
+      "name": [
+        "WHO Headquarters Renovation",
+        "Rénovation du siège de l’OMS",
+        "Ristrutturazione della sede dell’OMS",
+        "Sanierung des WHO-Hauptsitzes"
+      ],
+      "city": [
+        "Geneva, Switzerland",
+        "Genève, Suisse",
+        "Ginevra, Svizzera",
+        "Genf, Schweiz"
+      ],
+      "role": "BIM Master",
+      "firm": "Itten+Brechbühl SA",
+      "period": "2024 – 2025",
+      "context": [
+        "Jean Tschumi’s Building A opened in 1966. The renovation preserved its distinctive façades while upgrading the building services across 38,000 m².",
+        "Inauguré en 1966, le bâtiment A est l’œuvre de Jean Tschumi. La rénovation a préservé ses façades caractéristiques et modernisé les installations techniques sur 38 000 m².",
+        "L’edificio A, progettato da Jean Tschumi, è stato inaugurato nel 1966. La ristrutturazione ha conservato le facciate originali e rinnovato gli impianti su 38.000 m².",
+        "Das 1966 eröffnete Gebäude A stammt von Jean Tschumi. Bei der Sanierung blieben die markanten Fassaden erhalten. Die Gebäudetechnik wurde auf 38 000 m² erneuert."
+      ],
+      "work": [
+        "Checked equipment records against the owner’s requirements and followed up on discrepancies with the design teams before handing the data over to facilities management.",
+        "Vérification des fiches d’équipements au regard des exigences du maître d’ouvrage et suivi des écarts avec les équipes de conception avant la remise des données à l’exploitant.",
+        "Ho verificato le schede delle apparecchiature in base ai requisiti del committente e discusso le incongruenze con i progettisti prima di consegnare i dati ai responsabili della gestione dell’edificio.",
+        "Die Anlagendaten mit den Anforderungen der Bauherrschaft abgeglichen und Abweichungen mit den Planungsteams geklärt, bevor die Daten an das Facility Management gingen."
+      ],
+      "summary": [
+        "Populated Revit element parameters and validated COBie records for handover to WHO.",
+        "Saisie des données dans les paramètres des éléments Revit et validation des fiches COBie pour la remise à l’OMS.",
+        "Compilazione dei parametri degli elementi in Revit e validazione dei dati COBie per la consegna all’OMS.",
+        "Bauteilparameter in Revit mit Daten befüllt und die COBie-Datensätze für die Übergabe an die WHO validiert."
+      ],
+      "slides": [
+        {
+          "file": "who-entrance.webp",
+          "caption": [
+            "Main entrance canopy",
+            "Marquise de l’entrée principale",
+            "Pensilina dell’ingresso principale",
+            "Vordach des Haupteingangs"
+          ],
+          "credit": "B+S Ingénieurs SA"
+        },
+        {
+          "file": "who-facade.webp",
+          "caption": [
+            "Building A façade and WHO emblem",
+            "Façade du bâtiment A et emblème de l’OMS",
+            "Facciata dell’edificio A ed emblema dell’OMS",
+            "Fassade von Gebäude A mit WHO-Emblem"
+          ],
+          "credit": "B+S Ingénieurs SA"
+        },
+        {
+          "file": "who-lobby.webp",
+          "caption": [
+            "Entrance hall and exposed concrete beams",
+            "Hall d’entrée et poutres en béton apparent",
+            "Atrio d’ingresso con travi in calcestruzzo a vista",
+            "Eingangshalle mit Sichtbetonträgern"
+          ],
+          "credit": "B+S Ingénieurs SA"
+        }
+      ],
+      "id": "who",
+      "source": [
+        "Itten+Brechbühl",
+        "https://www.ittenbrechbuehl.ch/fr/projets/siege-organisation-internationale-geneve/"
+      ],
+      "imageSource": "https://bs-ingenieurs.ch/projets/oms-batiment-a.html"
+    },
+    {
+      "name": "Kantonsspital Aarau",
+      "city": [
+        "Aarau, Switzerland",
+        "Aarau, Suisse",
+        "Aarau, Svizzera",
+        "Aarau, Schweiz"
+      ],
+      "role": [
+        "BIM / Revit Specialist",
+        "Spécialiste BIM et Revit",
+        "Specialista BIM e Revit",
+        "BIM- und Revit-Spezialist"
+      ],
+      "firm": "Burckhardt+Partner AG",
+      "period": "2019 – 2022",
+      "context": [
+        "The new Dreiklang building brings several hospital departments together on the Aarau campus. The design team needed a consistent basis for measuring quantities across the project.",
+        "Le nouveau bâtiment Dreiklang réunit plusieurs services hospitaliers sur le site d’Aarau. L’équipe de conception avait besoin d’une base commune pour établir les métrés de l’ensemble du projet.",
+        "Il nuovo edificio Dreiklang riunisce diversi reparti del complesso ospedaliero di Aarau. Ai progettisti servivano criteri uniformi per il calcolo delle quantità in tutto il progetto.",
+        "Der Neubau Dreiklang vereint mehrere Abteilungen auf dem Aarauer Spitalareal. Für die Mengenermittlung brauchte das Planungsteam eine einheitliche Datengrundlage."
+      ],
+      "work": [
+        "Set up the Revit models and standardised the project parameters. Built Dynamo scripts to transfer and check values before extracting quantities, then trained around 20 colleagues in the workflow.",
+        "Mise en place des maquettes Revit et harmonisation des paramètres du projet. Développement de scripts Dynamo pour transférer et vérifier les valeurs avant l’extraction des quantités, puis formation d’une vingtaine de collègues à cette méthode.",
+        "Ho impostato i modelli Revit e uniformato i parametri di progetto. Ho sviluppato script Dynamo per trasferire e verificare i valori prima di estrarre le quantità e formato circa 20 colleghi sulla procedura.",
+        "Revit-Modelle eingerichtet und die Projektparameter vereinheitlicht. Dynamo-Skripte zur Übertragung und Prüfung der Werte vor der Mengenermittlung entwickelt und rund 20 Teammitglieder in diesem Ablauf geschult."
+      ],
+      "summary": [
+        "Defined the modelling strategy and set up the Revit models. Trained around 20 designers and automated data checks for quantity take-offs.",
+        "Définition de la stratégie de modélisation et mise en place des maquettes Revit. Formation d’une vingtaine de concepteurs et automatisation du contrôle des données pour les métrés.",
+        "Definizione della strategia di modellazione e impostazione dei modelli Revit. Formazione di circa 20 progettisti e automazione dei controlli sui dati per i computi metrici.",
+        "Die Modellierungsstrategie festgelegt und die Revit-Modelle eingerichtet. Rund 20 Planende in Revit geschult und die Datenprüfung für die Mengenermittlung automatisiert."
+      ],
+      "slides": [
+        {
+          "file": "aarau-reception.webp",
+          "caption": [
+            "Reception hall",
+            "Hall d’accueil",
+            "Atrio di accoglienza",
+            "Empfangshalle"
+          ],
+          "credit": "Beat Bühler / Burckhardt"
+        },
+        {
+          "file": "aarau-exterior.webp",
+          "caption": [
+            "Façade seen from the park",
+            "Façade vue du parc",
+            "Facciata dal parco",
+            "Fassade vom Park aus"
+          ],
+          "credit": "Frank Blümler / Burckhardt"
+        },
+        {
+          "file": "aarau-boulevard.webp",
+          "caption": [
+            "Main boulevard and atrium",
+            "Boulevard central et atrium",
+            "Viale centrale e atrio",
+            "Hauptboulevard und Atrium"
+          ],
+          "credit": "Frank Blümler / Burckhardt"
+        },
+        {
+          "file": "aarau.webp",
+          "caption": [
+            "Dreiklang façade",
+            "Façade de Dreiklang",
+            "Facciata di Dreiklang",
+            "Fassade Dreiklang"
+          ],
+          "credit": "Kantonsspital Aarau"
+        },
+        {
+          "file": "aarau-entrance.jpg",
+          "caption": [
+            "Entrance, design study",
+            "Entrée, étude",
+            "Ingresso, studio",
+            "Eingang, Studie"
+          ],
+          "credit": "Pierluigi Ciullo · Work Samples"
+        },
+        {
+          "file": "aarau-detail.jpg",
+          "caption": [
+            "Façade study and section",
+            "Étude de façade et coupe",
+            "Studio di facciata e sezione",
+            "Fassadenstudie und Schnitt"
+          ],
+          "credit": "Pierluigi Ciullo · Work Samples"
+        },
+        {
+          "file": "aarau-plan.jpg",
+          "caption": [
+            "Site plan",
+            "Plan de situation",
+            "Planimetria",
+            "Situationsplan"
+          ],
+          "credit": "Pierluigi Ciullo · Work Samples"
+        },
+        {
+          "file": "aarau-park.webp",
+          "caption": [
+            "Park view, design study",
+            "Vue du parc, étude",
+            "Vista dal parco, studio",
+            "Parkansicht, Entwurf"
+          ],
+          "credit": "Kantonsspital Aarau"
+        }
+      ],
+      "id": "hospital",
+      "source": [
+        "Burckhardt",
+        "https://burckhardt.swiss/en/project/cantonal-hospital-aarau-2/"
+      ]
+    },
+    {
+      "name": "Marseille Provence Airport",
+      "city": [
+        "Marseille, France",
+        "Marseille, France",
+        "Marseille, Francia",
+        "Marseille, Frankreich"
+      ],
+      "role": [
+        "BIM Coordinator",
+        "Coordinateur BIM",
+        "Coordinatore BIM",
+        "BIM-Koordinator"
+      ],
+      "firm": "Foster + Partners",
+      "period": [
+        "Detailed design",
+        "Études de détail",
+        "Progetto esecutivo",
+        "Detailplanung"
+      ],
+      "context": [
+        "The Terminal 1 extension connects the existing halls with a shared check-in and departures space. A grid of skylights brings daylight into the centre of the terminal.",
+        "Une nouvelle halle relie les espaces existants du terminal 1. Des puits de lumière éclairent les zones d’enregistrement et de départ.",
+        "Una nuova hall collega gli spazi esistenti del Terminal 1. I lucernari illuminano le aree di accettazione e partenza.",
+        "Eine neue Halle verbindet die bestehenden Bereiche von Terminal 1. Oberlichter bringen Tageslicht in die Check-in- und Abflugbereiche."
+      ],
+      "work": [
+        "Set up the project files and coordinated model updates with consultants so the design team could work from the latest revisions.",
+        "Mise en place des fichiers du projet et coordination des mises à jour avec les bureaux d’études pour que l’équipe dispose des dernières versions des maquettes.",
+        "Ho impostato i file di progetto e coordinato gli aggiornamenti dei modelli con i consulenti, così che i progettisti lavorassero sempre sull’ultima revisione.",
+        "Projektdateien eingerichtet und den Modellaustausch mit den Fachplanern so abgestimmt, dass das Planungsteam jeweils mit dem aktuellen Stand arbeiten konnte."
+      ],
+      "summary": [
+        "Coordinated BIM models across disciplines during the detailed design of the Terminal 1 extension.",
+        "Coordination des maquettes BIM des différentes disciplines pendant les études détaillées de l’extension du terminal 1.",
+        "Coordinamento dei modelli BIM delle diverse discipline durante la progettazione di dettaglio dell’ampliamento del Terminal 1.",
+        "Während der Detailplanung für die Erweiterung von Terminal 1 die BIM-Modelle der verschiedenen Fachdisziplinen koordiniert."
+      ],
+      "slides": [
+        {
+          "file": "marseille-hall.webp",
+          "caption": [
+            "Terminal 1, central hall",
+            "Terminal 1, hall central",
+            "Terminal 1, sala centrale",
+            "Terminal 1, zentrale Halle"
+          ],
+          "credit": "Foster + Partners"
+        },
+        {
+          "file": "marseille-roof.webp",
+          "caption": [
+            "Terminal roof lights",
+            "Détail des puits de lumière",
+            "Dettaglio dei lucernari",
+            "Detail der Oberlichter"
+          ],
+          "credit": "Foster + Partners"
+        },
+        {
+          "file": "marseille-checkin.webp",
+          "caption": [
+            "Check-in hall",
+            "Zone d’enregistrement",
+            "Area check-in",
+            "Check-in-Bereich"
+          ],
+          "credit": "Foster + Partners"
+        },
+        {
+          "file": "marseille-model.jpg",
+          "caption": [
+            "Section through the roof model",
+            "Coupe de la maquette",
+            "Sezione del modello",
+            "Modellschnitt"
+          ],
+          "credit": "Pierluigi Ciullo · Work Samples"
+        }
+      ],
+      "id": "marseille",
+      "source": [
+        "Foster + Partners",
+        "https://www.fosterandpartners.com/projects/marseille-provence-airport"
+      ]
+    },
+    {
+      "id": "ferring",
+      "name": [
+        "Ferring Pharmaceuticals Headquarters",
+        "Siège de Ferring Pharmaceuticals",
+        "Sede di Ferring Pharmaceuticals",
+        "Hauptsitz von Ferring Pharmaceuticals"
+      ],
+      "city": [
+        "Kastrup, Denmark",
+        "Kastrup, Danemark",
+        "Kastrup, Danimarca",
+        "Kastrup, Dänemark"
+      ],
+      "firm": "Foster + Partners",
+      "role": [
+        "Parametric modelling",
+        "Modélisation paramétrique",
+        "Modellazione parametrica",
+        "Parametrische Modellierung"
+      ],
+      "period": [
+        "Glazed atrium dome",
+        "Coupole vitrée de l’atrium",
+        "Cupola vetrata dell’atrio",
+        "Glaskuppel über dem Atrium"
+      ],
+      "summary": [
+        "Helped translate the parametric design of the glazed atrium dome into Revit using adaptive components.",
+        "J’ai contribué à la modélisation paramétrique de la coupole vitrée de l’atrium dans Revit à l’aide de composants adaptatifs.",
+        "Ho contribuito a modellare in Revit la cupola vetrata dell’atrio partendo dal progetto parametrico e usando componenti adattivi.",
+        "Mit adaptiven Bauteilen habe ich an der Umsetzung des parametrischen Entwurfs der gläsernen Atriumkuppel in Revit mitgearbeitet."
+      ],
+      "context": [
+        "Soundport, Ferring’s headquarters near Copenhagen Airport, brings offices and laboratories together around a central atrium. A dome of cold-bent glass panels brings daylight into the heart of the building.",
+        "À proximité de l’aéroport de Copenhague, Soundport, le siège de Ferring, réunit bureaux et laboratoires autour d’un atrium central. Une coupole en verre cintré à froid apporte la lumière naturelle au cœur du bâtiment.",
+        "Soundport, la sede di Ferring vicino all’aeroporto di Copenaghen, riunisce uffici e laboratori intorno a un atrio centrale. Una cupola in vetro curvato a freddo porta la luce naturale al centro dell’edificio.",
+        "Soundport, der Hauptsitz von Ferring am Flughafen Kopenhagen, vereint Büros und Labore rund um ein zentrales Atrium. Eine Kuppel aus kalt gebogenen Glasscheiben bringt Tageslicht ins Gebäudeinnere."
+      ],
+      "work": [
+        "I helped the team implement the dome’s parametric design in Revit. I used adaptive components so that the modelled elements could follow the changing curvature of the dome.",
+        "J’ai aidé l’équipe à transposer la géométrie paramétrique de la coupole dans Revit. J’ai utilisé des composants adaptatifs pour que les éléments de la maquette suivent les variations de courbure.",
+        "Ho affiancato il team nella trasposizione in Revit del progetto parametrico della cupola. Ho usato componenti adattivi per far seguire agli elementi del modello le variazioni di curvatura della superficie.",
+        "Ich unterstützte das Team dabei, den parametrischen Entwurf der Kuppel in Revit umzusetzen. Mit adaptiven Bauteilen konnte ich die wechselnde Krümmung der Kuppel im Modell abbilden."
+      ],
+      "slides": [
+        {
+          "file": "ferring-dome.webp",
+          "caption": [
+            "Glazed dome seen from the atrium floor",
+            "Coupole vitrée vue depuis l’atrium",
+            "Cupola vetrata vista dal piano terra dell’atrio",
+            "Blick vom Atrium in die Glaskuppel"
+          ],
+          "credit": "© Nigel Young / Foster + Partners"
+        },
+        {
+          "file": "ferring-atrium.webp",
+          "caption": [
+            "The atrium beneath the dome",
+            "L’atrium sous la coupole",
+            "L’atrio sotto la cupola",
+            "Das Atrium unter der Kuppel"
+          ],
+          "credit": "© Nigel Young / Foster + Partners"
+        }
+      ],
+      "imageSource": "https://en.mikkelsengroup.dk/projekt/ferring-soundport-projekt-kontorer-og-laboratorier-ma",
+      "source": [
+        "Foster + Partners",
+        "https://www.linkedin.com/posts/foster-%26-partners_architecture-design-construction-activity-7235225039233507329-PN8i"
+      ],
+      "sourceLabel": [
+        "Project post",
+        "Publication",
+        "Post sul progetto",
+        "Projektbeitrag"
+      ],
+      "gallery": [
+        "Project gallery",
+        "Galerie du projet",
+        "Galleria del progetto",
+        "Projektgalerie"
+      ]
+    },
+    {
+      "name": "Coop TH12",
+      "city": [
+        "Basel, Switzerland",
+        "Bâle, Suisse",
+        "Basilea, Svizzera",
+        "Basel, Schweiz"
+      ],
+      "role": [
+        "VDC Quality Assurance",
+        "Assurance qualité VDC",
+        "Controllo qualità VDC",
+        "VDC-Qualitätssicherung"
+      ],
+      "firm": "Burckhardt+Partner AG",
+      "period": "2019 – 2020",
+      "summary": [
+        "Automated data transfers between related Revit elements for Coop’s facilities management team.",
+        "Automatisation des transferts de données entre éléments Revit liés pour l’équipe d’exploitation de Coop.",
+        "Trasferimento automatico dei dati tra elementi correlati in Revit per il servizio di gestione immobiliare di Coop.",
+        "Für das Facility Management von Coop die Datenübertragung zwischen verknüpften Revit-Elementen automatisiert."
+      ],
+      "context": [
+        "Coop refurbished its headquarters beside Basel SBB station. The facilities team needed a model they could use after handover.",
+        "Coop a rénové son siège à côté de la gare de Bâle CFF. Il fallait une maquette exploitable après la livraison.",
+        "Coop ha rinnovato la sede accanto alla stazione di Basilea FFS. Il modello doveva servire alla gestione dell’edificio dopo la consegna.",
+        "Coop sanierte seinen Hauptsitz beim Bahnhof Basel SBB. Der Betrieb benötigte ein Modell, das sich nach der Übergabe weiterverwenden liess."
+      ],
+      "work": [
+        "Built a Dynamo routine to copy values between related elements for the Building Information Grid (BIG) platform. Showed colleagues how to keep those values consistent as the model changed.",
+        "Développement d’un script Dynamo pour copier les valeurs entre éléments liés en vue de leur intégration à la plateforme Building Information Grid (BIG). Accompagnement des collègues pour maintenir la cohérence des données au fil des révisions.",
+        "Ho sviluppato uno script Dynamo per copiare i valori tra elementi correlati e preparare i dati per la piattaforma Building Information Grid (BIG). Ho mostrato ai colleghi come mantenere allineati i valori a ogni modifica del modello.",
+        "Eine Dynamo-Routine entwickelt, die Werte zwischen zusammengehörigen Elementen für die Plattform Building Information Grid (BIG) überträgt. Dem Team gezeigt, wie es die Werte bei Modelländerungen konsistent hält."
+      ],
+      "slides": [
+        {
+          "file": "coop-interior.webp",
+          "caption": [
+            "Office floor",
+            "Étage de bureaux",
+            "Piano uffici",
+            "Bürogeschoss"
+          ],
+          "credit": "Mark Niedermann / Burckhardt"
+        },
+        {
+          "file": "coop-station.webp",
+          "caption": [
+            "Refurbishment seen from Basel SBB",
+            "Chantier vu depuis Bâle CFF",
+            "Cantiere dalla stazione di Basilea FFS",
+            "Umbau vom Bahnhof Basel SBB aus"
+          ],
+          "credit": "Mark Niedermann / Burckhardt"
+        },
+        {
+          "file": "coop-tower.jpg",
+          "caption": [
+            "Headquarters across the railway tracks",
+            "Siège vu depuis les voies",
+            "Sede vista dai binari",
+            "Hauptsitz an den Gleisen"
+          ],
+          "credit": "Pierluigi Ciullo · Work Samples"
+        }
+      ],
+      "id": "coop",
+      "source": [
+        "Burckhardt",
+        "https://burckhardt.swiss/en/project/coop-headquarters-th12-basel/"
+      ]
+    },
+    {
+      "name": "STACK GEN02 Data Centre",
+      "city": [
+        "Geneva, Switzerland",
+        "Genève, Suisse",
+        "Ginevra, Svizzera",
+        "Genf, Schweiz"
+      ],
+      "role": [
+        "BIM Coordinator",
+        "Coordinateur BIM",
+        "Coordinatore BIM",
+        "BIM-Koordinator"
+      ],
+      "firm": "CSC Costruzioni SA",
+      "period": "2022",
+      "context": [
+        "On the Geneva data centre project, changes at the interfaces between disciplines had to reach the construction team on site.",
+        "Pour ce centre de données à Genève, les équipes de chantier devaient être informées des modifications touchant les interfaces entre disciplines.",
+        "Nel centro dati di Ginevra era essenziale comunicare al cantiere le modifiche che coinvolgevano più discipline.",
+        "Beim Bau des Genfer Rechenzentrums musste die Bauleitung wissen, was sich an den Schnittstellen zwischen den Gewerken geändert hatte."
+      ],
+      "work": [
+        "Reviewed model submissions, coordinated clash resolution with consultants and tracked revisions across disciplines before issuing updates to site teams.",
+        "Contrôle des maquettes livrées, coordination de la résolution des conflits avec les bureaux d’études et suivi des révisions de chaque discipline avant diffusion aux équipes de chantier.",
+        "Ho verificato i modelli consegnati, coordinato la risoluzione delle interferenze con i consulenti e tenuto traccia delle revisioni delle varie discipline prima di trasmettere gli aggiornamenti al cantiere.",
+        "Eingereichte Modelle geprüft und die Behebung von Kollisionen mit den Fachplanern koordiniert. Die Revisionen aller Gewerke nachverfolgt und die aktuellen Modellstände an die Baustelle weitergegeben."
+      ],
+      "summary": [
+        "Coordinated clash resolution and tracked model revisions so the site team could see what had changed.",
+        "Suivi des révisions et coordination des corrections entre disciplines pour transmettre les changements au chantier.",
+        "Risoluzione delle interferenze tra discipline e tracciamento delle modifiche per il cantiere.",
+        "Die Behebung von Kollisionen koordiniert und Modelländerungen für die Bauleitung nachvollziehbar dokumentiert."
+      ],
+      "slides": [
+        {
+          "file": "gen02.jpg",
+          "caption": [
+            "GEN02",
+            "Centre de données",
+            "Data center",
+            "Rechenzentrum"
+          ],
+          "credit": "STACK Infrastructure"
+        }
+      ],
+      "id": "data",
+      "source": [
+        "STACK",
+        "https://www.stackinfra.com/locations/emea/geneva/gen02/"
+      ]
+    },
+    {
+      "name": "China Resources Land, Tower 7",
+      "city": [
+        "Shenzhen, China",
+        "Shenzhen, Chine",
+        "Shenzhen, Cina",
+        "Shenzhen, China"
+      ],
+      "firm": "Foster + Partners",
+      "role": [
+        "BIM Technician",
+        "Technicien BIM",
+        "Tecnico BIM",
+        "BIM-Techniker"
+      ],
+      "period": [
+        "Detailed design",
+        "Études de détail",
+        "Progetto esecutivo",
+        "Detailplanung"
+      ],
+      "context": [
+        "Nanshan Technology Finance City brings seven office towers together in Shenzhen’s high-tech district. The assignment covered Tower 7.",
+        "Nanshan Technology Finance City réunit sept tours de bureaux dans le quartier technologique de Shenzhen. Le mandat portait sur la tour 7.",
+        "Nanshan Technology Finance City comprende sette torri per uffici nel distretto tecnologico di Shenzhen. Il mio incarico riguardava la Torre 7.",
+        "Die Nanshan Technology Finance City umfasst sieben Bürohochhäuser im Hightech-Viertel von Shenzhen. Der Auftrag betraf Tower 7."
+      ],
+      "summary": [
+        "Modelled the façade, podium and landscaping for Tower 7 during detailed design.",
+        "Modélisation de la façade, du socle et des aménagements paysagers de la tour 7 en phase d’études détaillées.",
+        "Modellazione della facciata, del basamento e delle sistemazioni esterne della Torre 7 in fase di progettazione di dettaglio.",
+        "Fassade, Sockelbau und Umgebung von Tower 7 im Rahmen der Detailplanung modelliert."
+      ],
+      "slides": [
+        {
+          "file": "nanshan.avif",
+          "caption": "Nanshan Technology Finance City, Shenzhen",
+          "credit": "Foster + Partners"
+        },
+        {
+          "file": "tower-7.jpg",
+          "caption": [
+            "Aerial rendering",
+            "Vue aérienne du projet",
+            "Rendering aereo",
+            "Visualisierung aus der Luft"
+          ],
+          "credit": "Pierluigi Ciullo · Work Samples"
+        },
+        {
+          "file": "nanshan-podium.avif",
+          "caption": [
+            "Pedestrian links at podium level",
+            "Passerelles au niveau du socle",
+            "Passerelle sul basamento",
+            "Fussgängerbrücken am Gebäudesockel"
+          ],
+          "credit": "Foster + Partners"
+        }
+      ],
+      "id": "seven",
+      "source": [
+        "Foster + Partners",
+        "https://www.fosterandpartners.com/projects/nanshan-technology-finance-city"
+      ]
+    },
+    {
+      "name": "Hagnau Ost",
+      "city": [
+        "Muttenz, Switzerland",
+        "Muttenz, Suisse",
+        "Muttenz, Svizzera",
+        "Muttenz, Schweiz"
+      ],
+      "role": [
+        "VDC Quality Assurance",
+        "Assurance qualité VDC",
+        "Controllo qualità VDC",
+        "VDC-Qualitätssicherung"
+      ],
+      "firm": "Burckhardt+Partner AG",
+      "period": "2019 – 2020",
+      "context": [
+        "Hagnau Ost is the first phase of a wider development near the River Birs in Muttenz. The scheme combines three residential towers with shops and public spaces.",
+        "Hagnau Ost constitue la première étape d’un projet urbain à Muttenz, près de la Birse. Le quartier associe trois tours de logements, des commerces et des espaces publics.",
+        "Hagnau Ost è la prima tappa di un intervento più ampio nei pressi del fiume Birs, a Muttenz. Il progetto affianca tre torri residenziali a negozi e spazi pubblici.",
+        "Hagnau Ost ist die erste Etappe einer Arealentwicklung an der Birs in Muttenz. Hier entstehen drei Wohnhochhäuser, Läden und öffentliche Freiräume."
+      ],
+      "work": [
+        "Produced drawings and checked the models for submission. Worked alongside designers to apply Dynamo to recurring modelling tasks.",
+        "Production des plans et vérification des maquettes pour la mise à l’enquête. Accompagnement des concepteurs dans l’utilisation de Dynamo pour les tâches de modélisation récurrentes.",
+        "Ho preparato le tavole e verificato i modelli per la domanda di costruzione. Ho affiancato i progettisti nell’uso di Dynamo per automatizzare le operazioni di modellazione ricorrenti.",
+        "Pläne erstellt und die Modelle für die Baueingabe geprüft. Gemeinsam mit dem Planungsteam wiederkehrende Modellierungsaufgaben mit Dynamo bearbeitet."
+      ],
+      "summary": [
+        "Prepared models and drawings for the three-tower planning submission and coached colleagues on Dynamo.",
+        "Préparation des maquettes et des plans de mise à l’enquête des trois tours et accompagnement des collègues sur Dynamo.",
+        "Preparazione di modelli e tavole per la domanda di costruzione delle tre torri e affiancamento ai colleghi nell’uso di Dynamo.",
+        "Modelle und Pläne für die Baueingabe der drei Hochhäuser vorbereitet und das Team in Dynamo angeleitet."
+      ],
+      "slides": [
+        {
+          "file": "hagnau.jpg",
+          "caption": [
+            "Riverside perspective",
+            "Vue depuis la Birse",
+            "Vista dal Birs",
+            "Blick von der Birs"
+          ],
+          "credit": "Pierluigi Ciullo · Work Samples"
+        },
+        {
+          "file": "hagnau-plan.webp",
+          "caption": [
+            "Site plan",
+            "Plan de situation",
+            "Planimetria",
+            "Situationsplan"
+          ],
+          "credit": "Burckhardt"
+        }
+      ],
+      "id": "hagnau",
+      "source": [
+        "Burckhardt",
+        "https://burckhardt.swiss/en/project/site-development-hagnau-east-and-west-muttenz/"
+      ]
+    },
+    {
+      "name": "Lonza, Stücki Park",
+      "city": [
+        "Basel, Switzerland",
+        "Bâle, Suisse",
+        "Basilea, Svizzera",
+        "Basel, Schweiz"
+      ],
+      "role": [
+        "BIM quality assurance & technical documentation",
+        "Contrôle BIM et documentation technique",
+        "Controllo qualità BIM e documentazione tecnica",
+        "BIM-Qualitätssicherung und technische Dokumentation"
+      ],
+      "firm": "Burckhardt+Partner AG",
+      "period": "2019 – 2020",
+      "summary": [
+        "Checked German element and material names across the campus extension and prepared drawings for Lonza’s fit-out.",
+        "Vérification du nommage en allemand dans la maquette du Stücki Park et contribution aux plans d’exécution des bureaux et laboratoires de Lonza.",
+        "Verifica della nomenclatura del modello per l’ampliamento e collaborazione ai disegni esecutivi per gli spazi di Lonza.",
+        "Bauteil- und Materialnamen geprüft und an den Ausführungsplänen für den Büro- und Laborausbau von Lonza mitgearbeitet."
+      ],
+      "context": [
+        "Lonza occupies offices and laboratories at Stücki Park in Basel. The contractor for the campus extension required German names for all model elements and materials.",
+        "À Bâle, l’extension du Stücki Park accueille les bureaux et laboratoires de Lonza. L’entreprise chargée des travaux avait défini des conventions de nommage en allemand pour les éléments et les matériaux de la maquette.",
+        "Lonza occupa uffici e laboratori allo Stücki Park di Basilea. Per l’ampliamento del complesso, l’impresa richiedeva nomi in tedesco per tutti gli elementi e i materiali del modello.",
+        "Lonza nutzt Büros und Labore in den Erweiterungsbauten des Stücki Park in Basel. Für die Gebäudemodelle verlangte der Unternehmer einheitliche deutsche Bauteil- und Materialbezeichnungen."
+      ],
+      "slides": [
+        {
+          "file": "stuecki-campus.webp",
+          "caption": [
+            "Research campus",
+            "Campus de recherche",
+            "Campus di ricerca",
+            "Forschungscampus"
+          ],
+          "credit": "Swiss Prime Site"
+        },
+        {
+          "file": "stuecki.webp",
+          "caption": [
+            "Street façade",
+            "Façade sur rue",
+            "Facciata su strada",
+            "Strassenfassade"
+          ],
+          "credit": "Swiss Prime Site"
+        }
+      ],
+      "id": "lonza",
+      "source": [
+        "Blaser Architekten",
+        "https://www.blaserarchitekten.ch/en/projects/lonza-ag-in-the-sp-extension-buildings"
+      ],
+      "work": [
+        "Worked with designers to standardise German names for model elements and materials. Contributed to the construction drawings for Lonza’s offices and laboratories.",
+        "Contrôle de la maquette et harmonisation des noms des éléments et des matériaux en allemand avec les concepteurs. Pour les locaux de Lonza, contribution aux plans d’exécution des bureaux et laboratoires.",
+        "Ho verificato il modello e uniformato la terminologia tedesca con i progettisti. Per Lonza ho contribuito ai disegni esecutivi per l’allestimento degli uffici e dei laboratori.",
+        "Bauteil- und Materialbezeichnungen im Modell geprüft und zusammen mit dem Planungsteam vereinheitlicht. Für die Büros und Labore von Lonza an den Ausführungsplänen für den Mieterausbau mitgearbeitet."
+      ],
+      "campusSource": [
+        "Blaser Architekten",
+        "https://www.blaserarchitekten.ch/en/projects/extension-stucki-park"
+      ]
+    }
+  ],
+  "jobs": [
+    {
+      "years": [
+        "2025 – Present",
+        "2025 – Aujourd’hui",
+        "2025 – Oggi",
+        "2025 – Heute"
+      ],
+      "dates": [
+        "2025 – Present",
+        "2025 – Aujourd’hui",
+        "2025 – Oggi",
+        "2025 – Heute"
+      ],
+      "firm": [
+        "Independent projects",
+        "Projets personnels",
+        "Progetti personali",
+        "Eigene Projekte"
+      ],
+      "role": [
+        "BIM automation and IT",
+        "Automatisation BIM et informatique",
+        "Automazione BIM e informatica",
+        "BIM-Automatisierung und IT"
+      ],
+      "city": [
+        "Morges, Switzerland",
+        "Morges, Suisse",
+        "Morges, Svizzera",
+        "Morges, Schweiz"
+      ],
+      "description": [
+        "Developing IFSee, a Revit add-in that uses SQLite to compare exported IFC data with the source model. Other projects include automating room assignments in Revit and running Linux services on Proxmox VE.",
+        "Développement d’IFSee, une extension Revit qui compare les données IFC exportées à la maquette source avec SQLite. Automatisation de l’affectation des éléments aux pièces et administration de services Linux sur Proxmox VE.",
+        "Sviluppo di IFSee, un’estensione di Revit che usa SQLite per confrontare i dati IFC esportati con il modello di origine. Associazione automatica degli elementi ai locali e gestione di servizi Linux su Proxmox VE.",
+        "Entwicklung von IFSee, einem Revit-Add-in, das exportierte IFC-Daten mit SQLite gegen das Ausgangsmodell prüft. Automatische Raumzuordnung in Revit und Betrieb von Linux-Diensten auf Proxmox VE."
+      ],
+      "links": []
+    },
+    {
+      "years": "2024 – 2025",
+      "firm": "Itten+Brechbühl SA",
+      "role": "BIM Master",
+      "city": [
+        "Lausanne, Switzerland",
+        "Lausanne, Suisse",
+        "Lausanne, Svizzera",
+        "Lausanne, Schweiz"
+      ],
+      "description": [
+        "Worked with the project team to turn client requirements into BIM execution plans. Structured COBie asset data and reviewed models and documents in the common data environment before approval.",
+        "Corédaction des plans d’exécution BIM selon les exigences du maître d’ouvrage. Structuration des données COBie et contrôle des maquettes et documents dans l’environnement commun de données avant validation.",
+        "Redazione condivisa dei piani di esecuzione BIM in base ai requisiti del committente. Organizzazione dei dati COBie e verifica di modelli e documenti nell’ambiente comune di dati (CDE) prima dell’approvazione.",
+        "BIM-Abwicklungspläne nach Vorgaben der Bauherrschaft mitverfasst. COBie-Anlagendaten strukturiert sowie Modelle und Dokumente vor der Freigabe in der gemeinsamen Datenumgebung (CDE) geprüft."
+      ],
+      "dates": "08/2024 – 06/2025",
+      "links": [
+        "who"
+      ]
+    },
+    {
+      "years": "2022 – 2024",
+      "firm": "Laborplaner Tonelli AG",
+      "role": [
+        "BIM Specialist, Laboratory Planning",
+        "Spécialiste BIM en planification de laboratoires",
+        "Specialista BIM per laboratori",
+        "BIM-Spezialist für Laborplanung"
+      ],
+      "city": [
+        "Gelterkinden, Switzerland",
+        "Gelterkinden, Suisse",
+        "Gelterkinden, Svizzera",
+        "Gelterkinden, Schweiz"
+      ],
+      "description": [
+        "Co-developed company-wide BIM standards as part of a working group. Built and documented a library of Dynamo scripts so laboratory planners could generate tender data from revised Revit models.",
+        "Participation au groupe de travail sur les standards BIM de l’entreprise. Création et documentation de scripts Dynamo pour préparer les soumissions à partir des maquettes Revit des laboratoires.",
+        "Partecipazione al gruppo di lavoro sugli standard BIM aziendali. Sviluppo e documentazione di script Dynamo per ricavare i dati d’appalto dai modelli Revit dei laboratori a ogni revisione.",
+        "Firmenweite BIM-Standards in einer Arbeitsgruppe mitentwickelt. Dynamo-Skripte erstellt und dokumentiert, mit denen das Team Ausschreibungsdaten aus aktualisierten Revit-Modellen auslesen konnte."
+      ],
+      "dates": "12/2022 – 05/2024",
+      "links": []
+    },
+    {
+      "years": "2022",
+      "firm": "CSC Costruzioni SA",
+      "role": [
+        "BIM Coordinator",
+        "Coordinateur BIM",
+        "Coordinatore BIM",
+        "BIM-Koordinator"
+      ],
+      "city": [
+        "Lugano, Switzerland",
+        "Lugano, Suisse",
+        "Lugano, Svizzera",
+        "Lugano, Schweiz"
+      ],
+      "description": [
+        "Coordinated design consultants and site teams on STACK GEN02. Managed model exchanges, tracked versions and worked with each discipline to resolve clashes.",
+        "Coordination des bureaux d’études et des équipes de chantier sur STACK GEN02. Gestion des échanges de maquettes, suivi des versions et résolution des conflits avec les différentes disciplines.",
+        "Coordinamento tra progettisti e cantiere per STACK GEN02. Gestione degli scambi di modelli, controllo delle versioni e risoluzione delle interferenze insieme alle discipline coinvolte.",
+        "Fachplaner und Bauleitung bei STACK GEN02 koordiniert. Modellaustausch und Versionen verwaltet und Kollisionen mit den beteiligten Gewerken bereinigt."
+      ],
+      "dates": "06/2022 – 10/2022",
+      "links": [
+        "data"
+      ]
+    },
+    {
+      "years": "2019 – 2022",
+      "firm": "Burckhardt+Partner AG",
+      "role": [
+        "BIM / Revit Specialist",
+        "Spécialiste BIM et Revit",
+        "Specialista BIM e Revit",
+        "BIM- und Revit-Spezialist"
+      ],
+      "city": [
+        "Basel and Lausanne, Switzerland",
+        "Bâle et Lausanne, Suisse",
+        "Basilea e Losanna, Svizzera",
+        "Basel und Lausanne, Schweiz"
+      ],
+      "description": [
+        "Set up the Revit models for Kantonsspital Aarau and trained around 20 colleagues. Used Dynamo to check model data before preparing quantity take-offs.",
+        "Mise en place des maquettes Revit de l’hôpital cantonal d’Aarau et formation d’une vingtaine de collègues. Contrôle des données avec Dynamo avant d’établir les métrés.",
+        "Impostazione dei modelli Revit per il Kantonsspital Aarau e formazione di circa 20 colleghi. Verifica dei dati con Dynamo prima di redigere i computi metrici.",
+        "Revit-Modelle für das Kantonsspital Aarau eingerichtet und rund 20 Teammitglieder geschult. Die Modelldaten vor der Mengenermittlung mit Dynamo geprüft."
+      ],
+      "dates": "08/2019 – 06/2022",
+      "links": [
+        "hospital",
+        "coop",
+        "lonza",
+        "hagnau"
+      ]
+    },
+    {
+      "years": "2018 – 2019",
+      "firm": "Foster + Partners",
+      "role": "Design Systems Coordinator",
+      "city": [
+        "London, United Kingdom",
+        "Londres, Royaume-Uni",
+        "Londra, Regno Unito",
+        "London, Vereinigtes Königreich"
+      ],
+      "description": [
+        "Coordinated more than 40 Revit models for a team of 20 on SANY Cloud City. Led the production of planning drawings for The Tulip and automated recurring design tasks with Dynamo and Python.",
+        "Coordination de plus de 40 maquettes Revit pour 20 personnes sur SANY Cloud City. Pilotage des plans de permis pour The Tulip et automatisation de tâches de conception avec Dynamo et Python.",
+        "Coordinamento di oltre 40 modelli Revit per un gruppo di 20 persone su SANY Cloud City. Responsabilità delle tavole per la domanda di costruzione di The Tulip. Automazione di attività ricorrenti con Dynamo e Python.",
+        "Über 40 Revit-Modelle für das 20-köpfige Team von SANY Cloud City koordiniert. Die Erstellung der Baueingabepläne für The Tulip geleitet und wiederkehrende Planungsaufgaben mit Dynamo und Python automatisiert."
+      ],
+      "dates": "03/2018 – 07/2019",
+      "links": [
+        "marseille",
+        "tulip",
+        "sany",
+        "haymarket",
+        "seven",
+        "ferring"
+      ]
+    },
+    {
+      "years": "2016 – 2018",
+      "firm": "Ergon NV",
+      "role": [
+        "Structural Technician",
+        "Technicien en structures",
+        "Tecnico strutturista",
+        "Bautechniker"
+      ],
+      "city": [
+        "Lier, Belgium",
+        "Lier, Belgique",
+        "Lier, Belgio",
+        "Lier, Belgien"
+      ],
+      "description": [
+        "Modelled precast concrete structures in Tekla and produced fabrication files for prestressed components.",
+        "Modélisation de structures en béton préfabriqué dans Tekla et production des fichiers de fabrication des éléments précontraints.",
+        "Modellazione di strutture prefabbricate in calcestruzzo con Tekla e preparazione dei file di produzione per elementi precompressi.",
+        "Tragwerke aus Betonfertigteilen in Tekla modelliert und Produktionsdaten für vorgespannte Bauteile erstellt."
+      ],
+      "dates": "05/2016 – 03/2018",
+      "links": []
+    },
+    {
+      "years": "2011 – 2016",
+      "firm": [
+        "Early architectural roles",
+        "Premières expériences en architecture",
+        "Prime esperienze in architettura",
+        "Erste Tätigkeiten in der Architektur"
+      ],
+      "role": [
+        "Architectural Assistant",
+        "Assistant en architecture",
+        "Assistente alla progettazione",
+        "Architekturassistent"
+      ],
+      "city": [
+        "Italy and the Netherlands",
+        "Italie et Pays-Bas",
+        "Italia e Paesi Bassi",
+        "Italien und Niederlande"
+      ],
+      "description": [
+        "Produced 3D models, CAD drawings and architectural details for Nüssli Italia, Studioschaeffer and DMV Architecten, including work on temporary structures.",
+        "Réalisation de modèles 3D, de plans CAO et de détails de construction pour Nüssli Italia, Studioschaeffer et DMV Architecten, notamment pour des structures temporaires.",
+        "Modelli 3D, disegni CAD e dettagli costruttivi per Nüssli Italia, Studioschaeffer e DMV Architecten, anche per strutture temporanee.",
+        "Für Nüssli Italia, Studioschaeffer und DMV Architecten 3D-Modelle, CAD-Pläne und Ausführungsdetails erarbeitet, unter anderem für temporäre Bauten."
+      ],
+      "dates": "2011 – 2016",
+      "links": []
+    }
+  ],
+  "toolGroups": [
+    [
+      "toolModel",
+      "Revit, Navisworks, Solibri, Tekla Structures, AutoCAD"
+    ],
+    [
+      "toolExchange",
+      "IFC, COBie, IDS, Autodesk Construction Cloud, Revizto"
+    ],
+    [
+      "toolCode",
+      "Python, Dynamo, Revit API, SQL, SQLite"
+    ],
+    [
+      "toolIT",
+      "Linux, Proxmox VE"
+    ],
+    [
+      "toolExplore",
+      [
+        "Power BI (currently learning)",
+        "Power BI (apprentissage en cours)",
+        "Power BI (in fase di apprendimento)",
+        "Power BI (in Einarbeitung)"
+      ]
+    ]
+  ]
+}
+if (typeof module !== "undefined") module.exports = portfolio
+</script>
+<script>
+// This template runs in both the browser and the static HTML generator.
+function createPage(data, lang, cv) {
+  const languages = ['en', 'fr', 'it', 'de']
+  const languageNames = ['English','Français','Italiano','Deutsch']
+  const local = value => Array.isArray(value) ? value[languages.indexOf(lang)] : value
+  const escape = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+  const txt = v => escape(local(v))
+  const t = key => txt(data.words[key])
+  const num = n => String(n).padStart(2,'0')
+  const {projects,jobs} = data
+  const email = 'pierluigi.ciullo@gmail.com'
+  const linkedin = 'https://ch.linkedin.com/in/pierluigiciullo/en'
+  const home = cv ? 'index.html?lang='+lang : ''
+  const cvPage = 'cv.html?lang='+lang
+  const external = (url,label,title='') => `<a class="external" href="${escape(url)}" target="_blank" rel="noopener" ${title ? `aria-label="${title}"` : ''}>${label}${icon('out')}</a>`
+  const shapes = {
+    out:'M4 16 16 4M5 4h11v11', down:'m5 8 5 5 5-5', up:'M10 18V2M3 9l7-7 7 7',
+    printer:'M5 7V2h10v5M5 15H2V7h16v8h-3M5 12h10v6H5zM14 9.5h1.5',
+    mail:'M1.5 3.5h17v13h-17zM2 4l8 6 8-6',
+    network:'M2 2h16v16H2zM6 8v6M6 5v1.5M9.5 8v6M9.5 10.5a2.4 2.4 0 0 1 4.8 0V14',
+    plus:'M2 10h16M10 2v16', close:'M3 3l14 14M17 3 3 17',
+    right:'M1 10h17M11 3l7 7-7 7', left:'M19 10H2M9 3l-7 7 7 7',
+    list:'M1 4h18M1 10h18M1 16h18', extended:'M1 3h7v14H1zM12 3h7v14h-7z'
+  }
+  function icon(name) {
+    return `<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="${shapes[name]}"/></svg>`
+  }
+  function header() {
+    const link = (id,label) => `<a href="${home}#${id}">${t(label)}</a>`
+    return `<a class="skip" href="#main">${t('skip')}</a>
+<header class="masthead wrap">
+  <a class="logo" href="${home}#top" aria-label="BIMTHISWAY">
+    <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="currentColor"><path d="M1 9 21 1v5L1 14zm0 8L31 5v5L1 22zm0 8 30-12v5L1 30z"/></svg>
+    BIMTHISWAY
+  </a>
+  <nav>${link('work','navWork')}<a href="#experience">${t('exp')}</a>${link('about','about')}<a href="${cvPage}"${cv?' aria-current="page"':''}>${t('cv')}</a><a href="#contact">${t('contact')}</a></nav>
+  <div class="settings">
+    <label class="language"><span aria-hidden="true">${lang.toUpperCase()}${icon('down')}</span>
+      <select aria-label="${t('language')}" id="language">${languages.map((l,i)=>`<option lang="${l}" value="${l}"${lang===l?' selected':''}>${languageNames[i]}</option>`).join('')}</select>
+    </label>
+    <button id="theme" type="button" role="switch" aria-checked="false" aria-label="${t('dark')}" title="${t('dark')}"><span></span></button>
+  </div>
+</header>`
+  }
+  function sectionHeading(label,n,mode) {
+    return `<div class="section-heading"><h2>${t(label)}<sup>${num(n)}</sup></h2>
+    <div class="switcher" role="group" aria-label="${t(label)}">${['list','extended'].map(view=>`<button type="button" data-view="${view}" aria-pressed="${mode===view}">${icon(view)}${t(view)}</button>`).join('')}</div></div>`
+  }
+  const sourceLink = (p,label=p.source?.[0]) => p.source ? external(p.source[1],label,`${txt(p.name)} · ${p.sourceLabel ? txt(p.sourceLabel) : t('projectPage')} · ${p.source[0]}`) : ''
+  function entry(p,i) {
+    const slide = p.slides[0]
+    const size = ['wide','narrow','wide','narrow','narrow','wide','half','half','half','half','half','half'][i] || 'half'
+    return `<article class="entry ${size}" id="item-${p.id}">
+        <span class="photo"><img src="img/${slide.file}" alt="${txt(p.name)} · ${txt(slide.caption)}" ${i===0?'fetchpriority="high"':i>1?'loading="lazy"':''} decoding="async"></span>
+        <span class="number">${num(i+1)}</span>
+        <h3><a class="open" data-project="${p.id}" href="img/${slide.file}" aria-label="${t('view')} · ${txt(p.name)}">${txt(p.name)}</a></h3>
+        <span class="place">${txt(p.city)}<span class="employer-name"> · ${txt(p.firm)}</span></span>
+        <span class="position">${txt(p.role)}</span>
+        <span class="plus">${icon('plus')}</span>
+      <div class="attribution">${sourceLink(p,`<span class="source-name">${txt(p.source[0])}</span><span class="source-label">${p.sourceLabel ? txt(p.sourceLabel) : t('projectPage')}</span>`)}</div>
+      <p class="summary">${txt(p.summary)}</p>
+    </article>`
+  }
+  function work() {
+    return `<section id="work" data-mode="extended">${sectionHeading('work',projects.length,'extended')}
+      <div class="columns" aria-hidden="true"><span>№</span><span>${t('project')}</span><span>${t('place')}</span><span>${t('job')}</span><span>${t('projectSource')}</span></div>
+      <div class="projects">${projects.map(entry).join('\n')}</div>
+    </section>`
+  }
+  function career() {
+    const mode = cv?'extended':'list'
+    const reference = id => {
+      const p = projects.find(item=>item.id===id)
+      return `<a data-project="${id}" href="${cv?'https://portfolio.bimthisway.com/'+home:''}#item-${id}">${txt(p.name)}</a>`
+    }
+    return `<section id="experience" data-mode="${mode}">${sectionHeading('exp', jobs.length,mode)}
+    <div class="jobs">${jobs.map(job=>`<details ${cv?'open':''}>
+      <summary><span class="years">${txt(cv?job.dates:job.years)}</span><strong>${txt(job.firm)}</strong><span class="role">${txt(job.role)}</span><span class="plus">${icon('plus')}</span></summary>
+      <div class="description"><span>${txt(job.city)}</span><div><p>${txt(job.description)}</p>${job.links.length?`<div class="related">${job.links.map(reference).join('')}</div>`:''}</div></div>
+    </details>`).join('\n')}</div></section>`
+  }
+  function background() {
+    const languages = t('spoken').split(', ').map(item=>`<span class="proficiency">${item}</span>`).join(', ')
+    const tools = data.toolGroups.map(([label,items]) => `<dt>${t(label)}</dt><dd>${txt(items)}</dd>`).join('')
+    const compact = data.toolGroups.filter(([key])=>key!=='toolExplore').map(([,items])=>txt(items)).join(', ')
+
+    if (cv) return `<dl>
+      <div class="education"><dt>${t('education')}</dt><dd>${t('degree')}<br><span>Politecnico di Torino<br>2008 – 2015</span></dd></div>
+      <div class="tools"><dt>${t('toolsTitle')}</dt><dd>${compact}</dd></div>
+      <div class="certifications"><dt>${t('cert')}</dt>
+        <dd>Effective Agile Project Manager<br><span>Romandie Formation, 2025</span></dd>
+        <dd>Parametric Design in BIM<br><span>Zigurat Institute of Technology, 2022</span></dd>
+      </div>
+      <div class="languages"><dt>${t('languages')}</dt><dd>${languages}</dd></div>
+    </dl>`
+    return `<dl>
+    <dt>${t('education')}</dt><dd>Politecnico di Torino<br>${t('degree')}</dd>
+    ${tools}
+    <dt>${t('languages')}</dt><dd>${languages}</dd>
+    </dl>`
+  }
+  function footer(){
+    return `<footer class="wrap" id="contact">
+      <div><h2>${t('contact')}</h2><a class="email" href="mailto:${email}">${email}${icon('out')}</a></div>
+      <div class="colophon"><span>© Pierluigi Ciullo</span>${external(linkedin,'LinkedIn')}${cv?'':external('https://github.com/bitemybits','GitHub')}<a href="#top">${t('top')} ${icon('up')}</a></div>
+    </footer>`
+  }
+  function resume() {
+    return `<div class="cv-intro">
+        <div>
+          <p class="cv-label">${t('cvTitle')}</p>
+          <h1>Pierluigi Ciullo</h1>
+          <div class="byline"><p>${t('role')}</p><p class="muted">${t('city')}</p></div>
+        </div>
+        <div class="cvbar">
+          <a href="mailto:${email}">${icon('mail')}${email}</a>
+          <a href="${linkedin}" target="_blank" rel="noopener">${icon('network')}LinkedIn</a>
+          <button id="print" type="button">${icon('printer')}${t('print')}</button>
+        </div>
+      </div>
+      <div class="resume">
+        <section class="profile"><h2>${t('profileTitle')}</h2><p>${t('profile')}</p></section>
+        ${career()}
+        <aside>${background()}</aside>
+      </div>`
+  }
+  function render() {
+    return `${header()}
+    <main id="main" class="wrap">
+      ${cv?resume():`<div class="intro">
+        <h1>Pierluigi Ciullo</h1>
+        <div class="profession"><p>${t('role')}</p><p class="muted">${t('city')}</p></div>
+        <p class="lead">${t('intro')}</p>
+        <div class="intro-links"><a href="${cvPage}">${t('viewCV')}${icon('right')}</a>${external(linkedin,t('viewLinkedin'))}</div>
+      </div>
+      ${work()}
+      <section id="automation"><h2>${t('spotlight')}</h2><div><h3>${t('caseTitle')}</h3><p>${t('caseText')}</p></div></section>
+      ${career()}
+      <section id="about"><h2>${t('about')}</h2><div><p>${t('bio1')}</p><p>${t('bio2')}</p><p>${t('bio3')}</p><p>${t('bio4')}</p></div>${background()}</section>`}
+    </main>
+    ${footer()}${cv?'':'<dialog aria-labelledby="project-name"></dialog>'}`
+  }
+  function projectDetail(p, index) {
+    return `<div class="sheet">
+      <div class="sheetbar"><span>${t('work')} &nbsp; ${num(index+1)} / ${num(projects.length)}</span>
+        <button id="close" aria-label="${t('close')}" autofocus>${icon('close')}</button></div>
+      <figure>
+        <a class="full" target="_blank" rel="noopener" aria-label="${t('full')}"><img alt=""></a>
+        <div class="slideline"><figcaption aria-live="polite"></figcaption>
+          ${p.slides.length>1?`<div class="arrows"><button data-step="-1" aria-label="${t('prevImg')}">${icon('left')}</button><span></span><button data-step="1" aria-label="${t('nextImg')}">${icon('right')}</button></div>`:''}
+        </div>
+      </figure>
+      <div class="story">
+        <h2 id="project-name">${txt(p.name)}</h2>
+        <div class="facts">${txt(p.city)}<br>${t('employer')} · ${txt(p.firm)}<br>${txt(p.role)} · ${txt(p.period)}</div>
+        <p>${txt(p.context)}</p><p>${txt(p.work||p.summary)}</p>
+        <div class="office-link"><span>${t('projectSource')}</span>${sourceLink(p)}${p.gallery ? external(p.imageSource,txt(p.gallery)) : ''}${p.campusSource ? external(p.campusSource[1],t('campus')) : ''}</div>
+        <button id="next">${t('next')}${icon('right')}</button>
+      </div>
+    </div>`
+  }
+  return {render, projectDetail, local, num, title:'Pierluigi Ciullo — '+(cv?local(data.words.cvTitle)+' · ':'')+local(data.words.role), description:local(data.words[cv?'profile':'intro'])}
+}
+if (typeof module !== 'undefined') module.exports = createPage
+</script>
+<script>
+(() => {
+  'use strict'
+  const root = document.documentElement
+  const cv = document.body.classList.contains('cv')
+  const get = key => { try { return localStorage.getItem('bim-'+key) } catch { return null } }
+  const save = (key,v) => { try { localStorage.setItem('bim-'+key,v) } catch {} }
+  const url = new URL(location.href)
+  const validate = value => ['en','fr','it','de'].includes(value) ? value : null
+  const lang = validate(url.searchParams.get('lang')) || validate(get('lang')) || 'en'
+  if (!cv && ['#project-stuecki','#item-stuecki'].includes(url.hash)) {
+    history.replaceState(history.state, '', url.hash.replace('stuecki','lonza'))
+  }
+  const page = createPage(portfolio, lang, cv)
+  const $ = selector => document.querySelector(selector)
+  if (lang !== 'en') $('#page').innerHTML = page.render()
+  root.lang = lang
+  root.classList.add('js')
+  document.title = page.title
+  $('meta[name="description"]').content = page.description
+  save('lang', lang)
+  $('#language').value = lang
+  $('#language').onchange = event => {
+    const next = new URL(location.href)
+    next.searchParams.set('lang',event.target.value)
+    location.assign(next)
+  }
+  const paint = () => $('#theme').setAttribute('aria-checked',root.dataset.theme==='dark')
+  $('#theme').onclick = () => {
+    root.dataset.theme = root.dataset.theme==='dark' ? 'light' : 'dark'
+    save('theme',root.dataset.theme)
+    paint()
+  }
+  paint()
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted) return
+    $('#language').value=lang
+    root.dataset.theme=get('theme')||'light'
+    paint()
+  })
+
+  // Project density and job detail are independent preferences.
+  document.querySelectorAll('section[data-mode]').forEach(section => {
+    const buttons = section.querySelectorAll('button[data-view]')
+    const jobs = section.querySelectorAll('details')
+    const key = (cv ? 'cv-' : '') + section.id + '-view'
+    function choose(mode) {
+      section.dataset.mode = mode
+      buttons.forEach(button => button.setAttribute('aria-pressed',button.dataset.view===mode))
+      jobs.forEach(job => { job.open = mode==='extended' })
+    }
+    buttons.forEach(button => button.onclick = () => {
+      choose(button.dataset.view)
+      save(key,section.dataset.mode)
+    })
+    const saved = get(key)
+    if (['extended','list'].includes(saved)) choose(saved)
+    else if (cv && jobs.length && window.matchMedia('(max-width: 700px)').matches) choose('list')
+  })
+  if (cv) {
+    $('#print').onclick = () => window.print()
+    const jobs = [...document.querySelectorAll('details')]
+    let state
+    window.addEventListener('beforeprint', () => {
+      if (!state) state = jobs.map(job => job.open)
+      jobs.forEach(job => job.open = true)
+    })
+    window.addEventListener('afterprint', () => {
+      if (!state) return
+      jobs.forEach((job,i) => job.open = state[i])
+      state = null
+    })
+    return
+  }
+
+  const {projects} = portfolio
+  const countries = {
+    uk:['haymarket','tulip'], cn:['sany','seven'],
+    ch:['who','hospital','coop','data','hagnau','lonza'], fr:['marseille'], dk:['ferring']
+  }
+  const labels = {
+    en:['Country','All','UK','China','Switzerland','France','Denmark'],
+    fr:['Pays','Tous','Royaume-Uni','Chine','Suisse','France','Danemark'],
+    it:['Paese','Tutti','Regno Unito','Cina','Svizzera','Francia','Danimarca'],
+    de:['Land','Alle','UK','China','Schweiz','Frankreich','Dänemark']
+  }[lang]
+  const filter = document.createElement('div')
+  filter.className = 'country-filter'
+  filter.setAttribute('role','group')
+  filter.setAttribute('aria-label', labels[0])
+  const cards = Array.from(document.querySelectorAll('#work .entry'))
+  const sizes = ['wide','narrow','wide','narrow','narrow','wide','half','half','half','half','half','half']
+  const ids = ['all',...Object.keys(countries)]
+  let active = projects
+  function selectCountry(key) {
+    active = key === 'all' ? projects : projects.filter(p=>countries[key].includes(p.id))
+    const shown = cards.filter(card=>active.some(p=>card.id==='item-'+p.id))
+    cards.forEach((card,i)=>{
+      const pos = shown.indexOf(card)
+      card.hidden = pos < 0
+      const size = key==='all' ? sizes[i] : shown.length===1 ? 'wide' :
+        shown.length===2 ? (key==='uk' ? sizes[pos] : 'half') : ['wide','narrow','narrow','wide','half','half'][pos]
+      card.classList.remove('wide','narrow','half','third')
+      card.classList.add(size || 'half')
+    })
+    Array.from(filter.children).forEach((button,i)=>button.setAttribute('aria-pressed',String(ids[i]===key)))
+  }
+  ids.forEach((key,i)=>{
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.textContent = labels[i+1]
+    button.onclick = ()=>selectCountry(key)
+    filter.append(button)
+  })
+  document.querySelector('#work .columns').before(filter)
+  selectCountry('all')
+
+  const dialog = $('dialog')
+  let opener
+  let currentProject
+  let currentImage
+  function slide(n) {
+    const photos = projects[currentProject].slides
+    currentImage = (n + photos.length) % photos.length
+    const {file,caption,credit} = photos[currentImage]
+    const text = page.local(caption)
+    $('.full').href = 'img/' + file
+    $('.full img').src = 'img/' + file
+    $('.full img').alt = text
+    const captionEl = $('figcaption')
+    const {imageSource} = projects[currentProject]
+    captionEl.textContent = text + ' · '
+    if (imageSource) {
+      const link = document.createElement('a')
+      link.href = imageSource
+      link.textContent = credit
+      link.target = '_blank'
+      link.rel = 'noopener'
+      captionEl.append(link)
+    } else captionEl.append(credit)
+    if (photos.length > 1) $('.arrows span').textContent = page.num(currentImage+1)+' / '+page.num(photos.length)
+  }
+  function display(index) {
+    currentProject = index
+    const project = projects[index]
+    dialog.innerHTML = page.projectDetail(project,index)
+    slide(0)
+    if (!dialog.open) dialog.showModal()
+    dialog.scrollTop = 0
+    $('#close').focus({preventScroll:true})
+    $('#close').onclick = dismiss
+    $('#next').onclick = () => {
+      const pool = active.includes(project) ? active : projects
+      const next = projects.indexOf(pool[(pool.indexOf(project)+1)%pool.length])
+      history.replaceState(history.state,'','#project-'+projects[next].id)
+      display(next)
+    }
+    dialog.querySelectorAll('[data-step]').forEach(btn => {
+      btn.onclick = () => slide(currentImage + Number(btn.dataset.step))
+    })
+    let start
+    $('figure').ontouchstart = event => { start = event.touches[0] }
+    $('figure').ontouchend = event => {
+      const end = event.changedTouches[0]
+      if (!start) return
+      const dx = end.clientX-start.clientX
+      if (Math.abs(dx)>55 && Math.abs(dx)>Math.abs(end.clientY-start.clientY)*1.4)
+        slide(currentImage+(dx<0?1:-1))
+      start = null
+    }
+  }
+  function dismiss() {
+    if (history.state?.gallery) history.back()
+    else {
+      history.replaceState(null,'',location.pathname+location.search+'#work')
+      sync()
+    }
+  }
+  function sync() {
+    const i = projects.findIndex(p => '#project-'+p.id===location.hash)
+    if (i>=0) display(i)
+    else if (dialog.open) {
+      dialog.close()
+      opener?.focus({preventScroll:true})
+      opener = null
+    }
+  }
+  document.querySelectorAll('[data-project]').forEach(link => {
+    link.href = '#project-'+link.dataset.project
+    link.setAttribute('aria-haspopup','dialog')
+    link.onclick = event => {
+      if (event.metaKey||event.ctrlKey||event.shiftKey||event.altKey) return
+      event.preventDefault()
+      opener=link
+      history.pushState({gallery:true},'',link.href)
+      sync()
+    }
+  })
+  dialog.oncancel = event => { event.preventDefault(); dismiss() }
+  dialog.onclick = event => { if (event.target===dialog) dismiss() }
+  dialog.onkeydown = event => {
+    if (event.key==='ArrowRight'||event.key==='ArrowLeft') {
+      event.preventDefault()
+      slide(currentImage+(event.key==='ArrowRight'?1:-1))
+    }
+  }
+  window.addEventListener('hashchange',sync)
+  sync()
+})()
+</script>
 </body>
 </html>
