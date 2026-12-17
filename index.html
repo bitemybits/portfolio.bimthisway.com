@@ -84,23 +84,71 @@ figure:has(.render-note) + .story p:last-of-type {margin-bottom:24px}
 }
 @media print {#work :is(.project-tabs,.previews) {display:none}}
 
-.lab-case{--lc-rule:var(--line,#cdcec8);--lc-text:var(--secondary,#555650);font:400 clamp(16px,1.2vw,22px)/1.47 Inter,Arial,sans-serif;letter-spacing:-.021em;padding:clamp(24px,3.3vw,60px) 0;border-bottom:1px solid var(--lc-rule)}
-.lab-case *{box-sizing:border-box}
-.lab-case :is(h3,h4,p,figure){margin:0}
-.lab-case .lc-lead,.lab-case .lc-sketches,.lab-case .lc-close{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,58px)}
-.lab-case .lc-lead{align-items:center}
-#work .lab-case .lc-lead h3,.lab-case h4{font:400 clamp(44px,5.05vw,98px)/1.02 var(--serif,"Times New Roman",serif);grid-area:auto;padding:0;letter-spacing:-.05em;overflow-wrap:anywhere}
-.lab-case h4{font-size:clamp(29px,2.6vw,53px);letter-spacing:-.04em}
-.lab-case .lc-lead p{font-size:1.13em;letter-spacing:-.035em;max-width:57ch}
-.lab-case .lc-sketches{margin:clamp(26px,3vw,52px) 0}
-.lab-case svg{display:block;width:100%;height:auto;background:#f1f1ed}
-.lab-case figcaption{padding-top:1em}
-.lab-case figcaption p{margin-top:.55em;color:var(--lc-text);max-width:60ch}
-.lab-case .lc-code{font:400 .5em/1.4 var(--mono,monospace);color:var(--mark,#bc3718);letter-spacing:0;vertical-align:middle;margin-right:1.1em}
-.lab-case .lc-close{padding-top:1.5em;border-top:1px solid var(--lc-rule)}
-.lab-case .lc-note{color:var(--lc-text);font-size:.84em;margin:0 0 .6em}
-.lab-case .lc-close p{max-width:62ch}
-@media(max-width:800px){.lab-case .lc-lead,.lab-case .lc-sketches,.lab-case .lc-close{grid-template-columns:minmax(0,1fr);gap:18px}.lab-case .lc-sketches{gap:30px}#work .lab-case .lc-lead h3{font-size:clamp(36px,9vw,60px)}.lab-case .lc-lead p{font-size:1em}.lab-case h4{font-size:clamp(26px,6.6vw,38px)}}
+/* Home Lab — numbered callouts follow the exploded drawing from top to bottom. */
+.lab-case {
+  padding:clamp(24px,2.9vw,50px) 0 clamp(22px,2.7vw,46px);
+  border-bottom:1px solid var(--line);
+}
+.lab-intro {
+  display:grid; grid-template-columns:1fr 1fr; align-items:center;
+  gap:var(--gutter); margin-bottom:clamp(28px,3.25vw,64px);
+}
+#work .lab-case .lab-intro h3 {
+  grid-area:auto; padding:0; margin:0 0 0 -.03em;
+  font:400 clamp(38px,4.65vw,92px)/1.01 var(--serif); letter-spacing:-.052em;
+  text-wrap:balance;
+}
+.lab-intro p {font-size:clamp(17px,1.48vw,26px); line-height:1.38; letter-spacing:-.035em; text-wrap:pretty}
+.lab-plate {position:relative; isolation:isolate; max-width:1700px; margin:auto}
+.lab-drawing {display:block; width:50%; margin:auto; cursor:zoom-in; position:relative}
+.lab-drawing img {display:block; width:100%; height:auto; mix-blend-mode:multiply}
+.lab-plate {background:var(--paper)}
+:root[data-theme=dark] .lab-drawing img {filter:invert(1) hue-rotate(180deg); mix-blend-mode:screen}
+.lab-plate ol {margin:0; padding:0; list-style:none}
+.lab-note,.lab-drawing span {position:absolute; top:var(--level)}
+.lab-note:nth-child(1),.lab-drawing span:nth-of-type(1) {--level:16%; --arm:34%}
+.lab-note:nth-child(2),.lab-drawing span:nth-of-type(2) {--level:40%; --arm:43%}
+.lab-note:nth-child(3),.lab-drawing span:nth-of-type(3) {--level:60%; --arm:33%}
+.lab-note:nth-child(4),.lab-drawing span:nth-of-type(4) {--level:82%; --arm:30%}
+.lab-note {width:29.5%; margin-top:-.94em; font-size:clamp(15px,1.18vw,21px)}
+.lab-note:nth-child(odd) {left:0}
+.lab-note:nth-child(even) {right:0}
+.lab-note::before,.lab-note::after {content:""; position:absolute; top:.94em; pointer-events:none}
+.lab-note::before {width:var(--arm); height:1px; background:var(--secondary)}
+.lab-note::after {background:var(--mark); width:7px; height:7px; border-radius:50%; margin-top:-3px}
+.lab-note:nth-child(odd)::before {left:101%}
+.lab-note:nth-child(odd)::after {left:calc(101% + var(--arm) - 3px)}
+.lab-note:nth-child(even)::before {right:101%}
+.lab-note:nth-child(even)::after {right:calc(101% + var(--arm) - 3px)}
+.lab-note h4 {
+  margin:0 0 .35em; display:flex; gap:.65em; align-items:baseline; color:var(--ink);
+  font:400 clamp(24px,2.2vw,44px)/1.08 var(--serif); letter-spacing:-.038em;
+}
+.lab-note h4 span,.lab-drawing span {color:var(--mark); font:400 clamp(12px,1vw,17px)/1 var(--mono); letter-spacing:0}
+.lab-note p {max-width:35ch; letter-spacing:-.015em; line-height:1.43; text-wrap:pretty}
+.lab-drawing span {display:none}
+@media (min-width:981px) and (max-width:1250px) {.lab-case {padding-bottom:54px}}
+@media (max-width:980px) {
+  .lab-intro {display:block; margin-bottom:24px}
+  #work .lab-case .lab-intro h3 {font-size:clamp(36px,8vw,56px); margin-bottom:14px}
+  .lab-intro p {max-width:60ch}
+  .lab-drawing {width:min(100%,480px)}
+  .lab-drawing span {display:block; margin-top:-.5em; font-size:14px}
+  .lab-drawing span:nth-of-type(odd) {left:3%}
+  .lab-drawing span:nth-of-type(even) {right:3%}
+  .lab-drawing span::before {content:"";position:absolute;top:50%;width:clamp(28px,11vw,54px);height:1px;background:var(--secondary)}
+  .lab-drawing span:nth-of-type(odd)::before {left:145%}
+  .lab-drawing span:nth-of-type(even)::before {right:145%}
+  .lab-note::before,.lab-note::after {display:none}
+  .lab-plate ol {display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:32px}
+  .lab-note {position:static; width:auto; margin:0; font-size:16px}
+  .lab-note p {max-width:48ch}
+}
+@media (max-width:600px) {
+  .lab-plate ol {grid-template-columns:1fr}
+  .lab-note h4 {margin-bottom:6px}
+  .lab-note p {padding-left:30px}
+}
 </style>
 </head>
 <body id="top">
@@ -337,82 +385,80 @@ figure:has(.render-note) + .story p:last-of-type {margin-bottom:24px}
 const portfolio = {
   "lab": {
     "title": [
-      "Virtual infrastructure",
-      "Infrastructure virtuelle",
-      "Infrastruttura virtuale",
-      "Virtuelle Infrastruktur"
+      "From server to model",
+      "Du serveur à la maquette",
+      "Dal server al modello",
+      "Vom Server zum Modell"
     ],
     "intro": [
-      "I manage nearly 50 workloads across several servers in my home lab. About three quarters are Linux containers. The rest are virtual machines.",
-      "Je gère près de 50 environnements sur plusieurs serveurs dans mon laboratoire personnel. Environ trois quarts sont des conteneurs Linux et le reste, des machines virtuelles.",
-      "Nel mio laboratorio personale gestisco quasi 50 ambienti su più server. Circa tre quarti sono container Linux, gli altri sono macchine virtuali.",
-      "In meinem privaten IT-Labor verwalte ich knapp 50 Systeme auf mehreren Servern. Etwa drei Viertel davon sind Linux-Container, die übrigen sind virtuelle Maschinen."
+      "I run microservices for my personal projects on several Proxmox servers. My lab includes nearly 50 virtual machines and LXC containers.",
+      "J’héberge les microservices de mes projets personnels sur plusieurs serveurs Proxmox. Mon labo compte près de 50 machines virtuelles et conteneurs LXC.",
+      "Per i miei progetti personali gestisco microservizi su più server Proxmox. In tutto, quasi 50 ambienti tra macchine virtuali e container LXC.",
+      "Für meine privaten Projekte betreibe ich Microservices auf mehreren Proxmox-Servern. Mein Labor umfasst knapp 50 virtuelle Maschinen und LXC-Container."
     ],
-    "vm": [
-      "Virtual machines",
-      "Machines virtuelles",
-      "Macchine virtuali",
-      "Virtuelle Maschinen"
+    "alt": [
+      "Exploded view of a building model, graphics card, computer and storage server",
+      "Vue éclatée d’une maquette, d’une carte graphique, d’un ordinateur et d’un serveur de stockage",
+      "Esploso assonometrico di un modello di edificio, una scheda grafica, un computer e un server di archiviazione",
+      "Explosionszeichnung mit Gebäudemodell, Grafikkarte, Rechner und Speicherserver"
     ],
-    "vmText": [
-      "I use VMs for desktop environments and home automation. Each machine runs its own operating system.",
-      "J’utilise des machines virtuelles pour les postes de travail et la domotique. Chacune dispose de son propre système d’exploitation.",
-      "Uso le VM per gli ambienti desktop e la domotica. Ogni macchina ha il proprio sistema operativo.",
-      "Für Desktop-Systeme und Hausautomation nutze ich virtuelle Maschinen. Jede hat ihr eigenes Betriebssystem."
-    ],
-    "lxc": [
-      "Linux containers",
-      "Conteneurs Linux",
-      "Container Linux",
-      "Linux-Container"
-    ],
-    "lxcText": [
-      "I use lightweight LXC containers to host web applications and databases, and to test data workflows in notebooks. They share the host’s Linux kernel.",
-      "J’utilise des conteneurs LXC pour héberger des applications web et des bases de données et tester des flux de données dans des notebooks. Ils partagent le noyau Linux du serveur.",
-      "Uso i container LXC per ospitare applicazioni web e database e per testare flussi di dati nei notebook. Condividono il kernel Linux del server.",
-      "In LXC-Containern betreibe ich Webanwendungen und Datenbanken und teste Datenabläufe in Notebooks. Die Container teilen sich den Linux-Kernel des Servers."
-    ],
-    "example": [
-      "One ID, two records",
-      "Un identifiant, deux objets",
-      "Un ID, due elementi",
-      "Eine ID, zwei Einträge"
-    ],
-    "exampleText": [
-      "I track each workload’s host, status and assigned resources. Local IDs can repeat, so I pair each ID with its source environment. In BIM, I use the same approach to identify an element by its model and element ID.",
-      "Pour chaque machine ou conteneur, je relève le serveur hôte, l’état et les ressources allouées. Un identifiant local peut apparaître plusieurs fois. Je l’associe donc à son environnement d’origine, comme j’associe un élément BIM à sa maquette.",
-      "Per ogni macchina o container registro il server, lo stato e le risorse assegnate. Gli ID locali possono ripetersi, quindi associo ogni ID al suo ambiente di origine. Nel BIM applico lo stesso principio associando ogni elemento al suo modello.",
-      "Für jede VM und jeden Container erfasse ich Host, Status und zugewiesene Ressourcen. Da lokale IDs mehrfach vorkommen können, verknüpfe ich sie mit ihrer Umgebung. Im BIM ordne ich auf dieselbe Weise jede Element-ID ihrem Modell zu."
-    ],
-    "apps": [
-      "Applications",
-      "Applications",
-      "Applicazioni",
-      "Anwendungen"
-    ],
-    "os": [
-      "Separate OS",
-      "OS distincts",
-      "Sistemi distinti",
-      "Eigene Systeme"
-    ],
-    "kernel": [
-      "Shared kernel",
-      "Noyau commun",
-      "Kernel comune",
-      "Gemeinsamer Kernel"
-    ],
-    "host": [
-      "Host",
-      "Hôte",
-      "Server",
-      "Host"
-    ],
-    "management": [
-      "Information management",
-      "Gestion de l’information",
-      "Gestione delle informazioni",
-      "Informationsmanagement"
+    "notes": [
+      {
+        "name": [
+          "IFC checks",
+          "Contrôle IFC",
+          "Verifica IFC",
+          "IFC-Prüfung"
+        ],
+        "body": [
+          "With IFSee, my prototype, I check which Revit properties make it into the exported IFC file.",
+          "Mon prototype IFSee me permet de vérifier quelles propriétés de Revit se retrouvent dans le fichier IFC.",
+          "Ho sviluppato IFSee, un prototipo per controllare quali dati passano da Revit al file IFC.",
+          "Mit meinem Prototyp IFSee prüfe ich, welche Revit-Eigenschaften beim IFC-Export erhalten bleiben."
+        ]
+      },
+      {
+        "name": [
+          "Local AI",
+          "IA locale",
+          "IA in locale",
+          "Lokale KI"
+        ],
+        "body": [
+          "I’m testing how to run small language models on a local GPU.",
+          "Je teste de petits modèles de langage sur ma propre carte graphique.",
+          "Studio come eseguire piccoli modelli linguistici sulla scheda grafica del laboratorio.",
+          "Ich teste kleine Sprachmodelle auf der eigenen Grafikkarte."
+        ]
+      },
+      {
+        "name": [
+          "Data and automation",
+          "Données et automatisation",
+          "Dati e automazione",
+          "Daten und Automatisierung"
+        ],
+        "body": [
+          "I use Python to query APIs and SQLite to compare data from different sources.",
+          "J’interroge des API avec Python et je compare les données de plusieurs sources dans SQLite.",
+          "Uso Python per interrogare le API e SQLite per confrontare dati di fonti diverse.",
+          "Mit Python frage ich APIs ab. In SQLite vergleiche ich Daten aus verschiedenen Quellen."
+        ]
+      },
+      {
+        "name": [
+          "Storage and recovery",
+          "Sauvegarde et restauration",
+          "Backup e ripristino",
+          "Datensicherung"
+        ],
+        "body": [
+          "I mirror disks with ZFS and keep incremental backups on separate servers for recovery.",
+          "J’utilise des disques en miroir avec ZFS et je conserve des sauvegardes incrémentales sur des serveurs dédiés.",
+          "Uso dischi in mirroring con ZFS e conservo backup incrementali su server separati.",
+          "Ich spiegle Festplatten mit ZFS und speichere inkrementelle Sicherungen auf separaten Servern."
+        ]
+      }
     ]
   },
   "words": {
@@ -2304,59 +2350,25 @@ function createPage(data, lang, cv) {
       <p class="summary">${txt(p.summary)}</p>
     </article>`
   }
-  // Exploded views show the software layers, independent of the physical inventory.
-  function labDiagram(vm) {
-    const pieces = []
-    const point = (u,v,z) => [168+u-v, (137+(u+v)*.31-z).toFixed(2)]
-    const points = coords => coords.map(p=>point(...p)).join(' ')
-    function segment(p,q,stroke,width,dashed=false) {
-      pieces.push(`<polyline points="${points([p,q])}" stroke="${stroke}" stroke-width="${width}"${dashed?' stroke-dasharray="3 3"':''}/>`)
-    }
-    function slab(a,b,y,Y,z,Z,[top,left,right]) {
-      const face = (ps,color) => pieces.push(`<polygon points="${points(ps)}" fill="${color}" stroke="#262722" stroke-width="1.1" stroke-linejoin="round"/>`)
-      face([[a,Y,Z],[b,Y,Z],[b,Y,z],[a,Y,z]],left)
-      face([[b,y,Z],[b,Y,Z],[b,Y,z],[b,y,z]],right)
-      face([[a,y,Z],[b,y,Z],[b,Y,Z],[a,Y,Z]],top)
-    }
-    const pale = ['#fff','#e4e5df','#bfc2bb']
-    const starts = [8,116,224]
-    const guides = (bottom,top) => {
-      for (const a of starts) for (const u of [a,a+98]) for (const v of [9,121])
-        segment([u,v,bottom],[u,v,top],'#64675e',.8,true)
-    }
-    slab(0,330,0,130,0,19,['#e0e1dd','#8e918a','#5f625c'])
-    for (let j=8;j<329;j+=4) segment([j,130,3],[j,130,16],'#393b36',.7)
-    for (let j=10;j<120;j+=6) segment([330,j,4],[330,j,14],'#e8ebe5',.85)
-    guides(19,42)
-    const h = vm ? 69 : 59
-    if (!vm) slab(8,322,9,121,42,h,pale)
-    for (const a of starts) {
-      if (vm) slab(a,a+98,9,121,42,h,pale)
-      for (const z of [h-5,h-10]) segment([a+6,121,z],[a+92,121,z],'#7e807a',.7)
-    }
-    guides(h,96)
-    for (const a of starts) {
-      slab(a,a+98,9,121,96,119,['#ff9471','#ee5a30','#bd391c'])
-      for (let j=10;j<92;j+=6) segment([a+j,15,119],[a+j,115,119],'#c74624',.7)
-      for (const j of [12,19,26]) segment([a+j,121,104],[a+j,121,111],'#522616',1.6)
-    }
-    const labels = [['apps',322,9,108],[vm?'os':'kernel',322,9,53],['host',330,0,10]]
-    for (const [key,u,v,z] of labels) {
-      const [x,y] = point(u,v,z)
-      const label = txt(data.lab[key])
-      pieces.push(`<path d="M${x} ${y} H528" stroke="#4c4c45" stroke-width=".9"/><circle cx="${x}" cy="${y}" r="2.6" fill="#22231f"/><text x="536" y="${Number(y)+5}" font-size="${label.length>16?12:15}" font-family="Inter,Arial,sans-serif" fill="#33342e">${label}</text>`)
-    }
-    return `<svg viewBox="0 0 680 300" aria-hidden="true">${pieces.join('')}</svg>`
-  }
   function labSection() {
-    const copy = key => txt(data.lab[key])
-    const figure = key => `<figure>${labDiagram(key==='vm')}<figcaption>
-      <h4><span class="lc-code">${key.toUpperCase()}</span>${copy(key)}</h4>
-      <p>${copy(key+'Text')}</p></figcaption></figure>`
-    return `<div class="lc-lead"><h3>${copy('title')}</h3><p>${copy('intro')}</p></div>
-      <div class="lc-sketches">${figure('vm')}${figure('lxc')}</div>
-      <div class="lc-close"><div><p class="lc-note">${copy('management')}</p>
-        <h4>${copy('example')}</h4></div><p>${copy('exampleText')}</p></div>`
+    const {title,intro,alt,notes} = data.lab
+    const image = 'img/home-lab-axon.webp'
+    const annotations = notes.map((note,i) => `
+      <li class="lab-note">
+        <h4><span aria-hidden="true">${num(i+1)}</span>${txt(note.name)}</h4>
+        <p>${txt(note.body)}</p>
+      </li>`).join('')
+    return `<div class="lab-intro">
+        <h3>${txt(title)}</h3>
+        <p>${txt(intro)}</p>
+      </div>
+      <figure class="lab-plate">
+        <a href="${image}" class="lab-drawing" target="_blank" rel="noopener">
+          <img src="${image}" width="1254" height="1254" alt="${txt(alt)}" decoding="async">
+          ${notes.map((_,i)=>`<span aria-hidden="true">${num(i+1)}</span>`).join('')}
+        </a>
+        <figcaption><ol>${annotations}</ol></figcaption>
+      </figure>`
   }
   function work() {
     return `<section id="work" data-mode="extended" data-section="professional">${sectionHeading('work',collection('professional').length,'extended')}

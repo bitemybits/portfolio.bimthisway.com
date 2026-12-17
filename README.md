@@ -7,13 +7,15 @@ The portfolio and printable CV are static pages. Serve the repository root direc
 - Edit the project records, experience and translations in `content.js`. Use a single string for shared text or four strings in English, French, Italian and German order.
 - Keep project IDs stable for shared links such as `#project-seven`. The first image in each slide list is the cover. Only link to a specific project. The employer is recorded separately from the practice or operator publishing the reference.
 - Edit templates in `localize.js`, interactions in `app.js` and styles in `style.css` and `projects.css`.
-- Professional projects use the default category. Update the country mapping in `app.js` when adding one. Personal projects use `category: "personal"` and include a project type and optional software. Check the AI disclosure when adding images. The Home Lab tab renders a standalone case study from the four translations in `content.js` and the conceptual diagrams in `localize.js`. Keep operational inventories private.
+- Professional projects use the default category. Update the country mapping in `app.js` when adding one. Personal projects use `category: "personal"` and include a project type and optional software. Check the AI disclosure when adding images. The Home Lab tab renders a standalone case study from the four translations in `content.js` and the annotated illustration in `localize.js`. Keep operational inventories private.
 - Set `years` to the year or range of Pierluigi’s work, for example `2014` or `2020–2022`. Use `phase` for design stages. If only employment dates are known, set `useEmployerYears: true` and link the project to its job so the dates are shown in parentheses beside the practice name.
 - Direct links use `?lang=en&section=personal#work` or `?lang=en#project-cusco`. The project count and gallery navigation follow the active selection.
 - Run `node generate.cjs && node check.cjs` after edits. Commit both HTML files with the source changes. The generator refreshes the English HTML fallback and content hashes used by static hosting.
 - Check the photo pairings on wide screens after reordering projects. In a browser, check both view switches, each gallery, Escape and arrow keys, dark mode, the language menu, and the print preview for the CV.
 
 ## Image sources
+
+- The Home Lab axonometric is an AI-generated conceptual illustration, independent of the actual hardware layout.
 
 Credits appear beneath the images in the viewer. The project links are part of the catalogue.
 
