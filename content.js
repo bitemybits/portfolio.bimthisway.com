@@ -1482,6 +1482,16 @@ const portfolio = {
           ]
         },
         {
+          "file": "cusco-masterplan.webp",
+          "credit": "Pierluigi Ciullo",
+          "caption": [
+            "Concept masterplan with three raised podiums in the park",
+            "Plan masse du parc et des trois socles surélevés",
+            "Planimetria del parco con i tre basamenti rialzati",
+            "Situationsplan des Parks mit den drei erhöhten Sockeln"
+          ]
+        },
+        {
           "file": "cusco-dusk.webp",
           "credit": "Pierluigi Ciullo",
           "caption": [
